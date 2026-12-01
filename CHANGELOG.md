@@ -1,3 +1,11 @@
+## 4.0.1
+
+* Updated README with the CARP x DTU look-and-feel: logo, new badges, and a "Getting Started" section.
+* Added `CONTRIBUTING.md` and `CONTRIBUTORS.md`.
+* Updated all links to the new `carp-dk` GitHub organization and the `carp.dk` website.
+* Added `repository` and `issue_tracker` to `pubspec.yaml`.
+* Updated the copyright notice in `LICENSE`.
+
 ## 4.0.0
 
 * **Breaking:** `research_package` no longer depends on the `health` or
@@ -245,20 +253,20 @@ Media can be accessed by providing a url in the protocol under an RPInstructionS
 
 ## 1.7.4
 
-* Removing option to use back button due to Issue [#141](https://github.com/cph-cachet/research.package/issues/141)
+* Removing option to use back button due to Issue [#141](https://github.com/carp-dk/research.package/issues/141)
 
 ## 1.7.3
 
-* Fix signature background colour ([#134](https://github.com/cph-cachet/research.package/issues/134))
-* Fix of implicit back button ([PR #140](https://github.com/cph-cachet/research.package/pull/140))
-* Fix of start & end time stamps ([#136](https://github.com/cph-cachet/research.package/issues/136))
+* Fix signature background colour ([#134](https://github.com/carp-dk/research.package/issues/134))
+* Fix of implicit back button ([PR #140](https://github.com/carp-dk/research.package/pull/140))
+* Fix of start & end time stamps ([#136](https://github.com/carp-dk/research.package/issues/136))
 
 ## 1.7.2
 
 * Upgrade of serialization
   * Upgrade to `carp_serializable` v. 2.0
   * Now using **camelCase** for JSON.
-  * Support for deserialization of all `RPResult` classes and sub-classes (polymorphic serialization using the `carp_serializable` package) (issue [#83](https://github.com/cph-cachet/research.package/issues/83))
+  * Support for deserialization of all `RPResult` classes and sub-classes (polymorphic serialization using the `carp_serializable` package) (issue [#83](https://github.com/carp-dk/research.package/issues/83))
 * Temporary fix of `rxdart` issue (#131).
 * Small upgrade to text and email in demo app.
 * Added support for Spanish (ES) in demo app.
@@ -269,35 +277,35 @@ Media can be accessed by providing a url in the protocol under an RPInstructionS
 
 ## 1.5.1
 
-* Fix issue [#115](https://github.com/cph-cachet/research.package/issues/115) by removing unused widgets, `simple_html_css` package
+* Fix issue [#115](https://github.com/carp-dk/research.package/issues/115) by removing unused widgets, `simple_html_css` package
 
 ## 1.5.0
 
-* Fix of issue [#111](https://github.com/cph-cachet/research.package/issues/111)
+* Fix of issue [#111](https://github.com/carp-dk/research.package/issues/111)
 * Fix of linter / static analysis issues
 
 ## 1.4.3
 
 * `DoubleQuestionFormat` and `IntegerQuestionFormat` now open a keyboard with only numbers, given that is the only accepted format.
 * `TextAnswerFormat` now has the possibility of disabling all the keyboard "helpers" (e.g., auto corrector, suggestions).
-* Fix of issue [#95](https://github.com/cph-cachet/research.package/issues/95).
+* Fix of issue [#95](https://github.com/carp-dk/research.package/issues/95).
 * Fix of a case in which an `RPStep` could be null.
 * Fix of `LateInitializationError` by removing late variables.
 
 ## 1.4.2
 
-* Fix UI bugs [#100](https://github.com/cph-cachet/research.package/issues/100) and [#101](https://github.com/cph-cachet/research.package/issues/101)
+* Fix UI bugs [#100](https://github.com/carp-dk/research.package/issues/100) and [#101](https://github.com/carp-dk/research.package/issues/101)
 
 ## 1.4.1
 
-* Fix of issue [#183](https://github.com/cph-cachet/research.package/issues/182)
+* Fix of deprecated `WillPopScope` (replaced by `PopScope`)
 
 ## 1.4.0
 
 * `steps` in `RPFormStep` are now called `questions`.
 * Improvements to API documentation
 * Upgrade to Dart 3 and Android APK upgrades
-* Fix of issue [#86](https://github.com/cph-cachet/research.package/issues/86)
+* Fix of issue [#86](https://github.com/carp-dk/research.package/issues/86)
 
 ## 1.3.2
 
@@ -388,7 +396,7 @@ Media can be accessed by providing a url in the protocol under an RPInstructionS
 
 ## 0.7.1
 
-* fix / enhancement of localization based on [issue #54](https://github.com/cph-cachet/research.package/issues/54).
+* fix / enhancement of localization based on [issue #54](https://github.com/carp-dk/research.package/issues/54).
 
 ## 0.7.0
 
@@ -412,8 +420,8 @@ Media can be accessed by providing a url in the protocol under an RPInstructionS
 
 ## 0.6.5+1
 
-* update to UI rendering in the Informed Consent based on PR [#51](https://github.com/cph-cachet/research.package/pull/51).
-* update to UI rendering in the Informed Consent based on PR [#50](https://github.com/cph-cachet/research.package/pull/50).
+* update to UI rendering in the Informed Consent based on PR [#51](https://github.com/carp-dk/research.package/pull/51).
+* update to UI rendering in the Informed Consent based on PR [#50](https://github.com/carp-dk/research.package/pull/50).
 * updating README to link to the new [tutorials on `carp.cachet.dk`](https://carp.cachet.dk/category/tutorials/).
 
 ## 0.6.4
@@ -469,7 +477,7 @@ Media can be accessed by providing a url in the protocol under an RPInstructionS
 
 ## 0.5.0
 
-* Included the [carp_core](https://pub.dev/packages/carp_core) which allow for de/serialization of RP models to/from json, while also supporting polymorphism (e.g., that an `RPAnswerFormat` can have different implementations). See [issue #12](https://github.com/cph-cachet/research.package/issues/12).
+* Included the [carp_core](https://pub.dev/packages/carp_core) which allow for de/serialization of RP models to/from json, while also supporting polymorphism (e.g., that an `RPAnswerFormat` can have different implementations). See [issue #12](https://github.com/carp-dk/research.package/issues/12).
 * all `.withParams()` and similar constructors have been replaced with named constructors (as recommended in Dart).
 * added unit test to verify json de/serialization.
 * all examples and the demo app updated accordingly.
