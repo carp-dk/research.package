@@ -1,32 +1,55 @@
 # Research Package
 
-[![pub package](https://img.shields.io/pub/v/research_package.svg)](https://pub.dartlang.org/packages/research_package)
-[![style: effective dart](https://img.shields.io/badge/style-pedandic_dart-40c4ff.svg)](https://pub.dev/packages/pedandic_dart)
-[![github stars](https://img.shields.io/github/stars/cph-cachet/research.package.svg?style=flat&logo=github&colorB=deeppink&label=stars)](https://github.com/cph-cachet/research.package)
-[![MIT License](https://img.shields.io/badge/license-MIT-purple.svg)](https://opensource.org/licenses/MIT)
+<p>
+  <a href="https://carp.dk"><img align="right" width="166" height="70" src="images/carp-x-dtu-logo.svg" alt="CARP x DTU"></a>
+  <a href="https://pub.dev/packages/research_package"><img src="https://img.shields.io/pub/v/research_package?logo=dart&amp;logoColor=white&amp;label=pub&amp;color=0175C2" alt="pub version"></a>
+  <a href="https://pub.dev/packages/research_package/score"><img src="https://img.shields.io/pub/points/research_package" alt="pub points"></a>
+  <a href="https://pub.dev/packages/research_package/score"><img src="https://img.shields.io/pub/likes/research_package" alt="pub likes"></a>
+  <a href="https://pub.dev/packages/research_package"><img src="https://img.shields.io/badge/platform-android%20%7C%20ios-lightgrey" alt="Android and iOS"></a>
+  <br>
+  <a href="https://github.com/carp-dk/research.package"><img src="https://img.shields.io/github/stars/carp-dk/research.package?logo=github" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/carp-dk/research.package?color=blue" alt="License: MIT"></a>
+  <br clear="right">
+</p>
 
-Research Package is a Flutter [package](https://pub.dartlang.org/packages/research_package) for building research study apps on Android and iOS using [Flutter](https://flutter.dev).
+Research Package is a [Flutter](https://flutter.dev) package for building research study apps on Android and iOS, made by the [Copenhagen Research Platform (CARP)](https://carp.dk) at the [Technical University of Denmark (DTU)](https://www.dtu.dk).
 
-Research Package is a Flutter implementation of the [Apple ResearchKit](https://www.researchandcare.org/researchkit/) available for iOS (just like [ResearchStack](https://github.com/ResearchStack/ResearchStack) is for Android). The overarching goal of ResearchPackage is to enable developers and researchers to design and build cross-platform (iOS and Android) research applications using the same codebase.
+Research Package is a Flutter implementation of the [Apple ResearchKit](https://github.com/ResearchKit/ResearchKit) available for iOS (just like [ResearchStack](https://github.com/ResearchStack/ResearchStack) is for Android). The overarching goal of ResearchPackage is to enable developers and researchers to design and build cross-platform (iOS and Android) research applications using the same codebase.
 
 Research Package is designed from the ground up to meet the requirements of most scientific research, including capturing participant consent, extensible input tasks, and the security and privacy needs necessary for IRB approval.
 The main features of Research Package are:
 
-- [Obtaining informed consent](https://carp.cachet.dk/obtaining-consent/) from participants, including support for a signature.
-- [Creating surveys](https://carp.cachet.dk/creating-a-survey/) and questionnaires with a wide range of answer formats (e.g., Likert scale, date pickers, image pickers, etc.), such as the [WHO5](https://www.psykiatri-regionh.dk/who-5/Documents/WHO-5%20questionaire%20-%20English.pdf) survey.
-- [Supporting localizations](https://carp.cachet.dk/localization/) of surveys and informed consent.
+- [Obtaining informed consent](https://carp.dk/obtaining-consent/) from participants, including support for a signature.
+- [Creating surveys](https://carp.dk/creating-a-survey/) and questionnaires with a wide range of answer formats (e.g., Likert scale, date pickers, image pickers, etc.), such as the [WHO5](https://www.psykiatri-regionh.dk/who-5/Documents/WHO-5%20questionaire%20-%20English.pdf) survey.
+- [Supporting localizations](https://carp.dk/localization/) of surveys and informed consent.
 
-Research Package is part of the overall [Copenhagen Research Platform (CARP)](https://carp.cachet.dk) with also provides a Flutter package for mobile and wearable sensing called [CARP Mobile Sensing](https://pub.dev/packages/carp_mobile_sensing).
-The [Pulmonary Monitor](https://github.com/cph-cachet/pulmonary_monitor_app) app shows how mobile sensing can be combined with collection of survey data from users.
+Research Package is part of the overall [Copenhagen Research Platform (CARP)](https://carp.dk), which also provides a Flutter package for mobile and wearable sensing called [CARP Mobile Sensing](https://pub.dev/packages/carp_mobile_sensing).
+The [Pulmonary Monitor](https://github.com/carp-dk/pulmonary_monitor_app) app shows how mobile sensing can be combined with collection of survey data from users.
+
+## Getting Started
+
+Add the package to your Flutter app:
+
+```shell
+flutter pub add research_package
+```
+
+Then import it:
+
+```dart
+import 'package:research_package/research_package.dart';
+```
+
+The [example app](example/) shows how to use all task and step types.
 
 ## Documentation
 
 There is a set of tutorials, describing:
 
-- the overall [software architecture](https://carp.cachet.dk/research-package-api/) of Research Package
-- how to create an [informed consent](https://carp.cachet.dk/obtaining-consent/) flow
-- how to define and run [user surveys](https://carp.cachet.dk/creating-a-survey/)
-- how to enable [localization](https://carp.cachet.dk/localization/)
+- the overall [software architecture](https://carp.dk/research-package-api/) of Research Package
+- how to create an [informed consent](https://carp.dk/obtaining-consent/) flow
+- how to define and run [user surveys](https://carp.dk/creating-a-survey/)
+- how to enable [localization](https://carp.dk/localization/)
 
 The [Research Package Flutter API](https://pub.dev/documentation/research_package/latest/) is available (and maintained) as part of the package release at pub.dev.
 
@@ -155,13 +178,13 @@ leading to the system alert, and offers no way of leaving without seeing that al
 [Human Interface Guidelines: Privacy](https://developer.apple.com/design/human-interface-guidelines/privacy).
 The consent UI enforces this, so a flow using `askPermission` passes review as it is:
 
-* An informed consent flow — any `RPOrderedTask` containing an `RPConsentReviewStep` — has **no
+- An informed consent flow — any `RPOrderedTask` containing an `RPConsentReviewStep` — has **no
   close button** in the top bar and **no cancel button** on the consent sections. It is left by
   pressing "DISAGREE" on the review step, which calls `RPUITask.onCancel` as a cancellation always
   has.
-* The visual consent step offers a "BACK" button for re-reading earlier sections. It is hidden on
+- The visual consent step offers a "BACK" button for re-reading earlier sections. It is hidden on
   the first section, and on any section which is still going to open a permission alert.
-* Once a section's permissions have been asked for, "BACK" reappears on it — the alert has been
+- Once a section's permissions have been asked for, "BACK" reappears on it — the alert has been
   seen, whatever the participant answered, so the screen is an ordinary consent section again.
 
 ### Health data
@@ -237,13 +260,13 @@ With **Swift Package Manager** this step is not needed — the macros are derive
 
 Only needed by apps which ask for health data, and so depend on the `health` plugin:
 
-* **Android** — `minSdkVersion 26`, and, in `AndroidManifest.xml`, a `<uses-permission android:name="android.permission.health.READ_*"/>` per
+- **Android** — `minSdkVersion 26`, and, in `AndroidManifest.xml`, a `<uses-permission android:name="android.permission.health.READ_*"/>` per
   data type, a `<package android:name="com.google.android.apps.healthdata"/>` entry under
   `<queries>`, an `androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE` intent filter on the main
   activity, and the `ViewPermissionUsageActivity` alias. `MainActivity` must extend
   `FlutterFragmentActivity` rather than `FlutterActivity`, or Health Connect cannot show its
   permission sheet on Android 14 and later.
-* **iOS** — an `IPHONEOS_DEPLOYMENT_TARGET` of **15.0** or higher, plus
+- **iOS** — an `IPHONEOS_DEPLOYMENT_TARGET` of **15.0** or higher, plus
   `NSHealthShareUsageDescription` and `NSHealthUpdateUsageDescription` in `Info.plist` and the
   **HealthKit** capability on the Runner target, added under "Signing & Capabilities" in Xcode.
   Without the capability the authorisation sheet never appears.
@@ -262,21 +285,21 @@ Only needed by apps which ask for health data, and so depend on the `health` plu
 
 ## Example Application
 
-There is an [example app](https://github.com/cph-cachet/research.package/tree/master/example) which demonstrates the different features of Research Package as implemented in a Flutter app.
+There is an [example app](https://github.com/carp-dk/research.package/tree/master/example) which demonstrates the different features of Research Package as implemented in a Flutter app.
 
 ## Who is backing this project?
 
-Research Package is made by the [Copenhagen Center for Health Technology (CACHET)](https://www.cachet.dk/) and is an important component in the [Copenhagen Research Platform (CARP)](https://carp.cachet.dk), which is used in a number of applications and studies.
-The current project maintainers are [Mads Vedel Saaby Christensen](https://github.com/MadsVSChristensen) and [Jakob E. Bardram](https://www.bardram.net).
+Research Package is made by the [Department of Health Technology](https://www.healthtech.dtu.dk/) at the [Technical University of Denmark](https://www.dtu.dk/english) and is an important component in the [Copenhagen Research Platform (CARP)](https://carp.dk), which is used in a number of applications and studies.
 
 ## How can I contribute?
 
 We are more than happy to take contributions and feedback.
-Use the [Issues](https://github.com/cph-cachet/research.package/issues) page to file an issue or feature request.
+Use the [Issues](https://github.com/carp-dk/research.package/issues) page to file an issue or feature request.
 Besides general help for enhancement and quality assurance (bug fixing), we welcome input on new answer types.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report issues, get help, and contribute code or translations,
+and [CONTRIBUTORS.md](CONTRIBUTORS.md) for the people who have contributed so far.
 
 ## License
 
-This software is copyright (c) [Copenhagen Center for Health Technology (CACHET)](https://www.cachet.dk/)
-at the [Technical University of Denmark (DTU)](https://www.dtu.dk).
-This software is available 'as-is' under a [MIT license](https://github.com/cph-cachet/research.package/blob/master/LICENSE).
+This software is copyright (c) the [Copenhagen Research Platform (CARP)](https://carp.dk/) at the [Technical University of Denmark (DTU)](https://www.dtu.dk).
+This software is made available 'as-is' under an MIT [license](LICENSE).
