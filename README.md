@@ -7,6 +7,7 @@
   <a href="https://pub.dev/packages/research_package/score"><img src="https://img.shields.io/pub/likes/research_package" alt="pub likes"></a>
   <a href="https://pub.dev/packages/research_package"><img src="https://img.shields.io/badge/platform-android%20%7C%20ios-lightgrey" alt="Android and iOS"></a>
   <br>
+  <a href="https://github.com/carp-dk/research.package/actions/workflows/ci.yml"><img src="https://github.com/carp-dk/research.package/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/carp-dk/research.package"><img src="https://img.shields.io/github/stars/carp-dk/research.package?logo=github" alt="GitHub stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/carp-dk/research.package?color=blue" alt="License: MIT"></a>
   <br clear="right">
