@@ -40,7 +40,7 @@ dev_dependencies:
   # research_package do not get the health or permission_handler plugins.
   flutter_localizations:
     sdk: flutter
-  health: '>=13.0.0 <14.0.0'
+  health: '>=14.0.0 <15.0.0'
   permission_handler: '>=12.0.0 <13.0.0'
   build_runner: any
   json_serializable: any

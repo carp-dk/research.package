@@ -261,7 +261,9 @@ With **Swift Package Manager** this step is not needed — the macros are derive
 
 Only needed by apps which ask for health data, and so depend on the `health` plugin:
 
-- **Android** — `minSdkVersion 26`, and, in `AndroidManifest.xml`, a `<uses-permission android:name="android.permission.health.READ_*"/>` per
+- **Android** — `minSdkVersion 26`; `compileSdk` 37 (above Flutter's default of 36), which
+  `health` 14's Health Connect client library needs, built with Android Gradle Plugin 9.1.0 or
+  later and Gradle 9.3.1 or later; and, in `AndroidManifest.xml`, a `<uses-permission android:name="android.permission.health.READ_*"/>` per
   data type, a `<package android:name="com.google.android.apps.healthdata"/>` entry under
   `<queries>`, an `androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE` intent filter on the main
   activity, and the `ViewPermissionUsageActivity` alias. `MainActivity` must extend
