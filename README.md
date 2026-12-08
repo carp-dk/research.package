@@ -5,7 +5,7 @@
   <a href="https://pub.dev/packages/research_package"><img src="https://img.shields.io/pub/v/research_package?logo=dart&amp;logoColor=white&amp;label=pub&amp;color=0175C2" alt="pub version"></a>
   <a href="https://pub.dev/packages/research_package/score"><img src="https://img.shields.io/pub/points/research_package" alt="pub points"></a>
   <a href="https://pub.dev/packages/research_package/score"><img src="https://img.shields.io/pub/likes/research_package" alt="pub likes"></a>
-  <a href="https://pub.dev/packages/research_package"><img src="https://img.shields.io/badge/platform-android%20%7C%20ios-lightgrey" alt="Android and iOS"></a>
+  <a href="https://img.shields.io/badge/platform-android%20%7C%20ios-lightgrey" alt="Android and iOS"></a>
   <br>
   <a href="https://github.com/carp-dk/research.package/actions/workflows/ci.yml"><img src="https://github.com/carp-dk/research.package/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/carp-dk/research.package"><img src="https://img.shields.io/github/stars/carp-dk/research.package?logo=github" alt="GitHub stars"></a>
@@ -15,280 +15,321 @@
 
 Research Package is a [Flutter](https://flutter.dev) package for building research study apps on Android and iOS, made by the [Copenhagen Research Platform (CARP)](https://carp.dk) at the [Technical University of Denmark (DTU)](https://www.dtu.dk).
 
-Research Package is a Flutter implementation of the [Apple ResearchKit](https://github.com/ResearchKit/ResearchKit) available for iOS (just like [ResearchStack](https://github.com/ResearchStack/ResearchStack) is for Android). The overarching goal of ResearchPackage is to enable developers and researchers to design and build cross-platform (iOS and Android) research applications using the same codebase.
+Research Package is a Flutter implementation of [Apple ResearchKit](https://github.com/ResearchKit/ResearchKit) (just like [ResearchStack](https://github.com/ResearchStack/ResearchStack) is for Android). Its goal is to let developers and researchers design and run cross-platform (iOS and Android) research studies from a single codebase.
 
-Research Package is designed from the ground up to meet the requirements of most scientific research, including capturing participant consent, extensible input tasks, and the security and privacy needs necessary for IRB approval.
-The main features of Research Package are:
+Designed from the ground up for scientific and clinical studies (including IRB-ready participant onboarding), Research Package lets you:
 
-- [Obtaining informed consent](https://carp.dk/obtaining-consent/) from participants, including support for a signature.
-- [Creating surveys](https://carp.dk/creating-a-survey/) and questionnaires with a wide range of answer formats (e.g., Likert scale, date pickers, image pickers, etc.), such as the [WHO5](https://www.psykiatri-regionh.dk/who-5/Documents/WHO-5%20questionaire%20-%20English.pdf) survey.
-- [Supporting localizations](https://carp.dk/localization/) of surveys and informed consent.
+- [**Build surveys & questionnaires**](https://docs.carp.dk/docs/flutter-plugins/research-package/tasks-and-steps) from ready-made steps and [seven answer formats](https://docs.carp.dk/docs/flutter-plugins/research-package/answer-formats) (choices, sliders, image pickers, date/time pickers, numbers, text, and multi-question forms), such as the [WHO-5](https://www.psykiatri-regionh.dk/who-5/Documents/WHO-5%20questionaire%20-%20English.pdf) well-being index.
+- [**Branch dynamically**](https://docs.carp.dk/docs/flutter-plugins/research-package/branching) by skipping, jumping to, or filtering follow-up steps based on previous answers.
+- [**Obtain informed consent**](https://docs.carp.dk/docs/flutter-plugins/research-package/informed-consent) section by section, [request OS & health permissions in context](https://docs.carp.dk/docs/flutter-plugins/research-package/permissions), and collect a participant's name and drawn signature.
+- [**Run interactive active tasks**](https://docs.carp.dk/docs/flutter-plugins/research-package/activity-steps) with built-in stage timing and gesture logging (used by [`cognition_package`](https://pub.dev/packages/cognition_package) for cognitive assessments).
+- [**Serialize tasks and results to JSON**](https://docs.carp.dk/docs/flutter-plugins/research-package/json) so studies can be hosted on a server and timestamped answers exported cleanly.
+- [**Localize and theme every screen**](https://docs.carp.dk/docs/flutter-plugins/research-package/localization) with seven built-in languages, nested keys, interpolation, CLDR plurals, and standard Material theming.
 
-Research Package is part of the overall [Copenhagen Research Platform (CARP)](https://carp.dk), which also provides a Flutter package for mobile and wearable sensing called [CARP Mobile Sensing](https://pub.dev/packages/carp_mobile_sensing).
-The [Pulmonary Monitor](https://github.com/carp-dk/pulmonary_monitor_app) app shows how mobile sensing can be combined with collection of survey data from users.
+Research Package is part of the [Copenhagen Research Platform (CARP)](https://carp.dk), which also provides [CARP Mobile Sensing](https://pub.dev/packages/carp_mobile_sensing) for mobile and wearable sensing (connected via [`carp_survey_package`](https://pub.dev/packages/carp_survey_package)).
+The [Pulmonary Monitor](https://github.com/carp-dk/pulmonary_monitor_app) app shows how mobile sensing and user surveys work together in a real study.
+
+---
 
 ## Getting Started
 
-Add the package to your Flutter app:
+Add `research_package` (and `flutter_localizations` for localized Material/Cupertino widgets) to your Flutter app:
 
 ```shell
 flutter pub add research_package
+flutter pub add "flutter_localizations@{sdk: flutter}"
 ```
 
-Then import it:
+Initialize the package at startup (registers JSON serialization and an optional permission requester) and add the localization delegates to your `MaterialApp`:
 
 ```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:research_package/research_package.dart';
+
+void main() {
+  ResearchPackage.ensureInitialized();
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    supportedLocales: const [Locale('en')],
+    localizationsDelegates: [
+      RPLocalizations.delegate, // loads package texts + assets/lang/<lang>.json
+      GlobalMaterialLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+    ],
+    home: const HomePage(),
+  );
+}
 ```
 
-The [example app](example/) shows how to use all task and step types.
+> If your app does not have its own `assets/lang/<lang>.json` translation files yet, use `RPLocalizationsDelegate(loaders: const [])` in place of `RPLocalizations.delegate`. See the full [Installation guide](https://docs.carp.dk/docs/flutter-plugins/research-package/installation) for asset setup and Android/iOS minimums.
 
-## Documentation
+### How It Works
 
-There is a set of tutorials, describing:
+Every study flow follows three simple pieces:
 
-- the overall [software architecture](https://carp.dk/research-package-api/) of Research Package
-- how to create an [informed consent](https://carp.dk/obtaining-consent/) flow
-- how to define and run [user surveys](https://carp.dk/creating-a-survey/)
-- how to enable [localization](https://carp.dk/localization/)
+1. **Define a task** (`RPOrderedTask` or `RPNavigableOrderedTask`) containing a list of steps.
+2. **Present it** with `RPUITask`, which renders one screen per step, tracks progress, and validates answers.
+3. **Collect the result** in `onSubmit` as a single timestamped, JSON-serializable `RPTaskResult`.
 
-The [Research Package Flutter API](https://pub.dev/documentation/research_package/latest/) is available (and maintained) as part of the package release at pub.dev.
+```dart
+final task = RPOrderedTask(
+  identifier: 'dailyCheckIn',
+  steps: [
+    RPQuestionStep(
+      identifier: 'stressNow',
+      title: 'How stressed do you feel right now?',
+      answerFormat: RPSliderAnswerFormat(
+        minValue: 0,
+        maxValue: 10,
+        divisions: 10,
+        suffix: ' / 10',
+      ),
+    ),
+    RPCompletionStep(
+      identifier: 'done',
+      title: 'Thank you',
+      text: 'Your answer has been saved.',
+    ),
+  ],
+);
+
+Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (_) => RPUITask(
+      task: task,
+      onSubmit: (RPTaskResult result) => print(jsonEncode(result)),
+      onCancel: (RPTaskResult? partialResult) => print('Task cancelled'),
+    ),
+  ),
+);
+```
+
+See the [Quickstart](https://docs.carp.dk/docs/flutter-plugins/research-package/quickstart) and [Running Tasks](https://docs.carp.dk/docs/flutter-plugins/research-package/running-tasks) guides for complete runnable examples, lifecycle rules, and `closeAfterFinished` handling.
+
+---
+
+## Surveys, Steps & Answer Formats
+
+Research Package gives you out-of-the-box UI screens for every common survey pattern. Participants cannot advance past a required question until they provide a valid answer, while `optional: true` adds a skip button.
+
+| Single Choice | Image Choice | Slider | Multi-Question Form |
+| :---: | :---: | :---: | :---: |
+| <img src="images/survey-choice.png" width="180" alt="Single choice question screen"> | <img src="images/survey-image-choice.png" width="180" alt="Image choice mood screen"> | <img src="images/survey-slider.png" width="180" alt="Slider question screen"> | <img src="images/survey-form.png" width="180" alt="Multi-question form screen"> |
+
+### Step Types
+
+| Step | Purpose | Recorded Result |
+| --- | --- | --- |
+| `RPInstructionStep` | Intro or guidance screen with optional image, audio player, video player (asset or URL), and a *Learn more* page | None |
+| `RPQuestionStep` | Asks a single question using any `RPAnswerFormat` | `RPStepResult` |
+| `RPFormStep` | Groups multiple `RPQuestionStep`s onto one scrollable page, with optional timed auto-skip | Nested `RPStepResult` per question |
+| `RPTimerStep` | Enforces a wait countdown (e.g., resting period), with optional chime and auto-advance | None |
+| `RPCompletionStep` | Closing confirmation screen with a `DONE` button | None |
+| `RPVisualConsentStep` | Walks through an `RPConsentDocument` one section per page and optionally requests OS permissions | `RPPermissionResult` (when asking) |
+| `RPConsentReviewStep` | Displays the full consent text for agreement and optional name + finger-drawn signature | `RPConsentSignatureResult` |
+| `RPActivityStep` | Base class for interactive tasks (e.g., reaction time or cognitive tests) with event logging | `RPActivityResult` |
+
+### Answer Formats
+
+| Answer Format | UI Input | Stored Value |
+| --- | --- | --- |
+| `RPChoiceAnswerFormat` | Single-choice radio list or multiple-choice checkboxes; supports per-choice info pages (`detailText`) and inline free-text options (`isFreeText`) | `List<RPChoice>` |
+| `RPIntegerAnswerFormat` | Range-validated whole number input with optional unit `suffix` | `String` |
+| `RPDoubleAnswerFormat` | Range-validated decimal number input with optional unit `suffix` | `String` |
+| `RPSliderAnswerFormat` | Discrete or continuous slider card with optional `prefix` and `suffix` | `double` |
+| `RPImageChoiceAnswerFormat` | Tappable image grid with selection highlight and caption | `RPImageChoice` |
+| `RPDateTimeAnswerFormat` | Date, time of day, or combined date & time wheel picker | `String` |
+| `RPTextAnswerFormat` | Free-text entry with optional `hintText`, `autoFocus`, and `disableHelpers` (disables autocorrect/suggestions for cognitive tests) | `String` |
+
+For every parameter and behavior, see [Tasks and Steps](https://docs.carp.dk/docs/flutter-plugins/research-package/tasks-and-steps), [Answer Formats](https://docs.carp.dk/docs/flutter-plugins/research-package/answer-formats), and the [Creating a Survey tutorial](https://docs.carp.dk/docs/flutter-plugins/research-package/tutorials/creating-a-survey).
+
+---
+
+## Branching & Conditional Navigation
+
+Use `RPNavigableOrderedTask` when later questions depend on earlier answers. Navigable tasks automatically provide history-aware `BACK` navigation — if a participant goes back and changes an answer, rules re-evaluate cleanly.
+
+Three navigation rules are built in:
+
+- **`RPStepJumpRule`** — Jumps to a step based on a selected choice's `value` (great for skip logic).
+- **`RPDirectStepNavigationRule`** — Always jumps to a fixed step identifier (great for rejoining branches).
+- **`RPStepReorganizerRule`** — Keeps only the follow-up steps matching the choices selected in a multiple-choice question.
+
+```dart
+final task = RPNavigableOrderedTask(
+  identifier: 'smokingSurvey',
+  steps: [smokingQuestion, cigarettesPerDayQuestion, completionStep],
+)..setNavigationRuleForTriggerStepIdentifier(
+    RPStepJumpRule(answerMap: {
+      1: cigarettesPerDayQuestion.identifier, // Yes -> ask follow-up
+      0: completionStep.identifier,           // No  -> skip to end
+    }),
+    smokingQuestion.identifier,
+  );
+```
+
+See the [Branching guide](https://docs.carp.dk/docs/flutter-plugins/research-package/branching) for multi-branch examples, reorganizer rules, and JSON representation.
+
+---
+
+## Informed Consent & Permissions
+
+Research Package provides a structured, IRB-friendly informed consent workflow built around `RPConsentDocument`.
+
+| Visual Section | Data Collection List | Full Review | Name & Signature |
+| :---: | :---: | :---: | :---: |
+| <img src="images/consent-overview.png" width="180" alt="Visual consent overview screen"> | <img src="images/consent-data-collection.png" width="180" alt="Passive data collection consent screen"> | <img src="images/consent-review.png" width="180" alt="Consent document review screen"> | <img src="images/consent-signature.png" width="180" alt="Consent name and signature screen"> |
+
+1. **Explain the study section by section** (`RPVisualConsentStep`) using 27 built-in `RPConsentSectionType`s — covering overview, privacy, time commitment, withdrawing, expandable data-collection lists (`PassiveDataCollection`, `UserDataCollection`, `HealthDataCollection`), permission rationales, or your own `Custom` sections with custom illustrations.
+2. **Review and sign** (`RPConsentReviewStep`) by presenting the complete document, asking for explicit agreement (`AGREE` / `DISAGREE`), and optionally capturing the participant's name and finger-drawn signature (`RPConsentSignature`).
+
+```dart
+final document = RPConsentDocument(
+  title: 'Sleep & Activity Study',
+  sections: [
+    RPConsentSection(
+      type: RPConsentSectionType.Overview,
+      summary: 'This study looks at how daily activity relates to sleep.',
+      content: 'Full study details shown under "Learn more" and in the review.',
+    ),
+    RPConsentSection(
+      type: RPConsentSectionType.Location,
+      summary: 'We use your location to understand daily mobility patterns.',
+      content: 'Coarse location data is stored pseudonymized.',
+      permissions: [RPPermissionType.location],
+    ),
+  ],
+)..addSignature(RPConsentSignature(identifier: 'participantSignature'));
+
+final consentTask = RPOrderedTask(
+  identifier: 'consentTask',
+  steps: [
+    RPVisualConsentStep(
+      identifier: 'visualConsent',
+      consentDocument: document,
+      askPermission: true, // prompts in context when tapping NEXT
+    ),
+    RPConsentReviewStep(
+      identifier: 'consentReview',
+      title: 'Consent Review',
+      consentDocument: document,
+      reasonForConsent: 'By tapping AGREE, you consent to participate.',
+    ),
+    RPCompletionStep(
+      identifier: 'done',
+      title: 'Thank you',
+      text: 'Your signed consent has been saved.',
+    ),
+  ],
+);
+```
+
+### Asking for OS & Health Permissions in Context
+
+When `askPermission: true` is set on `RPVisualConsentStep`, tapping **NEXT** on a section that declares `permissions` (or `healthDataTypes` for Apple HealthKit / Android Health Connect) triggers the native OS dialog right while the rationale is on screen — following Apple and Google's privacy guidelines:
+
+- **No forced native plugins (v4.0+):** Research Package itself does not depend on `permission_handler` or `health` (so apps that don't read health data never link HealthKit or get rejected by App Store review). Instead, your app supplies a `permissionRequester` callback to `ResearchPackage.ensureInitialized(permissionRequester: ...)`. A complete, copy-ready implementation is included in [`example/lib/permissions.dart`](example/lib/permissions.dart).
+- **App Review-friendly navigation:** Consent flows omit the close button in the top bar and hide `BACK` on sections with pending permission prompts so participants always see the prompt before moving on; they can decline the study at any time via **DISAGREE** on the review step.
+- **Non-blocking results:** Every prompt outcome (`granted`, `denied`, `permanentlyDenied`, `restricted`, `unsupported`, `unknown`) is recorded in an `RPPermissionResult` on the task result without blocking the flow.
+
+See [Informed Consent](https://docs.carp.dk/docs/flutter-plugins/research-package/informed-consent), [Permissions](https://docs.carp.dk/docs/flutter-plugins/research-package/permissions) (including Android manifest, iOS `Info.plist`, HealthKit, and Health Connect setup), the [Obtaining Consent tutorial](https://docs.carp.dk/docs/flutter-plugins/research-package/tutorials/obtaining-consent), and [Migrate to 4.0](https://docs.carp.dk/docs/flutter-plugins/research-package/migration).
+
+---
+
+## Interactive Activity Steps
+
+Beyond surveys and consent, you can subclass `RPActivityStep` to embed interactive, timed tests (such as reaction time, tapping, or memory tasks) directly inside any `RPOrderedTask`.
+
+Override `stepBody(onResultChange, eventLogger)` to render your test widget. The injected `RPActivityEventLogger` timestamps each stage (`instructionStarted`, `testStarted`, `testEnded`, `resultsShown`) and logs participant gestures (`addCorrectGesture` / `addWrongGesture`) into an `RPActivityResult`.
+
+For a library of ready-made cognitive assessments built on `RPActivityStep`, see [`cognition_package`](https://pub.dev/packages/cognition_package). For how to build your own, see the [Activity Steps guide](https://docs.carp.dk/docs/flutter-plugins/research-package/activity-steps).
+
+---
+
+## Structured Results & JSON Serialization
+
+Every run produces a single `RPTaskResult` containing timestamps and a map of step results keyed by step identifier (`RPStepResult`, `RPConsentSignatureResult`, `RPPermissionResult`, and `RPActivityResult`). If a participant leaves early, `onCancel` receives the partial result collected so far.
+
+Every model class — tasks, steps, answer formats, navigation rules, consent documents, and results — serializes cleanly to and from JSON. This lets you define or update study protocols on a backend server without shipping a new app release:
+
+```dart
+// Load a survey or consent flow from JSON (after ResearchPackage.ensureInitialized())
+final task = RPOrderedTask.fromJson(
+  jsonDecode(jsonString) as Map<String, dynamic>,
+);
+
+// Read a step answer in Dart
+final stepResult = taskResult.getStepResultForIdentifier('stressNow');
+if (stepResult is RPStepResult) {
+  final answer = stepResult.results[RPStepResult.DEFAULT_KEY];
+}
+
+// Export the complete task result to JSON
+final jsonOutput = jsonEncode(taskResult);
+```
+
+See [Results](https://docs.carp.dk/docs/flutter-plugins/research-package/results) and [JSON Surveys](https://docs.carp.dk/docs/flutter-plugins/research-package/json) for answer types, timestamps, JSON schemas, and registering custom step subclasses.
+
+---
 
 ## Localization
 
-Translations live in `assets/lang/<languageCode>.json` and are looked up with
-`RPLocalizations.of(context)?.translate('key')`. A key which is not translated is returned as-is, so
-it is safe to pass text which may be either a key or a literal.
+Research Package ships with built-in UI translations in **seven languages** — Chinese (Simplified, `zh`), Danish (`da`), English (`en`), French (`fr`), Hungarian (`hu`), Portuguese (`pt`), and Spanish (`es`).
 
-**Nested keys.** Translations may be nested and are addressed with a dot-separated path. These two
-files are equivalent, so nested and dot-separated files can be mixed freely and existing flat files
-keep working untouched:
+Every text in a task can be either plain text or a translation key stored in `assets/lang/<languageCode>.json`. Unknown keys are returned unchanged, so you can mix literal strings and keys freely. `RPLocalizations` also supports:
 
-```json
-{ "pages": { "task_list": { "title": "Tasks", "description": "Your tasks" } } }
-{ "pages.task_list.title": "Tasks", "pages.task_list.description": "Your tasks" }
-```
+- **Nested JSON keys** addressed with dot notation (`pages.task_list.title`)
+- **`{{placeholder}}` interpolation** via `args`
+- **CLDR pluralization** via `count` (`_zero`, `_one`, `_two`, `_few`, `_many`, `_other`)
+- **Custom sources** via `RPLocalizationsDelegate` with `AssetLocalizationLoader`, `MapLocalizationLoader`, or your own network `LocalizationLoader`
 
 ```dart
-locale.translate('pages.task_list.title'); // 'Tasks'
+final locale = RPLocalizations.of(context);
+locale?.translate('home.greeting', args: {'name': 'Anna'}); // "Hello Anna"
+locale?.translate('home.tasks', count: 3);                  // "3 tasks left"
 ```
 
-**Interpolation.** `{{placeholder}}` values are filled in from `args`. A placeholder with no
-matching argument is left in place, so a forgotten argument is visible rather than silently blank. A
-single brace is always literal.
+See [Localization](https://docs.carp.dk/docs/flutter-plugins/research-package/localization) and the [Localizing an App tutorial](https://docs.carp.dk/docs/flutter-plugins/research-package/tutorials/localizing-an-app) for the full list of built-in keys, adding new languages, and dynamic reloading.
 
-```json
-{ "greeting": "Hello {{name}}, you have {{n}} messages" }
-```
+---
 
-```dart
-locale.translate('greeting', args: {'name': 'Bo', 'n': 3});
-// 'Hello Bo, you have 3 messages'
-```
+## Customization & Theming
 
-**Plurals.** Give a key one variant per plural category using the `_zero`, `_one`, `_two`, `_few`,
-`_many` and `_other` suffixes, and pass a `count`. The category is picked using the CLDR rules of the
-locale, so a language which needs `_few` and `_many` gets them. `count` is also available to the
-translation as `{{count}}` without passing it in `args`.
+All screens are built with Material widgets and inherit colors, typography, and button styles from your app's `ThemeData`. If you want the CARP look-and-feel shown in the screenshots above, add [`carp_themes_package`](https://pub.dev/packages/carp_themes_package) and pass `theme: carpTheme` to your `MaterialApp`.
 
-```json
-{
-  "tasks_zero": "All done",
-  "tasks_one": "{{count}} task left",
-  "tasks_other": "{{count}} tasks left"
-}
-```
+You can also customize the task chrome directly on `RPUITask`:
 
-```dart
-locale.translate('tasks', count: 0); // 'All done'
-locale.translate('tasks', count: 1); // '1 task left'
-locale.translate('tasks', count: 5); // '5 tasks left'
-```
+- Swap the top logo and bar color with `carouselBarImage` and `carouselBarBackgroundColor`, or replace the entire top bar via `carouselBarBuilder`.
+- Customize the advance button with `nextButtonText` (task-wide or per-step via `RPStep.nextButtonText`) and `nextButtonStyle`, or replace the entire bottom bar via `bottomNavigationBuilder` using `RPTaskNavigation`.
 
-Which categories apply depends on the language — English only ever uses `_one` and `_other`. The one
-exception is `_zero`, which is used for a `count` of exactly 0 in any language when present. A
-category which is not translated falls back to `_other`, and a key with no plural variants at all
-falls back to the key itself.
+See [Theming](https://docs.carp.dk/docs/flutter-plugins/research-package/theming) and [Running Tasks](https://docs.carp.dk/docs/flutter-plugins/research-package/running-tasks) for details, including dark theme notes.
 
-## OS permissions
+---
 
-A consent section can declare the OS permissions its text explains the need for. When the visual
-consent step opts in with `askPermission: true`, tapping "NEXT" on that section triggers the native
-permission dialog — so the participant is asked in context, while the explanation is on screen,
-which is what both Apple and Google ask for.
+## Documentation
 
-```dart
-RPConsentSection(
-  type: RPConsentSectionType.Location,
-  summary: 'We use your location to study how you move around.',
-  content: 'The longer explanation shown under "Learn more"...',
-  permissions: [RPPermissionType.location],
-);
+Full guides, tutorials, and reference pages live at **[docs.carp.dk/docs/flutter-plugins/research-package](https://docs.carp.dk/docs/flutter-plugins/research-package)**:
 
-RPVisualConsentStep(
-  identifier: 'visualStep',
-  consentDocument: consentDocument,
-  askPermission: true, // off by default - nothing is requested without this
-);
-```
-
-The outcome of every request is collected in an `RPPermissionResult` added to the `RPTaskResult`
-under the identifier of the visual consent step. A denied permission is recorded but never blocks the
-participant.
-
-### Asking for permissions
-
-**Research Package does not talk to the platform about permissions itself** — the app does, by
-passing a requester to `ResearchPackage.ensureInitialized`. A dependency on a native plugin would be forced on every app
-using this package: the [health](https://pub.dev/packages/health) plugin, for instance, links
-HealthKit, and App Store review rejects an app which links HealthKit without using it. Until a
-requester is set, every permission resolves to `RPPermissionStatus.unsupported`.
-
-```dart
-void main() {
-  ResearchPackage.ensureInitialized(
-    permissionRequester: (type, {healthDataTypes = const []}) async {
-      switch (type) {
-        case RPPermissionType.health:
-          return requestHealthData(healthDataTypes);
-        case RPPermissionType.camera:
-          return statusOf(await Permission.camera.request());
-        // ...
-      }
-    },
-  );
-
-  runApp(const MyApp());
-}
-```
-
-The example app has a complete requester, built on
-[permission_handler](https://pub.dev/packages/permission_handler) and `health`, which can be copied
-as is — see [`example/lib/permissions.dart`](example/lib/permissions.dart). It also handles the cases
-which are not one-to-one: background location asks for foreground location first, Bluetooth on
-Android asks for the "Nearby devices" pair, battery optimization is `unsupported` on iOS, and
-activity recognition comes from the motion sensors on iOS.
-
-An exception thrown by the requester is caught and recorded as `unknown`, so it never interrupts the
-consent flow.
-
-### Navigation in a consent flow
-
-Apple requires that a screen explaining an upcoming permission request carries a single button,
-leading to the system alert, and offers no way of leaving without seeing that alert — see
-[Human Interface Guidelines: Privacy](https://developer.apple.com/design/human-interface-guidelines/privacy).
-The consent UI enforces this, so a flow using `askPermission` passes review as it is:
-
-- An informed consent flow — any `RPOrderedTask` containing an `RPConsentReviewStep` — has **no
-  close button** in the top bar and **no cancel button** on the consent sections. It is left by
-  pressing "DISAGREE" on the review step, which calls `RPUITask.onCancel` as a cancellation always
-  has.
-- The visual consent step offers a "BACK" button for re-reading earlier sections. It is hidden on
-  the first section, and on any section which is still going to open a permission alert.
-- Once a section's permissions have been asked for, "BACK" reappears on it — the alert has been
-  seen, whatever the participant answered, so the screen is an ordinary consent section again.
-
-### Health data
-
-Health data is the one entry in `RPPermissionType` which is not a single OS permission. Apple
-HealthKit and Android Health Connect authorise each data type on its own — there are over a hundred
-of them — so a section which lists `RPPermissionType.health` must also say *which* types it needs,
-in `healthDataTypes`. Without them there is nothing to request and the permission resolves to
-`RPPermissionStatus.unsupported`.
-
-```dart
-RPConsentSection(
-  type: RPConsentSectionType.Health,
-  summary: 'We read your steps and sleep to see how your activity changes.',
-  permissions: [RPPermissionType.health],
-  healthDataTypes: [HealthDataType.STEPS.name, HealthDataType.SLEEP_ASLEEP.name],
-);
-```
-
-Each entry of `healthDataTypes` is the name of a `HealthDataType` of the `health` plugin, and is
-passed as is to the requester. The example's `requestHealthData()` reads them with
-`HealthDataType.values.byName`, and also handles Google Health Connect — a separate app below
-Android 14 — being missing, which the plugin throws on.
-
-**On iOS the recorded status is optimistic.** HealthKit deliberately does not disclose whether read
-access was granted — an app cannot tell "not permitted" from "no data" — so `granted` there means
-the authorisation sheet was shown without error, not that the participant agreed. Android Health
-Connect reports the real outcome.
-
-### Platform setup
-
-Only needed by apps which use `askPermission`, and written for a requester built on
-`permission_handler` and `health` like the example's.
-
-**Android** — declare each permission in `android/app/src/main/AndroidManifest.xml`. An undeclared
-permission is reported as permanently denied without showing a dialog.
-
-```xml
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-<uses-permission android:name="android.permission.RECORD_AUDIO"/>
-<uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
-```
-
-**iOS** — add a usage description per permission to `ios/Runner/Info.plist`; iOS terminates the app
-if one is missing. For example `NSLocationWhenInUseUsageDescription`,
-`NSMicrophoneUsageDescription` and `NSMotionUsageDescription` (which also covers
-`RPPermissionType.activityRecognition`, since iOS reads activity through CoreMotion).
-
-If the app integrates plugins with **CocoaPods**, each permission additionally has to be enabled in
-`ios/Podfile` — `permission_handler` compiles every permission out of the build unless its macro is
-set:
-
-```ruby
-post_install do |installer|
-  installer.pods_project.targets.each do |target|
-    flutter_additional_ios_build_settings(target)
-    target.build_configurations.each do |config|
-      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
-        '$(inherited)',
-        'PERMISSION_LOCATION_WHENINUSE=1', # use PERMISSION_LOCATION=1 for locationAlways
-        'PERMISSION_MICROPHONE=1',
-        'PERMISSION_SENSORS=1',            # activityRecognition and sensors
-      ]
-    end
-  end
-end
-```
-
-With **Swift Package Manager** this step is not needed — the macros are derived from the
-`Info.plist` keys above.
-
-#### Health data
-
-Only needed by apps which ask for health data, and so depend on the `health` plugin:
-
-- **Android** — `minSdkVersion 26`; `compileSdk` 37 (above Flutter's default of 36), which
-  `health` 14's Health Connect client library needs, built with Android Gradle Plugin 9.1.0 or
-  later and Gradle 9.3.1 or later; and, in `AndroidManifest.xml`, a `<uses-permission android:name="android.permission.health.READ_*"/>` per
-  data type, a `<package android:name="com.google.android.apps.healthdata"/>` entry under
-  `<queries>`, an `androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE` intent filter on the main
-  activity, and the `ViewPermissionUsageActivity` alias. `MainActivity` must extend
-  `FlutterFragmentActivity` rather than `FlutterActivity`, or Health Connect cannot show its
-  permission sheet on Android 14 and later.
-- **iOS** — an `IPHONEOS_DEPLOYMENT_TARGET` of **15.0** or higher, plus
-  `NSHealthShareUsageDescription` and `NSHealthUpdateUsageDescription` in `Info.plist` and the
-  **HealthKit** capability on the Runner target, added under "Signing & Capabilities" in Xcode.
-  Without the capability the authorisation sheet never appears.
-
-  Raising the deployment target is not enough on its own when the project uses Swift Package
-  Manager. `FlutterGeneratedPluginSwiftPackage` is regenerated with Flutter's own minimum of iOS
-  13.0 whenever the plugin list is refreshed — which `flutter pub get` does — and is only raised to
-  match the project's target by `flutter build` and `flutter run`. Those two therefore always work.
-  Building straight from Xcode after a `flutter pub get` fails with *"The package product 'health'
-  requires minimum platform version 15.0 for the iOS platform, but this target supports 13.0"*;
-  `flutter build ios --config-only` repairs it. Build through Flutter rather than Xcode's own Run
-  button to avoid it entirely.
-
-`example/` is set up this way and can be copied from — see its `AndroidManifest.xml`,
-`MainActivity.kt`, `build.gradle.kts`, `Info.plist` and `Runner.entitlements`.
+| Topic | Guides & Tutorials |
+| --- | --- |
+| **Start here** | [Overview](https://docs.carp.dk/docs/flutter-plugins/research-package) · [Installation](https://docs.carp.dk/docs/flutter-plugins/research-package/installation) · [Quickstart](https://docs.carp.dk/docs/flutter-plugins/research-package/quickstart) |
+| **Surveys** | [Tasks & Steps](https://docs.carp.dk/docs/flutter-plugins/research-package/tasks-and-steps) · [Answer Formats](https://docs.carp.dk/docs/flutter-plugins/research-package/answer-formats) · [Branching](https://docs.carp.dk/docs/flutter-plugins/research-package/branching) · [Creating a Survey Tutorial](https://docs.carp.dk/docs/flutter-plugins/research-package/tutorials/creating-a-survey) |
+| **Consent & Permissions** | [Informed Consent](https://docs.carp.dk/docs/flutter-plugins/research-package/informed-consent) · [Permissions](https://docs.carp.dk/docs/flutter-plugins/research-package/permissions) · [Obtaining Consent Tutorial](https://docs.carp.dk/docs/flutter-plugins/research-package/tutorials/obtaining-consent) |
+| **Data & Extensions** | [Results](https://docs.carp.dk/docs/flutter-plugins/research-package/results) · [JSON Surveys](https://docs.carp.dk/docs/flutter-plugins/research-package/json) · [Activity Steps](https://docs.carp.dk/docs/flutter-plugins/research-package/activity-steps) |
+| **UI & Localization** | [Running Tasks](https://docs.carp.dk/docs/flutter-plugins/research-package/running-tasks) · [Theming](https://docs.carp.dk/docs/flutter-plugins/research-package/theming) · [Localization](https://docs.carp.dk/docs/flutter-plugins/research-package/localization) · [Localizing an App Tutorial](https://docs.carp.dk/docs/flutter-plugins/research-package/tutorials/localizing-an-app) |
+| **Upgrading & API** | [Migrate to 4.0](https://docs.carp.dk/docs/flutter-plugins/research-package/migration) · [API Reference (pub.dev)](https://pub.dev/documentation/research_package/latest/) |
 
 ## Example Application
 
-There is an [example app](https://github.com/carp-dk/research.package/tree/master/example) which demonstrates the different features of Research Package as implemented in a Flutter app.
+The [example app](example/) demonstrates informed consent (including OS and HealthKit / Health Connect permissions in [`example/lib/permissions.dart`](example/lib/permissions.dart)), linear surveys with every answer format, branching navigation rules, and multi-language localization.
 
 ## Who is backing this project?
 
