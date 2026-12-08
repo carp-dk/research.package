@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="inh" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L11,6 L0,12 z" fill="#fff" stroke="#333" stroke-width="1.2"/>
+    </marker>
+    <style>
+      .t  { font-size: 15px; fill: #222; }
+      .ts { font-size: 13px; fill: #333; }
+      .tm { font-size: 14px; fill: #111; font-family: Menlo, Courier, monospace; }
+      .tms{ font-size: 12px; fill: #111; font-family: Menlo, Courier, monospace; }
+      .h  { font-size: 17px; font-weight: bold; fill: #1b3a5c; }
+      .hs { font-size: 14px; font-weight: bold; fill: #222; }
+      .line { stroke: #333; stroke-width: 1.5; fill: none; }
+      .in { fill: #fff; stroke: #888; stroke-dasharray: 5,3; }
+      .m  { fill: #dce9f5; stroke: #7a9cc0; }
+      .u  { fill: #fde9cf; stroke: #d39a4a; }
+    </style>
+  </defs>
+
+  <!-- ===== Inputs provided by the app / study server ===== -->
+  <rect x="40" y="12" width="270" height="56" rx="6" class="in"/>
+  <text x="175" y="35" text-anchor="middle" class="t">Task definition</text>
+  <text x="175" y="54" text-anchor="middle" class="ts">in Dart code or JSON from a server</text>
+
+  <rect x="410" y="12" width="170" height="56" rx="6" class="in"/>
+  <text x="495" y="35" text-anchor="middle" class="t">Translations</text>
+  <text x="495" y="54" text-anchor="middle" class="ts">JSON, one per language</text>
+
+  <rect x="595" y="12" width="175" height="56" rx="6" class="in"/>
+  <text x="682" y="35" text-anchor="middle" class="t">Permission requester</text>
+  <text x="682" y="54" text-anchor="middle" class="ts">app decides <tspan font-style="italic">how</tspan> to ask</text>
+
+  <!-- ===== Research Package frame ===== -->
+  <rect x="12" y="86" width="776" height="414" rx="10" fill="#eef4fa" stroke="#1b3a5c" stroke-width="2"/>
+  <text x="200" y="112" class="h">Research Package</text>
+
+  <!-- Model -->
+  <rect x="40" y="124" width="270" height="296" rx="6" fill="#fff" stroke="#7a9cc0"/>
+  <text x="52" y="144" class="hs">Model</text>
+
+  <rect x="58" y="154" width="234" height="44" rx="4" class="m"/>
+  <text x="175" y="173" text-anchor="middle" class="tm">RPTask</text>
+  <text x="175" y="190" text-anchor="middle" class="ts">ordered or navigable</text>
+
+  <line x1="175" y1="198" x2="175" y2="218" class="line" marker-end="url(#arr)"/>
+  <text x="183" y="213" class="ts">steps</text>
+
+  <rect x="58" y="220" width="234" height="114" rx="4" class="m"/>
+  <text x="175" y="239" text-anchor="middle" class="tm">RPStep</text>
+  <text x="72" y="260" class="ts">• instruction, completion, timer</text>
+  <text x="72" y="279" class="ts">• question, form</text>
+  <text x="72" y="298" class="ts">• visual consent, consent review</text>
+  <text x="72" y="317" class="ts">• activity (<tspan class="tms">RPActivityStep</tspan>)</text>
+
+  <line x1="175" y1="334" x2="175" y2="374" class="line" marker-end="url(#arr)"/>
+  <rect x="58" y="376" width="234" height="34" rx="4" class="m"/>
+  <text x="175" y="398" text-anchor="middle" class="tm">RPAnswerFormat</text>
+
+  <!-- Localization + permissions (fed from inputs above) -->
+  <rect x="410" y="124" width="170" height="56" rx="6" fill="#fff" stroke="#7a9cc0"/>
+  <text x="495" y="147" text-anchor="middle" class="tm">RPLocalizations</text>
+  <text x="495" y="166" text-anchor="middle" class="ts">nested keys, plurals</text>
+  <line x1="495" y1="68" x2="495" y2="122" class="line" marker-end="url(#arr)"/>
+
+  <rect x="595" y="124" width="175" height="56" rx="6" fill="#fff" stroke="#7a9cc0"/>
+  <text x="682" y="147" text-anchor="middle" class="ts">Consent steps decide</text>
+  <text x="682" y="166" text-anchor="middle" class="ts"><tspan font-style="italic">when</tspan> to ask</text>
+  <line x1="682" y1="68" x2="682" y2="122" class="line" marker-end="url(#arr)"/>
+
+  <!-- task definition -> RPTask -->
+  <line x1="175" y1="68" x2="175" y2="152" class="line" marker-end="url(#arr)"/>
+
+  <!-- User interface -->
+  <rect x="410" y="196" width="360" height="224" rx="6" fill="#fff" stroke="#7a9cc0"/>
+  <text x="590" y="216" text-anchor="middle" class="hs">User interface (Flutter)</text>
+
+  <rect x="470" y="228" width="240" height="44" rx="4" class="u"/>
+  <text x="590" y="247" text-anchor="middle" class="tm">RPUITask</text>
+  <text x="590" y="264" text-anchor="middle" class="ts">shows one step at a time</text>
+
+  <line x1="590" y1="272" x2="590" y2="300" class="line" marker-end="url(#arr)"/>
+
+  <rect x="470" y="302" width="240" height="54" rx="4" class="u"/>
+  <text x="590" y="324" text-anchor="middle" class="ts">step widgets</text>
+  <text x="590" y="343" text-anchor="middle" class="ts">provided by each step</text>
+
+  <!-- RPTask -> RPUITask ; RPStep -> step widgets -->
+  <line x1="292" y1="176" x2="468" y2="246" class="line" marker-end="url(#arr)"/>
+  <line x1="292" y1="300" x2="468" y2="328" class="line" marker-end="url(#arr)"/>
+  <text x="330" y="330" class="tms">stepWidget</text>
+
+  <!-- Result -->
+  <rect x="40" y="436" width="730" height="48" rx="6" fill="#e3f1e3" stroke="#6aa86a"/>
+  <text x="405" y="456" text-anchor="middle" class="tm">RPTaskResult</text>
+  <text x="405" y="474" text-anchor="middle" class="ts">answers, timestamps, consent signature, and permission status; serializable to JSON</text>
+  <line x1="590" y1="356" x2="590" y2="434" class="line" marker-end="url(#arr)"/>
+
+  <!-- ===== Output to the app ===== -->
+  <rect x="812" y="420" width="176" height="80" rx="6" class="in"/>
+  <text x="900" y="444" text-anchor="middle" class="tm">onSubmit</text>
+  <text x="900" y="464" text-anchor="middle" class="ts">app stores or uploads</text>
+  <text x="900" y="482" text-anchor="middle" class="ts">the result</text>
+  <line x1="770" y1="460" x2="810" y2="460" class="line" marker-end="url(#arr)"/>
+
+  <!-- ===== Extensions ===== -->
+  <rect x="40" y="530" width="730" height="96" rx="8" fill="#f6eefa" stroke="#8a5aa8" stroke-dasharray="6,3"/>
+  <text x="405" y="554" text-anchor="middle" class="h" style="fill:#5b2f78">Extensions: new steps and tasks with their own widgets</text>
+  <rect x="80" y="568" width="190" height="44" rx="4" fill="#fff" stroke="#8a5aa8"/>
+  <text x="175" y="587" text-anchor="middle" class="ts">Cognition Package</text>
+  <text x="175" y="604" text-anchor="middle" class="ts">14 cognitive tests</text>
+  <rect x="310" y="568" width="190" height="44" rx="4" fill="#fff" stroke="#8a5aa8"/>
+  <text x="405" y="587" text-anchor="middle" class="ts">Neuropathy Tracker</text>
+  <text x="405" y="604" text-anchor="middle" class="ts">neurological examination</text>
+  <rect x="540" y="568" width="190" height="44" rx="4" fill="#fff" stroke="#8a5aa8"/>
+  <text x="635" y="587" text-anchor="middle" class="ts">your own steps</text>
+  <text x="635" y="604" text-anchor="middle" class="ts">and tasks</text>
+
+  <!-- subclassing arrow from extensions up to RPStep -->
+  <path d="M 40 578 L 26 578 L 26 312 L 56 312" class="line" marker-end="url(#inh)"/>
+  <text x="32" y="520" class="ts">subclass</text>
+</svg>

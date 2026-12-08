@@ -52,7 +52,7 @@ consent. For a study that collects data from the phone's sensors, they must also
 the app access to, for example, location, Bluetooth, or health data. During the study,
 they often answer questionnaires about their mood, symptoms, or quality of life.
 Research Package is an open-source software library for building these
-participant-facing parts of research apps:
+parts of research apps, and for extending them:
 
 - **Informed consent**, with a visual consent flow, a review of the consent document,
   and a signature.
@@ -61,6 +61,8 @@ participant-facing parts of research apps:
 - **Surveys** with many types of questions, such as multiple choice, sliders, images,
   dates, and free text, and branching between questions.
 - **Localization** of both consent and survey texts into the participant's language.
+- **Extensibility**, so that new types of steps and tasks, such as cognitive tests,
+  can be added and used together with the built-in ones.
 
 The answers are collected in a structured format that can be stored and analysed.
 
@@ -99,6 +101,16 @@ app, and upload the results for analysis.
 Validated instruments, such as the WHO-5 Well-Being Index [@topp2015who5], can be
 implemented as reusable task definitions.
 
+Studies often also need tasks that no general-purpose library can foresee, such as
+cognitive tests, motor tasks, or clinical examinations, which are specific to a
+domain or even to a single study. A central design goal of Research Package is
+therefore to be an extensible software framework rather than a fixed set of
+features. Developers can add their own types of steps and tasks, which run in the
+same flow as the built-in consent and survey steps, and whose results are collected
+and serialized in the same way. This lets a study combine consent, questionnaires,
+and domain-specific tasks in a single app, and lets research groups build and share
+libraries of new tasks on top of Research Package.
+
 The target audience is research software engineers and app developers who build
 mobile health study apps, and teams who build research platforms on Flutter.
 
@@ -118,16 +130,19 @@ cannot be reused as a library in another app.
 In the Flutter ecosystem, SurveyKit [@surveykit] also offers surveys inspired by
 ResearchKit. It focuses on surveys and does not cover informed consent or the
 permissions asked for during onboarding, and was first released in 2021, two years
-after Research Package. Research Package was built as a new library rather than as an extension of ResearchKit
-or ResearchStack for two reasons. First, a pure Dart implementation gives identical
-behaviour and appearance on both platforms, without a native code path for each.
-Second, CARP needed tasks and results that are serializable to JSON, so that they
-work together with CARP Mobile Sensing.
+after Research Package.
+
+Research Package was built as a new library rather than as a Flutter wrapper around
+ResearchKit and ResearchStack. A pure Dart implementation gives identical behaviour
+and appearance on both platforms, without a native code path for each, and new types
+of steps can be written once, in Dart. Moreover, JSON serialization of tasks and
+results has been part of Research Package's design from the start, whereas
+ResearchKit only made this a public feature in version 3.4 in 2026 [@researchkit].
 
 # Software design
 
-Research Package separates a **model** from a **user interface**. The model mirrors
-ResearchKit's main concepts:
+Research Package separates a **model** from a **user interface**
+(\autoref{fig:architecture}). The model mirrors ResearchKit's main concepts:
 
 - A **task** (`RPTask`) is a sequence of steps. An `RPOrderedTask` presents its steps
   in a fixed order. An `RPNavigableOrderedTask` adds navigation rules, which can jump
@@ -146,6 +161,12 @@ subclasses, using the carp_serializable package [@carpserializable].
 The user interface is a single Flutter widget, `RPUITask`, which shows a task one step
 at a time and returns the collected `RPTaskResult` to the app through the `onSubmit`
 and `onCancel` callbacks.
+
+![The architecture of Research Package. The app or a study server provides the task
+definition, translations, and a permission requester. `RPUITask` shows the steps of a
+task through the widgets that the steps provide, and returns an `RPTaskResult` to the
+app. New types of steps and tasks are added by subclassing, as in Cognition Package
+and the Neuropathy Tracker.\label{fig:architecture}](architecture.png){ width=100% }
 
 **Permissions.** A consent section can list the operating system permissions that it
 explains, such as location, Bluetooth, microphone, or access to specific types of
@@ -170,8 +191,15 @@ languages. The app's translations are loaded after them and can override them.
 Translations can be loaded from the app's assets or from other sources, for example
 a study server, and reloaded at runtime.
 
-**Extensions.** New types of steps can be added by subclassing `RPActivityStep` (see
-the Research impact statement). CARP Survey Package [@carpsurveypackage] lets CARP Mobile Sensing
+**Extensions.** Research Package is designed as a framework that can be extended
+with new types of steps and tasks. Each step class provides its own Flutter widget,
+so `RPUITask` can show any step without knowing its type in advance. A new type of
+step is made by subclassing `RPStep`, or `RPActivityStep` for interactive tasks that
+produce their own results, and providing a widget for it. Once the new class is
+registered for JSON serialization, it can be used in task definitions and results
+like the built-in steps. Similarly, new navigation behaviour can be added by
+subclassing `RPTask`. The Research impact statement describes libraries that have
+been built in this way. CARP Survey Package [@carpsurveypackage] lets CARP Mobile Sensing
 schedule Research Package tasks as part of a study and store their results as
 measurements.
 
