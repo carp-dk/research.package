@@ -1,4 +1,6 @@
 import 'package:carp_themes_package/carp_themes_package.dart';
+// TODO: move to package:material_ui with the library (see lib/ui.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:research_package/research_package.dart';
@@ -55,7 +57,7 @@ void main() {
                 MaterialPageRoute<void>(
                   builder: (_) => RPUITask(
                     task: task(),
-                    carouselBarBuilder: (_, __, ___) => const SizedBox.shrink(),
+                    carouselBarBuilder: (_, _, _) => const SizedBox.shrink(),
                     bottomNavigationBuilder: bottomNavigationBuilder,
                     onCancel: (result) {
                       cancelled = true;

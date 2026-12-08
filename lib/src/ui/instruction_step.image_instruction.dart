@@ -11,20 +11,19 @@ class InstructionImage extends StatefulWidget {
 class InstructionImageState extends State<InstructionImage> {
   @override
   Widget build(BuildContext context) {
-    String _imagePath = widget.imagePath;
+    final String imagePath = widget.imagePath;
     Image image;
-    _imagePath = widget.imagePath;
 
-    if (_imagePath.startsWith('http')) {
+    if (imagePath.startsWith('http')) {
       image = Image.network(
-        _imagePath,
+        imagePath,
         errorBuilder:
             (BuildContext context, Object error, StackTrace? stackTrace) {
               return Container();
             },
       );
     } else {
-      image = Image.asset(_imagePath);
+      image = Image.asset(imagePath);
     }
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {

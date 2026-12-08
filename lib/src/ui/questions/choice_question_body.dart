@@ -90,13 +90,22 @@ class RPUIChoiceQuestionBodyState extends State<RPUIChoiceQuestionBody>
                 : "(${locale?.translate('choose_one_option') ?? 'Choose one option'})",
           ),
         ),
-        ListView.separated(
-          shrinkWrap: true,
-          itemCount: widget.answerFormat.choices.length,
-          itemBuilder: _choiceCellBuilder,
-          separatorBuilder: (context, index) =>
-              const Divider(height: 1, indent: 16, endIndent: 16),
-          physics: const NeverScrollableScrollPhysics(),
+        // The radio buttons of a single choice question form one group, which
+        // shows the selected choice. Tapping a radio button selects its choice;
+        // tapping the row of the selected choice deselects it.
+        RadioGroup<RPChoice>(
+          groupValue: selectedChoices.firstOrNull,
+          onChanged: (choice) {
+            if (choice != null) _buttonCallBack(choice);
+          },
+          child: ListView.separated(
+            shrinkWrap: true,
+            itemCount: widget.answerFormat.choices.length,
+            itemBuilder: _choiceCellBuilder,
+            separatorBuilder: (context, index) =>
+                const Divider(height: 1, indent: 16, endIndent: 16),
+            physics: const NeverScrollableScrollPhysics(),
+          ),
         ),
       ],
     );
@@ -128,7 +137,6 @@ class _ChoiceButton extends StatefulWidget {
 }
 
 class _ChoiceButtonState extends State<_ChoiceButton> {
-  RPChoice? grpChoice;
   TextEditingController? _controller;
 
   @override
@@ -139,7 +147,6 @@ class _ChoiceButtonState extends State<_ChoiceButton> {
 
   @override
   Widget build(BuildContext context) {
-    grpChoice = widget.selected ? widget.choice : null;
     RPLocalizations? locale = RPLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.only(left: 4, right: 4),
@@ -149,10 +156,8 @@ class _ChoiceButtonState extends State<_ChoiceButton> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             (widget.answerStyle == RPChoiceAnswerStyle.SingleChoice)
-                ? Radio(
+                ? Radio<RPChoice>(
                     value: widget.choice,
-                    groupValue: grpChoice,
-                    onChanged: (x) => widget.selectedCallBack(widget.choice),
                     activeColor: Theme.of(context).colorScheme.primary,
                   )
                 : Checkbox(

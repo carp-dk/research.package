@@ -221,7 +221,7 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
           if (nextStep == null) {
             createAndSendResult();
             if (widget.task.closeAfterFinished) {
-              if (context.mounted && Navigator.of(context).canPop()) {
+              if (mounted && Navigator.of(context).canPop()) {
                 Navigator.of(context).pop();
               }
             }

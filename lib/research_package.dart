@@ -1,4 +1,4 @@
-library research_package;
+library;
 
 import 'model.dart';
 import 'ui.dart';
