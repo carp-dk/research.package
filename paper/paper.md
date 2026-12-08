@@ -141,6 +141,8 @@ ResearchKit only made this a public feature in version 3.4 in 2026 [@researchkit
 
 # Software design
 
+## Model and user interface
+
 Research Package separates a **model** from a **user interface**
 (\autoref{fig:architecture}). The model mirrors ResearchKit's main concepts:
 
@@ -168,22 +170,25 @@ task through the widgets that the steps provide, and returns an `RPTaskResult` t
 app. New types of steps and tasks are added by subclassing, as in Cognition Package
 and the Neuropathy Tracker.\label{fig:architecture}](architecture.png){ width=100% }
 
-**Permissions.** A consent section can list the operating system permissions that it
-explains, such as location, Bluetooth, microphone, or access to specific types of
-health data. The consent step asks for each permission when the participant moves on
+## OS permissions
+
+Special-purpose consent sections can explain what data an app is collecting from the phone and hence which operating system permissions it needs, such as location, Bluetooth, microphone, or access to health data. The consent step asks for each permission when the participant moves on
 from the section that explains it. A denial is recorded but does not block the
 consent flow; the app reads the recorded statuses to know what it may collect. The
 navigation of a consent flow follows Apple's guidelines: there is no close button,
 and the participant cannot go back past a section until its permissions have been
-asked for. The guiding principle is that Research Package decides *when* to ask, and
-the app decides *how*. Until version 4.0, Research Package asked for permissions
-itself, through third-party plugins. As a result, every app that used Research Package
-linked Apple HealthKit, and Apple's App Store review rejects apps that link HealthKit
-without using it. Since version 4.0, the app instead provides a permission requester
-function to Research Package. This keeps the library free of platform plugins, and
-each app includes only the permissions it actually uses.
+asked for.
 
-**Localization.** Every text in a task, such as a question, a choice, or a consent
+The actual request is made by the app. When the app uses Research Package, it
+provides a permission requester: a callback function that asks the operating system
+for a given permission and returns its status. Research Package calls this function
+at the right point in the consent flow. In this way, Research Package decides *when*
+to ask, and the app decides *how*. As a result, Research Package is free of platform
+plugins, and each app includes only the permissions it actually uses.
+
+## Localization
+
+Every text in a task, such as a question, a choice, or a consent
 section, can be a translation key. Translations are JSON files, one for each language,
 and can use nested keys, placeholders, and plural forms based on the language's
 plural rules. The package's own texts, such as button labels, are built in for seven
@@ -191,31 +196,38 @@ languages. The app's translations are loaded after them and can override them.
 Translations can be loaded from the app's assets or from other sources, for example
 a study server, and reloaded at runtime.
 
-**Extensions.** Research Package is designed as a framework that can be extended
-with new types of steps and tasks. Each step class provides its own Flutter widget,
+## Extensions
+
+Research Package is designed as a framework that can be extended
+with new types of tasks and steps. Each step class provides its own Flutter widget,
 so `RPUITask` can show any step without knowing its type in advance. A new type of
 step is made by subclassing `RPStep`, or `RPActivityStep` for interactive tasks that
 produce their own results, and providing a widget for it. Once the new class is
 registered for JSON serialization, it can be used in task definitions and results
 like the built-in steps. Similarly, new navigation behaviour can be added by
 subclassing `RPTask`. The Research impact statement describes libraries that have
-been built in this way. CARP Survey Package [@carpsurveypackage] lets CARP Mobile Sensing
-schedule Research Package tasks as part of a study and store their results as
-measurements.
+been built in this way.
 
 # Research impact statement
 
-Research Package has had impact in two ways: as a ready-made library for consent and
-survey flows, and as a foundation for building new, domain-specific tasks.
+Research Package has had impact both as a ready-made library for consent and survey
+flows, in CARP's own apps and in those of other research groups, and as a foundation
+for building new, domain-specific tasks.
 
-**Consent and surveys.** All mobile health apps built on CARP use Research Package's
-existing tasks, steps, and answer formats as they are. For example, DiaFocus
+## Use in CARP apps
+
+All mobile health apps built on CARP use Research Package's
+existing tasks, steps, and answer formats as they are. In these apps, CARP Survey
+Package [@carpsurveypackage] lets CARP Mobile Sensing schedule Research Package tasks
+as part of a study and store their results together with the sensor data. For example, DiaFocus
 [@bardram2023diafocus], an app for people with type 2 diabetes, uses Research Package
 for informed consent and for a range of diabetes-related questionnaires. mCardia
 [@kumar2022mcardia], an app for screening for heart arrhythmia, uses it for informed
 consent, and the EFT app [@persson2024eft] uses it for micro-interventions based on
 episodic future thinking. The general-purpose CARP Studies app [@bardram2025cams] uses
 it for onboarding, consent, and surveys in digital phenotyping studies.
+
+## Use by other research groups
 
 Research groups outside CARP have also used Research Package extensively, and have
 implemented many standardized questionnaires as Research Package tasks. Examples are
@@ -226,7 +238,9 @@ Package has about 1,700 downloads a month on pub.dev, and a search of public Git
 repositories found more than ten open-source projects from other groups that depend
 on it.
 
-**Domain-specific tasks.** Research Package can be extended with new types of steps
+## Domain-specific tasks
+
+Research Package can be extended with new types of steps
 through its `RPActivityStep` class. Cognition Package [@cognitionpackage] uses this to
 provide 14 cognitive tests, covering attention, memory, motor speed, and executive
 function, which can be combined with questionnaires and consent in a single task. The
