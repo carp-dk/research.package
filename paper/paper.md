@@ -171,7 +171,7 @@ Translations can be loaded from the app's assets or from other sources, for exam
 a study server, and reloaded at runtime.
 
 **Extensions.** New types of steps can be added by subclassing `RPActivityStep` (see
-the next section). CARP Survey Package [@carpsurveypackage] lets CARP Mobile Sensing
+the Research impact statement). CARP Survey Package [@carpsurveypackage] lets CARP Mobile Sensing
 schedule Research Package tasks as part of a study and store their results as
 measurements.
 
