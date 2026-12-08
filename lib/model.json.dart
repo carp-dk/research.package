@@ -13,7 +13,9 @@ void registerFromJsonFunctions() {
   FromJsonFactory().registerAll([
     RPAnswerFormat(),
     RPChoiceAnswerFormat(
-        answerStyle: RPChoiceAnswerStyle.SingleChoice, choices: []),
+      answerStyle: RPChoiceAnswerStyle.SingleChoice,
+      choices: [],
+    ),
     RPChoice(text: '', value: 1),
     RPDateTimeAnswerFormat(dateTimeAnswerStyle: RPDateTimeAnswerStyle.Date),
     RPFormAnswerFormat(),
@@ -39,12 +41,14 @@ void registerFromJsonFunctions() {
   // Consent Document classes
   FromJsonFactory().registerAll([
     RPConsentReviewStep(
-        identifier: '',
-        title: '',
-        consentDocument: RPConsentDocument(sections: [], title: '')),
+      identifier: '',
+      title: '',
+      consentDocument: RPConsentDocument(sections: [], title: ''),
+    ),
     RPVisualConsentStep(
-        identifier: '',
-        consentDocument: RPConsentDocument(sections: [], title: '')),
+      identifier: '',
+      consentDocument: RPConsentDocument(sections: [], title: ''),
+    ),
     RPConsentDocument(title: '', sections: []),
     RPConsentSection(type: RPConsentSectionType.AboutUs, summary: ''),
     RPConsentSignature(identifier: ''),
@@ -54,10 +58,7 @@ void registerFromJsonFunctions() {
   FromJsonFactory().registerAll([
     RPOrderedTask(identifier: '', steps: []),
     RPNavigableOrderedTask(identifier: '', steps: []),
-    RPDataTypeSection(
-      dataName: '',
-      dataInformation: '',
-    ),
+    RPDataTypeSection(dataName: '', dataInformation: ''),
   ]);
 
   // Navigation rule classes
@@ -71,11 +72,15 @@ void registerFromJsonFunctions() {
   FromJsonFactory().registerAll([
     RPResult(identifier: ''),
     RPStepResult(
-        identifier: '', questionTitle: '', answerFormat: RPAnswerFormat()),
+      identifier: '',
+      questionTitle: '',
+      answerFormat: RPAnswerFormat(),
+    ),
     RPSignatureResult(),
     RPConsentSignatureResult(
-        identifier: '',
-        consentDocument: RPConsentDocument(title: '', sections: [])),
+      identifier: '',
+      consentDocument: RPConsentDocument(title: '', sections: []),
+    ),
     RPActivityResult(identifier: ''),
     RPNoResult(identifier: ''),
     RPPermissionResult(identifier: ''),

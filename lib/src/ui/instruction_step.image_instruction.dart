@@ -20,8 +20,8 @@ class InstructionImageState extends State<InstructionImage> {
         _imagePath,
         errorBuilder:
             (BuildContext context, Object error, StackTrace? stackTrace) {
-          return Container();
-        },
+              return Container();
+            },
       );
     } else {
       image = Image.asset(_imagePath);

@@ -40,9 +40,10 @@ class RPActivityStep extends RPStep {
   ///
   /// All classes extending an activity step should override this with their
   /// own UI components.
-  Widget stepBody(dynamic Function(dynamic) onResultChange,
-          RPActivityEventLogger eventLogger) =>
-      Container();
+  Widget stepBody(
+    dynamic Function(dynamic) onResultChange,
+    RPActivityEventLogger eventLogger,
+  ) => Container();
 
   /// Calculates the score for this activity step.
   ///

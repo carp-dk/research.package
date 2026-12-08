@@ -26,9 +26,11 @@ class RPUIFormStepState extends State<RPUIFormStep> {
     bool temp = true;
     for (var step in widget.formStep.questions) {
       if (!step.optional) {
-        if (stepResult!.results.values.any((element) =>
-            (element as RPStepResult).identifier == step.identifier &&
-            element.results['answer'] == null)) {
+        if (stepResult!.results.values.any(
+          (element) =>
+              (element as RPStepResult).identifier == step.identifier &&
+              element.results['answer'] == null,
+        )) {
           temp = false;
         }
       }
@@ -51,21 +53,23 @@ class RPUIFormStepState extends State<RPUIFormStep> {
   void initState() {
     // Create the result object here to record the start time
     stepResult = RPStepResult(
-        identifier: widget.formStep.identifier,
-        questionTitle: widget.formStep.title,
-        answerFormat: widget.formStep.answerFormat);
+      identifier: widget.formStep.identifier,
+      questionTitle: widget.formStep.title,
+      answerFormat: widget.formStep.answerFormat,
+    );
     stepResult?.questionTitle =
         "Form Step - See titles for every question included";
 
     // Filling up the results with nulls
     for (var item in widget.formStep.questions) {
       stepResult?.setResultForIdentifier(
-          item.identifier,
-          RPStepResult(
-            identifier: item.identifier,
-            questionTitle: item.title,
-            answerFormat: item.answerFormat,
-          ));
+        item.identifier,
+        RPStepResult(
+          identifier: item.identifier,
+          questionTitle: item.title,
+          answerFormat: item.answerFormat,
+        ),
+      );
       // Set each questionTitle here in case this question can be skipped.
       (stepResult?.results[item.identifier] as RPStepResult).questionTitle =
           item.title;
@@ -126,20 +130,23 @@ class RPUIFormStepState extends State<RPUIFormStep> {
   Widget stepBody(String id, RPAnswerFormat answerFormat) {
     switch (answerFormat.runtimeType) {
       case const (RPIntegerAnswerFormat):
-        return RPUIIntegerQuestionBody((answerFormat as RPIntegerAnswerFormat),
-            (result) {
-          RPStepResult tempResult = stepResult?.results[id] as RPStepResult;
-          tempResult.questionTitle = widget.formStep.questions
-              .where((step) => step.identifier == id)
-              .first
-              .title;
-          tempResult.setResult(result);
+        return RPUIIntegerQuestionBody(
+          (answerFormat as RPIntegerAnswerFormat),
+          (result) {
+            RPStepResult tempResult = stepResult?.results[id] as RPStepResult;
+            tempResult.questionTitle = widget.formStep.questions
+                .where((step) => step.identifier == id)
+                .first
+                .title;
+            tempResult.setResult(result);
 
-          checkReadyToProceed();
-        });
+            checkReadyToProceed();
+          },
+        );
       case const (RPDoubleAnswerFormat):
-        return RPUIDoubleQuestionBody((answerFormat as RPDoubleAnswerFormat),
-            (result) {
+        return RPUIDoubleQuestionBody((answerFormat as RPDoubleAnswerFormat), (
+          result,
+        ) {
           RPStepResult tempResult = stepResult?.results[id] as RPStepResult;
           tempResult.questionTitle = widget.formStep.questions
               .where((step) => step.identifier == id)
@@ -150,8 +157,9 @@ class RPUIFormStepState extends State<RPUIFormStep> {
           checkReadyToProceed();
         });
       case const (RPChoiceAnswerFormat):
-        return RPUIChoiceQuestionBody((answerFormat as RPChoiceAnswerFormat),
-            (result) {
+        return RPUIChoiceQuestionBody((answerFormat as RPChoiceAnswerFormat), (
+          result,
+        ) {
           RPStepResult tempResult = stepResult?.results[id] as RPStepResult;
           tempResult.questionTitle = widget.formStep.questions
               .where((step) => step.identifier == id)
@@ -162,8 +170,9 @@ class RPUIFormStepState extends State<RPUIFormStep> {
           checkReadyToProceed();
         });
       case const (RPSliderAnswerFormat):
-        return RPUISliderQuestionBody((answerFormat as RPSliderAnswerFormat),
-            (result) {
+        return RPUISliderQuestionBody((answerFormat as RPSliderAnswerFormat), (
+          result,
+        ) {
           RPStepResult tempResult = stepResult?.results[id] as RPStepResult;
           tempResult.questionTitle = widget.formStep.questions
               .where((step) => step.identifier == id)
@@ -175,31 +184,36 @@ class RPUIFormStepState extends State<RPUIFormStep> {
         });
       case const (RPImageChoiceAnswerFormat):
         return RPUIImageChoiceQuestionBody(
-            (answerFormat as RPImageChoiceAnswerFormat), (result) {
-          RPStepResult tempResult = stepResult?.results[id] as RPStepResult;
-          tempResult.questionTitle = widget.formStep.questions
-              .where((step) => step.identifier == id)
-              .first
-              .title;
-          tempResult.setResult(result);
+          (answerFormat as RPImageChoiceAnswerFormat),
+          (result) {
+            RPStepResult tempResult = stepResult?.results[id] as RPStepResult;
+            tempResult.questionTitle = widget.formStep.questions
+                .where((step) => step.identifier == id)
+                .first
+                .title;
+            tempResult.setResult(result);
 
-          checkReadyToProceed();
-        });
+            checkReadyToProceed();
+          },
+        );
       case const (RPDateTimeAnswerFormat):
         return RPUIDateTimeQuestionBody(
-            (answerFormat as RPDateTimeAnswerFormat), (result) {
-          RPStepResult tempResult = stepResult?.results[id] as RPStepResult;
-          tempResult.questionTitle = widget.formStep.questions
-              .where((step) => step.identifier == id)
-              .first
-              .title;
-          tempResult.setResult(result);
+          (answerFormat as RPDateTimeAnswerFormat),
+          (result) {
+            RPStepResult tempResult = stepResult?.results[id] as RPStepResult;
+            tempResult.questionTitle = widget.formStep.questions
+                .where((step) => step.identifier == id)
+                .first
+                .title;
+            tempResult.setResult(result);
 
-          checkReadyToProceed();
-        });
+            checkReadyToProceed();
+          },
+        );
       case const (RPTextAnswerFormat):
-        return RPUITextInputQuestionBody((answerFormat as RPTextAnswerFormat),
-            (result) {
+        return RPUITextInputQuestionBody((answerFormat as RPTextAnswerFormat), (
+          result,
+        ) {
           RPStepResult tempResult = stepResult?.results[id] as RPStepResult;
           tempResult.questionTitle = widget.formStep.questions
               .where((step) => step.identifier == id)
@@ -253,8 +267,10 @@ class RPUIFormStepState extends State<RPUIFormStep> {
               padding: const EdgeInsets.all(8.0),
               child: TextButton(
                 onPressed: () => skipQuestion(),
-                child: Text(locale?.translate("Skip these questions") ??
-                    "Skip these questions"),
+                child: Text(
+                  locale?.translate("Skip these questions") ??
+                      "Skip these questions",
+                ),
               ),
             )
           : Container();

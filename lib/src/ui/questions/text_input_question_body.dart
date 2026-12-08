@@ -38,17 +38,13 @@ class RPUITextInputQuestionBodyState extends State<RPUITextInputQuestionBody>
       decoration: InputDecoration(
         hintText: (widget.answerFormat.hintText != null)
             ? (locale?.translate(widget.answerFormat.hintText!) ??
-                widget.answerFormat.hintText)
+                  widget.answerFormat.hintText)
             : widget.answerFormat.hintText,
         border: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
         ),
       ),
       controller: _controller,

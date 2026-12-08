@@ -66,22 +66,25 @@ class RPConsentSection extends Serializable {
   /// It is enough to provide the [type] and [summary] of the section.
   /// If a [title] is not provided, a default title is used, unless the type is
   /// [RPConsentSectionType.Custom]. In that case, the title must be provided.
-  RPConsentSection(
-      {required this.type,
-      String? title,
-      required this.summary,
-      this.content,
-      this.dataTypes,
-      this.permissions,
-      this.healthDataTypes,
-      this.customIllustration}) {
-    assert(type != RPConsentSectionType.Custom || title != null,
-        "If a you are creating a Custom ConsentSection, then a title must be provided.");
+  RPConsentSection({
+    required this.type,
+    String? title,
+    required this.summary,
+    this.content,
+    this.dataTypes,
+    this.permissions,
+    this.healthDataTypes,
+    this.customIllustration,
+  }) {
+    assert(
+      type != RPConsentSectionType.Custom || title != null,
+      "If a you are creating a Custom ConsentSection, then a title must be provided.",
+    );
     this.title = (type == RPConsentSectionType.Custom)
         ? title!
         : (title != null)
-            ? title
-            : "title.${type.name.toLowerCase()}";
+        ? title
+        : "title.${type.name.toLowerCase()}";
   }
 
   @override
@@ -125,5 +128,5 @@ enum RPConsentSectionType {
   HealthDataCollection,
   UserDataCollection,
   PassiveDataCollection,
-  Custom
+  Custom,
 }

@@ -47,8 +47,9 @@ class RPUIVisualConsentStepState extends State<RPUIVisualConsentStep>
   bool get _awaitsPermissionAlert {
     final result = _permissionResult;
     if (result == null) return false;
-    return _permissionsOnScreen
-        .any((permission) => !result.statuses.containsKey(permission));
+    return _permissionsOnScreen.any(
+      (permission) => !result.statuses.containsKey(permission),
+    );
   }
 
   @override
@@ -95,9 +96,12 @@ class RPUIVisualConsentStepState extends State<RPUIVisualConsentStep>
       for (var permission in permissions) {
         if (result.statuses[permission] == RPPermissionStatus.granted) continue;
         result.setStatus(
+          permission,
+          await RPPermissions.request(
             permission,
-            await RPPermissions.request(permission,
-                healthDataTypes: section.healthDataTypes ?? const []));
+            healthDataTypes: section.healthDataTypes ?? const [],
+          ),
+        );
       }
     } finally {
       _requestingPermissions = false;
@@ -132,8 +136,9 @@ class RPUIVisualConsentStepState extends State<RPUIVisualConsentStep>
 
   /// Returns to the previous section, so the participant can re-read it.
   Future<void> _goBack() => _controller.previousPage(
-      duration: const Duration(milliseconds: 400),
-      curve: Curves.fastOutSlowIn);
+    duration: const Duration(milliseconds: 400),
+    curve: Curves.fastOutSlowIn,
+  );
 
   void _pushContent(String title, String content) {
     Navigator.of(context).push(

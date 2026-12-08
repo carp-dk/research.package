@@ -64,9 +64,10 @@ class RPUIQuestionStepState extends State<RPUIQuestionStep> with CanSaveResult {
 
     // Create the result object here to record the start time
     result = RPStepResult(
-        identifier: widget.step.identifier,
-        questionTitle: widget.step.title,
-        answerFormat: widget.step.answerFormat);
+      identifier: widget.step.identifier,
+      questionTitle: widget.step.title,
+      answerFormat: widget.step.answerFormat,
+    );
     blocQuestion.sendReadyToProceed(false);
     recentTaskProgress = blocTask.lastProgressValue;
   }
@@ -87,38 +88,48 @@ class RPUIQuestionStepState extends State<RPUIQuestionStep> with CanSaveResult {
   Widget stepBody(RPAnswerFormat answerFormat) {
     switch (answerFormat.runtimeType) {
       case const (RPIntegerAnswerFormat):
-        return RPUIIntegerQuestionBody((answerFormat as RPIntegerAnswerFormat),
-            (result) {
-          currentQuestionBodyResult = result;
-        });
+        return RPUIIntegerQuestionBody(
+          (answerFormat as RPIntegerAnswerFormat),
+          (result) {
+            currentQuestionBodyResult = result;
+          },
+        );
       case const (RPDoubleAnswerFormat):
-        return RPUIDoubleQuestionBody((answerFormat as RPDoubleAnswerFormat),
-            (result) {
+        return RPUIDoubleQuestionBody((answerFormat as RPDoubleAnswerFormat), (
+          result,
+        ) {
           currentQuestionBodyResult = result;
         });
       case const (RPChoiceAnswerFormat):
-        return RPUIChoiceQuestionBody((answerFormat as RPChoiceAnswerFormat),
-            (result) {
+        return RPUIChoiceQuestionBody((answerFormat as RPChoiceAnswerFormat), (
+          result,
+        ) {
           currentQuestionBodyResult = result;
         });
       case const (RPSliderAnswerFormat):
-        return RPUISliderQuestionBody((answerFormat as RPSliderAnswerFormat),
-            (result) {
+        return RPUISliderQuestionBody((answerFormat as RPSliderAnswerFormat), (
+          result,
+        ) {
           currentQuestionBodyResult = result;
         });
       case const (RPImageChoiceAnswerFormat):
         return RPUIImageChoiceQuestionBody(
-            (answerFormat as RPImageChoiceAnswerFormat), (result) {
-          currentQuestionBodyResult = result;
-        });
+          (answerFormat as RPImageChoiceAnswerFormat),
+          (result) {
+            currentQuestionBodyResult = result;
+          },
+        );
       case const (RPDateTimeAnswerFormat):
         return RPUIDateTimeQuestionBody(
-            (answerFormat as RPDateTimeAnswerFormat), (result) {
-          currentQuestionBodyResult = result;
-        });
+          (answerFormat as RPDateTimeAnswerFormat),
+          (result) {
+            currentQuestionBodyResult = result;
+          },
+        );
       case const (RPTextAnswerFormat):
-        return RPUITextInputQuestionBody((answerFormat as RPTextAnswerFormat),
-            (result) {
+        return RPUITextInputQuestionBody((answerFormat as RPTextAnswerFormat), (
+          result,
+        ) {
           currentQuestionBodyResult = result;
         });
       default:
@@ -141,7 +152,11 @@ class RPUIQuestionStepState extends State<RPUIQuestionStep> with CanSaveResult {
                   // Title
                   Padding(
                     padding: const EdgeInsets.only(
-                        bottom: 24, left: 8, right: 8, top: 0),
+                      bottom: 24,
+                      left: 8,
+                      right: 8,
+                      top: 0,
+                    ),
                     child: Text(
                       locale?.translate(widget.step.title) ?? widget.step.title,
                       textAlign: TextAlign.left,
@@ -155,8 +170,10 @@ class RPUIQuestionStepState extends State<RPUIQuestionStep> with CanSaveResult {
                   widget.step.optional
                       ? TextButton(
                           onPressed: () => skipQuestion(),
-                          child: Text(locale?.translate("Skip this question") ??
-                              "Skip this question"),
+                          child: Text(
+                            locale?.translate("Skip this question") ??
+                                "Skip this question",
+                          ),
                         )
                       : Container(),
                 ],

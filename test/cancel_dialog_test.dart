@@ -10,15 +10,15 @@ import 'package:research_package/research_package.dart';
 /// that "yes" is never the answer to an unread question.
 void main() {
   RPOrderedTask surveyTask() => RPOrderedTask(
-        identifier: 'surveyTask',
-        steps: [
-          RPInstructionStep(
-            identifier: 'instructionID',
-            title: 'Welcome',
-            text: 'A survey.',
-          ),
-        ],
-      );
+    identifier: 'surveyTask',
+    steps: [
+      RPInstructionStep(
+        identifier: 'instructionID',
+        title: 'Welcome',
+        text: 'A survey.',
+      ),
+    ],
+  );
 
   Future<void> pumpAndOpenDialog(
     WidgetTester tester,
