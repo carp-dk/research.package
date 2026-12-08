@@ -19,12 +19,15 @@ Research Package is a Flutter implementation of [Apple ResearchKit](https://gith
 
 Designed from the ground up for scientific and clinical studies (including IRB-ready participant onboarding), Research Package lets you:
 
-- [**Build surveys & questionnaires**](https://docs.carp.dk/docs/flutter-plugins/research-package/tasks-and-steps) from ready-made steps and [seven answer formats](https://docs.carp.dk/docs/flutter-plugins/research-package/answer-formats) (choices, sliders, image pickers, date/time pickers, numbers, text, and multi-question forms), such as the [WHO-5](https://www.psykiatri-regionh.dk/who-5/Documents/WHO-5%20questionaire%20-%20English.pdf) well-being index.
-- [**Branch dynamically**](https://docs.carp.dk/docs/flutter-plugins/research-package/branching) by skipping, jumping to, or filtering follow-up steps based on previous answers.
-- [**Obtain informed consent**](https://docs.carp.dk/docs/flutter-plugins/research-package/informed-consent) section by section, [request OS & health permissions in context](https://docs.carp.dk/docs/flutter-plugins/research-package/permissions), and collect a participant's name and drawn signature.
-- [**Run interactive active tasks**](https://docs.carp.dk/docs/flutter-plugins/research-package/activity-steps) with built-in stage timing and gesture logging (used by [`cognition_package`](https://pub.dev/packages/cognition_package) for cognitive assessments).
-- [**Serialize tasks and results to JSON**](https://docs.carp.dk/docs/flutter-plugins/research-package/json) so studies can be hosted on a server and timestamped answers exported cleanly.
-- [**Localize and theme every screen**](https://docs.carp.dk/docs/flutter-plugins/research-package/localization) with seven built-in languages, nested keys, interpolation, CLDR plurals, and standard Material theming.
+- **Build surveys & questionnaires** from ready-made steps and seven answer formats (choices, sliders, image pickers, date/time pickers, numbers, text, and multi-question forms), such as the [WHO-5](https://www.psykiatri-regionh.dk/who-5/Documents/WHO-5%20questionaire%20-%20English.pdf) well-being index.
+- **Branch dynamically** by skipping, jumping to, or filtering follow-up steps based on previous answers.
+- **Obtain informed consent** section by section, request OS & health permissions in context, and collect a participant's name and drawn signature.
+- **Run interactive active tasks** with built-in stage timing and gesture logging (used by [`cognition_package`](https://pub.dev/packages/cognition_package) for cognitive assessments).
+- **Serialize tasks and results to JSON** so studies can be hosted on a server and timestamped answers exported cleanly.
+- **Localize and theme every screen** with seven built-in languages, nested keys, interpolation, CLDR plurals, and standard Material theming.
+
+> [!NOTE]
+> Full guides, tutorials, and API references for all of these features are available in the [CARP Research Package documentation](https://docs.carp.dk/docs/flutter-plugins/research-package).
 
 Research Package is part of the [Copenhagen Research Platform (CARP)](https://carp.dk), which also provides [CARP Mobile Sensing](https://pub.dev/packages/carp_mobile_sensing) for mobile and wearable sensing (connected via [`carp_survey_package`](https://pub.dev/packages/carp_survey_package)).
 The [Pulmonary Monitor](https://github.com/carp-dk/pulmonary_monitor_app) app shows how mobile sensing and user surveys work together in a real study.
@@ -116,7 +119,12 @@ See the [Quickstart](https://docs.carp.dk/docs/flutter-plugins/research-package/
 
 ---
 
-## Surveys, Steps & Answer Formats
+## Features & Capabilities
+
+Expand any section below to explore screenshots, code examples, and details:
+
+<details>
+<summary><strong>Surveys, Steps &amp; Answer Formats</strong></summary>
 
 Research Package gives you out-of-the-box UI screens for every common survey pattern. Participants cannot advance past a required question until they provide a valid answer, while `optional: true` adds a skip button.
 
@@ -151,9 +159,10 @@ Research Package gives you out-of-the-box UI screens for every common survey pat
 
 For every parameter and behavior, see [Tasks and Steps](https://docs.carp.dk/docs/flutter-plugins/research-package/tasks-and-steps), [Answer Formats](https://docs.carp.dk/docs/flutter-plugins/research-package/answer-formats), and the [Creating a Survey tutorial](https://docs.carp.dk/docs/flutter-plugins/research-package/tutorials/creating-a-survey).
 
----
+</details>
 
-## Branching & Conditional Navigation
+<details>
+<summary><strong>Branching &amp; Conditional Navigation</strong></summary>
 
 Use `RPNavigableOrderedTask` when later questions depend on earlier answers. Navigable tasks automatically provide history-aware `BACK` navigation — if a participant goes back and changes an answer, rules re-evaluate cleanly.
 
@@ -178,9 +187,10 @@ final task = RPNavigableOrderedTask(
 
 See the [Branching guide](https://docs.carp.dk/docs/flutter-plugins/research-package/branching) for multi-branch examples, reorganizer rules, and JSON representation.
 
----
+</details>
 
-## Informed Consent & Permissions
+<details>
+<summary><strong>Informed Consent &amp; Permissions</strong></summary>
 
 Research Package provides a structured, IRB-friendly informed consent workflow built around `RPConsentDocument`.
 
@@ -242,9 +252,10 @@ When `askPermission: true` is set on `RPVisualConsentStep`, tapping **NEXT** on 
 
 See [Informed Consent](https://docs.carp.dk/docs/flutter-plugins/research-package/informed-consent), [Permissions](https://docs.carp.dk/docs/flutter-plugins/research-package/permissions) (including Android manifest, iOS `Info.plist`, HealthKit, and Health Connect setup), the [Obtaining Consent tutorial](https://docs.carp.dk/docs/flutter-plugins/research-package/tutorials/obtaining-consent), and [Migrate to 4.0](https://docs.carp.dk/docs/flutter-plugins/research-package/migration).
 
----
+</details>
 
-## Interactive Activity Steps
+<details>
+<summary><strong>Interactive Activity Steps</strong></summary>
 
 Beyond surveys and consent, you can subclass `RPActivityStep` to embed interactive, timed tests (such as reaction time, tapping, or memory tasks) directly inside any `RPOrderedTask`.
 
@@ -252,9 +263,10 @@ Override `stepBody(onResultChange, eventLogger)` to render your test widget. The
 
 For a library of ready-made cognitive assessments built on `RPActivityStep`, see [`cognition_package`](https://pub.dev/packages/cognition_package). For how to build your own, see the [Activity Steps guide](https://docs.carp.dk/docs/flutter-plugins/research-package/activity-steps).
 
----
+</details>
 
-## Structured Results & JSON Serialization
+<details>
+<summary><strong>Structured Results &amp; JSON Serialization</strong></summary>
 
 Every run produces a single `RPTaskResult` containing timestamps and a map of step results keyed by step identifier (`RPStepResult`, `RPConsentSignatureResult`, `RPPermissionResult`, and `RPActivityResult`). If a participant leaves early, `onCancel` receives the partial result collected so far.
 
@@ -278,9 +290,10 @@ final jsonOutput = jsonEncode(taskResult);
 
 See [Results](https://docs.carp.dk/docs/flutter-plugins/research-package/results) and [JSON Surveys](https://docs.carp.dk/docs/flutter-plugins/research-package/json) for answer types, timestamps, JSON schemas, and registering custom step subclasses.
 
----
+</details>
 
-## Localization
+<details>
+<summary><strong>Localization</strong></summary>
 
 Research Package ships with built-in UI translations in **seven languages** — Chinese (Simplified, `zh`), Danish (`da`), English (`en`), French (`fr`), Hungarian (`hu`), Portuguese (`pt`), and Spanish (`es`).
 
@@ -299,11 +312,12 @@ locale?.translate('home.tasks', count: 3);                  // "3 tasks left"
 
 See [Localization](https://docs.carp.dk/docs/flutter-plugins/research-package/localization) and the [Localizing an App tutorial](https://docs.carp.dk/docs/flutter-plugins/research-package/tutorials/localizing-an-app) for the full list of built-in keys, adding new languages, and dynamic reloading.
 
----
+</details>
 
-## Customization & Theming
+<details>
+<summary><strong>Customization &amp; Theming</strong></summary>
 
-All screens are built with Material widgets and inherit colors, typography, and button styles from your app's `ThemeData`. If you want the CARP look-and-feel shown in the screenshots above, add [`carp_themes_package`](https://pub.dev/packages/carp_themes_package) and pass `theme: carpTheme` to your `MaterialApp`.
+All screens are built with Material widgets and inherit colors, typography, and button styles from your app's `ThemeData`. If you want the CARP look-and-feel shown in the screenshots, add [`carp_themes_package`](https://pub.dev/packages/carp_themes_package) and pass `theme: carpTheme` to your `MaterialApp`.
 
 You can also customize the task chrome directly on `RPUITask`:
 
@@ -311,6 +325,8 @@ You can also customize the task chrome directly on `RPUITask`:
 - Customize the advance button with `nextButtonText` (task-wide or per-step via `RPStep.nextButtonText`) and `nextButtonStyle`, or replace the entire bottom bar via `bottomNavigationBuilder` using `RPTaskNavigation`.
 
 See [Theming](https://docs.carp.dk/docs/flutter-plugins/research-package/theming) and [Running Tasks](https://docs.carp.dk/docs/flutter-plugins/research-package/running-tasks) for details, including dark theme notes.
+
+</details>
 
 ---
 
