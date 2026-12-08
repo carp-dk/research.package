@@ -32,7 +32,7 @@ affiliations:
     name: Department of Health Technology, Technical University of Denmark, Denmark
     ror: 04qtj9h94
   - index: 2
-    name: Department of Applied Mathematics and Computer Science (DTU Compute), Technical University of Denmark, Denmark
+    name: Department of Applied Mathematics and Computer Science, Technical University of Denmark, Denmark
     ror: 04qtj9h94
 date: 1 December 2026
 bibliography: paper.bib
@@ -63,13 +63,13 @@ extending them:
 - **Extensibility**, so that new types of steps and tasks, such as cognitive tests,
   can be used together with the built-in ones.
 
-Research Package is written in Dart for the Flutter framework [@flutter], so a study
+Research Package is written in Dart for the [Flutter](https://flutter.dev) framework, so a study
 app built with it runs on both Android and iOS from the same source code. Its design
-follows Apple's ResearchKit [@researchkit]. Research Package is part of the Copenhagen
+follows Apple's [ResearchKit](https://github.com/ResearchKit/ResearchKit). Research Package is part of the Copenhagen
 Research Platform (CARP) at the Technical University of Denmark, together with the
 CARP Mobile Sensing framework [@bardram2020carp; @bardram2022patterns]. It has been
 published on pub.dev since 2019, with more than 80 releases, and is documented at
-docs.carp.dk [@rpdocs].
+[docs.carp.dk](https://docs.carp.dk/docs/flutter-plugins/research-package).
 
 # Statement of need
 
@@ -83,15 +83,15 @@ and behave differently across phones, which is a potential source of measurement
 
 Onboarding raises further problems that each study team would otherwise solve on its
 own. Permission requests should be shown in the context that explains them, as
-required by Apple's guidelines, and multi-site and international studies need the same
+required by Apple's and Google's guidelines, and multi-site and international studies need the same
 consent texts and questionnaires in several languages.
 
 Research Package addresses these needs with a single, cross-platform implementation
 in which consent, permissions, surveys, and localization work together. Because tasks
-and results can be converted to and from JSON, a study can define its surveys on a
+and results can be converted to and from JSON, a study can define and translate its surveys on a
 server, change them without releasing a new version of the app, and upload the
 results for analysis. Validated instruments, such as the WHO-5 Well-Being Index
-[@topp2015who5], can be implemented as reusable task definitions.
+[@topp2015who5], can be implemented as reusable survey definitions.
 
 Studies often also need tasks that no general-purpose library can foresee, such as
 cognitive tests or clinical examinations. A central design goal of Research Package is
@@ -105,8 +105,9 @@ mobile health study apps, and teams who build research platforms on Flutter.
 
 # State of the field
 
-ResearchKit [@researchkit] is the reference framework for consent and surveys in
-research apps, but it runs only on iOS. ResearchStack [@researchstack] brought the
+ResearchKit is the reference framework for consent and surveys in
+research apps, used in large studies such as mPower [@bot2016mpower], but it runs only
+on iOS. [ResearchStack](https://github.com/ResearchStack/ResearchStack) brought the
 same concepts to Android, but has seen little development in recent years. Using both
 means maintaining two separate apps, and neither can be used from Flutter.
 
@@ -114,7 +115,7 @@ Mobile health platforms such as RADAR-base [@ranjan2019radar] and Beiwe
 [@torous2016beiwe] include questionnaires in their own participant apps, but these
 depend on each platform's server and cannot be reused as a library in another app.
 
-In the Flutter ecosystem, SurveyKit [@surveykit] also offers surveys inspired by
+In the Flutter ecosystem, [SurveyKit](https://pub.dev/packages/survey_kit) also offers surveys inspired by
 ResearchKit, but does not cover informed consent or permissions. It was first released
 in 2021, two years after Research Package.
 
@@ -123,7 +124,7 @@ ResearchKit and ResearchStack. A pure Dart implementation gives identical behavi
 and appearance on both platforms, and new types of steps can be written once, in
 Dart. Moreover, JSON serialization of tasks and results has been part of Research
 Package's design from the start, whereas ResearchKit only made this a public feature
-in version 3.4 in 2026 [@researchkit].
+in version 3.4 in 2026.
 
 # Software design
 
@@ -142,7 +143,7 @@ Research Package separates a **model** from a **user interface**
   permission statuses collected in a task.
 
 All model and result classes, including subclasses, can be serialized to and from JSON
-using the carp_serializable package [@carpserializable]. The user interface is a
+using the [carp_serializable](https://pub.dev/packages/carp_serializable) package. The user interface is a
 single Flutter widget, `RPUITask`, which shows a task one step at a time and returns
 the `RPTaskResult` to the app through callbacks.
 
@@ -192,7 +193,7 @@ flows and as a foundation for building new, domain-specific tasks.
 ## Use in CARP apps
 
 All mobile health apps built on CARP use Research Package's tasks, steps, and answer
-formats as they are, and CARP Survey Package [@carpsurveypackage] lets CARP Mobile
+formats as they are, and [CARP Survey Package](https://pub.dev/packages/carp_survey_package) lets CARP Mobile
 Sensing schedule Research Package tasks and store their results with the sensor data.
 For example, DiaFocus [@bardram2023diafocus], an app for people with type 2 diabetes,
 uses Research Package for informed consent and diabetes-related questionnaires.
@@ -212,7 +213,7 @@ pub.dev, and more than ten public open-source projects from other groups depend 
 
 ## Domain-specific tasks
 
-Cognition Package [@cognitionpackage] extends `RPActivityStep` to provide 14
+[Cognition Package](https://pub.dev/packages/cognition_package) extends `RPActivityStep` to provide 14
 cognitive tests, covering attention, memory, motor speed, and executive function,
 which can be combined with questionnaires and consent in a single task. The Neuropathy
 Tracker [@bardram2025neuropathy] uses the same mechanism for a self-administered
