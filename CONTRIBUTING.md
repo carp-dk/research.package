@@ -93,6 +93,16 @@ To add a new language, copy `en.json` to `<languageCode>.json`, translate the va
 and open a pull request. Corrections to existing translations are also very welcome. See the
 "Localization" section in the [README](README.md) for details on nested keys and interpolation.
 
+## Releasing
+
+Releases are automatic. To release, bump `version` in `pubspec.yaml` and add a `## <version>`
+section to [CHANGELOG.md](CHANGELOG.md) in your pull request; CI fails if the section is missing.
+Once the pull request is merged into `master` and CI passes on the merge, the release workflow
+tags the merged commit `v<version>`, publishes it to pub.dev, and creates a GitHub release with the
+CHANGELOG section as its notes. A merge that leaves the version unchanged releases nothing.
+
+If publishing fails, re-run the failed jobs of the "Publish" workflow run in the Actions tab.
+
 ## Contributors
 
 See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the people who have contributed to Research Package.

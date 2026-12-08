@@ -1,3 +1,10 @@
+## 4.0.2
+
+* Updated example app to use health 14.0.0
+* Fixed example app compatibility with Flutter 3.50.2
+* Added CI/CD workflows for automated testing and publishing (manual pub.dev publishing is disabled)
+* Fixed formatting issues
+
 ## 4.0.1
 
 * Updated README with the CARP x DTU look-and-feel: logo, new badges, and a "Getting Started" section.

@@ -1,6 +1,6 @@
 name: research_package
 description: A Flutter framework for obtaining informed consent, showing surveys and collecting results.
-version: 4.0.1
+version: 4.0.2
 homepage: https://github.com/carp-dk/research.package
 repository: https://github.com/carp-dk/research.package
 issue_tracker: https://github.com/carp-dk/research.package/issues
