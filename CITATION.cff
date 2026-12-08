@@ -9,41 +9,29 @@ abstract: >-
   and localization of surveys and informed consent. It is part of the
   Copenhagen Research Platform (CARP) at the Technical University of Denmark (DTU).
 authors:
-  - given-names: Barnabas
-    family-names: Homola
-    affiliation: "DTU Compute, Technical University of Denmark"
-  - given-names: Mads Vedel Saaby
-    family-names: Christensen
-    alias: MadsVSChristensen
-    affiliation: "DTU Compute, Technical University of Denmark"
   - given-names: Jakob E.
     family-names: Bardram
     alias: bardram
-    affiliation: "DTU Health Tech, Technical University of Denmark"
+    affiliation: "Department of Health Technology, Technical University of Denmark"
+  - given-names: Barnabas
+    family-names: Homola
+    affiliation: "Department of Applied Mathematics and Computer Science, Technical University of Denmark"
+  - given-names: Mads Vedel Saaby
+    family-names: Christensen
+    alias: MadsVSChristensen
+    affiliation: "Department of Applied Mathematics and Computer Science, Technical University of Denmark"
   - given-names: Panagiotis
     family-names: Giannoutsos
     alias: Panosfunk
-    affiliation: "DTU Health Tech, Technical University of Denmark"
-  - given-names: Miklós
-    family-names: Havlik
-    alias: Zeroupper
-    affiliation: "DTU Health Tech, Technical University of Denmark"
-  - given-names: Igor
-    family-names: Matias
-    affiliation: "University of Geneva"
-  - given-names: Tilo
-    alias: tiloc
+    affiliation: "Department of Health Technology, Technical University of Denmark"
   - given-names: Daniel
     family-names: Jakab
     alias: jakdan99
-    affiliation: "DTU Health Tech, Technical University of Denmark"
+    affiliation: "Department of Health Technology, Technical University of Denmark"
   - given-names: Alireza
     family-names: Hajebrahimi
     alias: iarata
-    affiliation: "DTU Health Tech, Technical University of Denmark"
-  - given-names: Lucia
-    family-names: Montesinos
-    affiliation: "DTU Health Tech, Technical University of Denmark"
+    affiliation: "Department of Health Technology, Technical University of Denmark"
 version: 4.0.1
 date-released: "2026-12-01"
 license: MIT
