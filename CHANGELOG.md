@@ -4,7 +4,7 @@
 * Fixed example app compatibility with Flutter 3.50.2
 * Added CI/CD workflows for automated testing and publishing (manual pub.dev publishing is disabled)
 * Fixed formatting issues
-* Fixed deprecated `groupValue` and `onChanged` on `Radio` in `choice_question_body.dart`. Single choice questions now use a `RadioGroup`
+* Fixed deprecated `groupValue` and `onChanged` on `Radio` in `choice_question_body.dart`. Single choice questions use `RadioGroup`
 * Fixed `BuildContext` use across async gaps in `task.dart`
 * Fixed the `use_null_aware_elements` lint in `assets_localization.dart` with `'count': ?count`
 
