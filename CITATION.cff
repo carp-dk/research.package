@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use Research Package in your research, please cite it using the metadata below."
+type: software
+title: "Research Package: A Flutter framework for informed consent and surveys in mobile health research"
+abstract: >-
+  Research Package is a Flutter package for building research study apps on
+  Android and iOS. It supports obtaining informed consent from participants,
+  creating surveys and questionnaires with a wide range of answer formats,
+  and localization of surveys and informed consent. It is part of the
+  Copenhagen Research Platform (CARP) at the Technical University of Denmark (DTU).
+authors:
+  - given-names: Barnabas
+    family-names: Homola
+    affiliation: "DTU Compute, Technical University of Denmark"
+  - given-names: Mads Vedel Saaby
+    family-names: Christensen
+    alias: MadsVSChristensen
+    affiliation: "DTU Compute, Technical University of Denmark"
+  - given-names: Jakob E.
+    family-names: Bardram
+    alias: bardram
+    affiliation: "DTU Health Tech, Technical University of Denmark"
+  - given-names: Panagiotis
+    family-names: Giannoutsos
+    alias: Panosfunk
+    affiliation: "DTU Health Tech, Technical University of Denmark"
+  - given-names: Miklós
+    family-names: Havlik
+    alias: Zeroupper
+    affiliation: "DTU Health Tech, Technical University of Denmark"
+  - given-names: Igor
+    family-names: Matias
+    affiliation: "University of Geneva"
+  - given-names: Tilo
+    alias: tiloc
+  - given-names: Daniel
+    family-names: Jakab
+    alias: jakdan99
+    affiliation: "DTU Health Tech, Technical University of Denmark"
+  - given-names: Alireza
+    family-names: Hajebrahimi
+    alias: iarata
+    affiliation: "DTU Health Tech, Technical University of Denmark"
+  - given-names: Lucia
+    family-names: Montesinos
+    affiliation: "DTU Health Tech, Technical University of Denmark"
+version: 4.0.1
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/carp-dk/research.package"
+url: "https://pub.dev/packages/research_package"
+keywords:
+  - Flutter
+  - Dart
+  - mobile health
+  - mHealth
+  - surveys
+  - informed consent
+  - ResearchKit
+  - digital phenotyping
