@@ -26,7 +26,7 @@ class BlocQuestion {
   /// result to its [RPUIQuestionStep] container.
   /// Use to send the actual AnswerValue to the QuestionContainer so that it can
   /// create the [RPStepResult] object.
-//  Function(RPQuestionBodyResult) get sendResultValue => _questionBodyResultController.sink.add;
+  //  Function(RPQuestionBodyResult) get sendResultValue => _questionBodyResultController.sink.add;
 
   //Retrieve data from stream
 
@@ -39,7 +39,7 @@ class BlocQuestion {
   ///
   /// The [RPUIQuestionStep] listens to this stream and creating the [RPStepResult]
   /// object based on the incoming data.
-//  Stream<RPQuestionBodyResult> get resultValue => _questionBodyResultController.stream;
+  //  Stream<RPQuestionBodyResult> get resultValue => _questionBodyResultController.stream;
 
   void dispose() {
     _questionStatusController.close();

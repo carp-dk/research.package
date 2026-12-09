@@ -15,14 +15,13 @@ class RPSignatureResult extends Serializable {
   String? signatureImage;
 
   /// Create a [RPSignatureResult].
-  RPSignatureResult({
+  RPSignatureResult({this.firstName, this.lastName, this.signatureImage});
+
+  RPSignatureResult.withParams(
     this.firstName,
     this.lastName,
     this.signatureImage,
-  });
-
-  RPSignatureResult.withParams(
-      this.firstName, this.lastName, this.signatureImage);
+  );
 
   /// Returns the person's full name with space between first and last name
   String get fullName => "$firstName $lastName";

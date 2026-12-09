@@ -51,11 +51,7 @@ class RPUIActivityStepState extends State<RPUIActivityStep> with CanSaveResult {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Container(
-        child: stepBody(widget.step),
-      ),
-    );
+    return SafeArea(child: Container(child: stepBody(widget.step)));
   }
 
   @override

@@ -27,7 +27,7 @@ class RPUIImageChoiceQuestionBodyState
     String text = (_selectedItem == null)
         ? (locale?.translate('select_image') ?? 'Select an image')
         : (locale?.translate(_selectedItem!.description) ??
-            _selectedItem!.description);
+              _selectedItem!.description);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[

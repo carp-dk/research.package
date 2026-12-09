@@ -25,7 +25,6 @@ class RPUITimerStepState extends State<RPUITimerStep> {
   void initState() {
     super.initState();
     if (widget.step.playSound) {
-
       player.setReleaseMode(ReleaseMode.stop);
 
       WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -70,8 +69,12 @@ class RPUITimerStepState extends State<RPUITimerStep> {
         children: [
           // Title
           Padding(
-            padding:
-                const EdgeInsets.only(bottom: 24, left: 8, right: 8, top: 0),
+            padding: const EdgeInsets.only(
+              bottom: 24,
+              left: 8,
+              right: 8,
+              top: 0,
+            ),
             child: Text(
               locale?.translate(widget.step.title) ?? widget.step.title,
               textAlign: TextAlign.center,
@@ -82,8 +85,10 @@ class RPUITimerStepState extends State<RPUITimerStep> {
           // Timer
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: Text(_durationFormat(Duration(seconds: timeInSeconds)),
-                style: Theme.of(context).textTheme.displayMedium),
+            child: Text(
+              _durationFormat(Duration(seconds: timeInSeconds)),
+              style: Theme.of(context).textTheme.displayMedium,
+            ),
           ),
 
           widget.step.footnote != null

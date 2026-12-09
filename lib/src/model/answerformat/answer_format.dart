@@ -54,7 +54,7 @@ enum RPQuestionType {
   /// Form Step which includes multiple items.
   /// [RPFormStep] knows automatically that this is it's QuestionType.
   /// There's no need of specifying it.
-  Form
+  Form,
 }
 
 /// Available types for [RPChoiceAnswerFormat]
@@ -67,8 +67,4 @@ enum RPChoiceAnswerStyle {
 }
 
 /// For choosing Date, Time or DateAndTime sub-answerformat
-enum RPDateTimeAnswerStyle {
-  DateAndTime,
-  Date,
-  TimeOfDay,
-}
+enum RPDateTimeAnswerStyle { DateAndTime, Date, TimeOfDay }

@@ -14,7 +14,7 @@ class RPChoiceAnswerFormat extends RPAnswerFormat {
   /// Returns an initialized choice answer format with the given [ChoiceAnswerStyle]
   /// and the set of [RPChoice]s.
   RPChoiceAnswerFormat({required this.answerStyle, required this.choices})
-      : super() {
+    : super() {
     questionType = (answerStyle == RPChoiceAnswerStyle.SingleChoice)
         ? RPQuestionType.SingleChoice
         : RPQuestionType.MultipleChoice;

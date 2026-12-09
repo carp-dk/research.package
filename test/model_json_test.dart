@@ -8,21 +8,20 @@ void main() {
   RPConsentSignature signature = RPConsentSignature(identifier: "signatureID");
 
   RPConsentSection overviewSection = RPConsentSection(
-      type: RPConsentSectionType.Overview,
-      summary: "Welcome to this survey",
-      content: "Overview content");
+    type: RPConsentSectionType.Overview,
+    summary: "Welcome to this survey",
+    content: "Overview content",
+  );
 
   RPConsentSection dataGatheringSection = RPConsentSection(
-      type: RPConsentSectionType.DataGathering,
-      summary: "This is a summary for Data Gathering.",
-      content: "Data Gathering content");
+    type: RPConsentSectionType.DataGathering,
+    summary: "This is a summary for Data Gathering.",
+    content: "Data Gathering content",
+  );
 
   RPConsentDocument consentDocument = RPConsentDocument(
     title: 'WHO5 Consent',
-    sections: [
-      overviewSection,
-      dataGatheringSection,
-    ],
+    sections: [overviewSection, dataGatheringSection],
   );
   consentDocument.addSignature(signature);
 
@@ -66,45 +65,54 @@ void main() {
   );
 
   RPStepResult stepResult1 = RPStepResult(
-      identifier: choiceQuestionStep1.identifier,
-      questionTitle: choiceQuestionStep1.title,
-      answerFormat: choiceQuestionStep1.answerFormat);
+    identifier: choiceQuestionStep1.identifier,
+    questionTitle: choiceQuestionStep1.title,
+    answerFormat: choiceQuestionStep1.answerFormat,
+  );
   stepResult1.setResult(5);
 
   RPStepResult stepResult2 = RPStepResult(
-      identifier: choiceQuestionStep2.identifier,
-      questionTitle: choiceQuestionStep2.title,
-      answerFormat: choiceQuestionStep2.answerFormat);
+    identifier: choiceQuestionStep2.identifier,
+    questionTitle: choiceQuestionStep2.title,
+    answerFormat: choiceQuestionStep2.answerFormat,
+  );
   stepResult2.setResult(1);
 
-  RPTaskResult surveyTaskResult =
-      RPTaskResult(identifier: "surveyTaskResultID");
+  RPTaskResult surveyTaskResult = RPTaskResult(
+    identifier: "surveyTaskResultID",
+  );
   surveyTaskResult.setStepResultForIdentifier("questionID1", stepResult1);
   surveyTaskResult.setStepResultForIdentifier("questionID2", stepResult2);
 
   RPSignatureResult signatureResult = RPSignatureResult.withParams(
-      "TestFirstName",
-      "TestLastName",
-      "pngbytes in form of a long long string");
+    "TestFirstName",
+    "TestLastName",
+    "pngbytes in form of a long long string",
+  );
 
   RPConsentSignatureResult consentSignatureResult = RPConsentSignatureResult(
-      identifier: 'consentSignatureID',
-      consentDocument: consentDocument,
-      signature: signatureResult);
+    identifier: 'consentSignatureID',
+    consentDocument: consentDocument,
+    signature: signatureResult,
+  );
 
   // RPConsentReviewStep consentReviewStep =
   //     RPConsentReviewStep(identifier: 'consentReviewStepID', consentDocument: consentDocument);
 
   RPStepResult consentReviewStepResult = RPStepResult(
-      identifier: '',
-      questionTitle: choiceQuestionStep1.title,
-      answerFormat: RPFormAnswerFormat());
+    identifier: '',
+    questionTitle: choiceQuestionStep1.title,
+    answerFormat: RPFormAnswerFormat(),
+  );
   consentReviewStepResult.setResult(consentSignatureResult);
 
-  RPTaskResult consentTaskResult =
-      RPTaskResult(identifier: "consentTaskResultID");
+  RPTaskResult consentTaskResult = RPTaskResult(
+    identifier: "consentTaskResultID",
+  );
   consentTaskResult.setStepResultForIdentifier(
-      "signature", consentReviewStepResult);
+    "signature",
+    consentReviewStepResult,
+  );
 
   setUp(() {
     // initialize the package and json deserialization functions
@@ -122,7 +130,8 @@ void main() {
       final consentDocumentJson = toJsonString(consentDocument);
 
       RPConsentDocument consentDocument_2 = RPConsentDocument.fromJson(
-          json.decode(consentDocumentJson) as Map<String, dynamic>);
+        json.decode(consentDocumentJson) as Map<String, dynamic>,
+      );
       expect(consentDocument_2.title, consentDocument.title);
 
       print(toJsonString(consentDocument_2));
@@ -147,7 +156,8 @@ void main() {
       );
 
       final restored = RPConsentSection.fromJson(
-          json.decode(toJsonString(section)) as Map<String, dynamic>);
+        json.decode(toJsonString(section)) as Map<String, dynamic>,
+      );
 
       expect(restored.healthDataTypes, ['STEPS', 'SLEEP_ASLEEP']);
       expect(restored.permissions, [RPPermissionType.health]);
@@ -163,7 +173,8 @@ void main() {
       final consentDocumentJson = toJsonString(consentDocument);
 
       RPConsentDocument consentDocument_2 = RPConsentDocument.fromJson(
-          json.decode(consentDocumentJson) as Map<String, dynamic>);
+        json.decode(consentDocumentJson) as Map<String, dynamic>,
+      );
       expect(consentDocument_2.title, consentDocument.title);
 
       print(toJsonString(consentDocument_2));
@@ -179,7 +190,8 @@ void main() {
       final consentSignatureJson = toJsonString(signature);
 
       RPConsentSignature signature_2 = RPConsentSignature.fromJson(
-          json.decode(consentSignatureJson) as Map<String, dynamic>);
+        json.decode(consentSignatureJson) as Map<String, dynamic>,
+      );
       expect(signature_2.identifier, 'signatureID');
 
       print(toJsonString(signature_2));
@@ -191,15 +203,17 @@ void main() {
   group('Permissions', () {
     test('RPConsentSection with permissions -> JSON -> RPConsentSection', () {
       RPConsentSection section = RPConsentSection(
-          type: RPConsentSectionType.Location,
-          summary: "Why we need your location",
-          permissions: [
-            RPPermissionType.location,
-            RPPermissionType.activityRecognition
-          ]);
+        type: RPConsentSectionType.Location,
+        summary: "Why we need your location",
+        permissions: [
+          RPPermissionType.location,
+          RPPermissionType.activityRecognition,
+        ],
+      );
 
       RPConsentSection section_2 = RPConsentSection.fromJson(
-          json.decode(toJsonString(section)) as Map<String, dynamic>);
+        json.decode(toJsonString(section)) as Map<String, dynamic>,
+      );
 
       expect(section_2.permissions, section.permissions);
       print(toJsonString(section_2));
@@ -211,36 +225,42 @@ void main() {
       expect(toJsonString(overviewSection).contains('permissions'), isFalse);
     });
 
-    test('RPVisualConsentStep -> JSON -> RPVisualConsentStep, askPermission',
-        () {
-      RPVisualConsentStep step = RPVisualConsentStep(
+    test(
+      'RPVisualConsentStep -> JSON -> RPVisualConsentStep, askPermission',
+      () {
+        RPVisualConsentStep step = RPVisualConsentStep(
           identifier: 'visualStepID',
           consentDocument: consentDocument,
-          askPermission: true);
+          askPermission: true,
+        );
 
-      RPVisualConsentStep step_2 = RPVisualConsentStep.fromJson(
-          json.decode(toJsonString(step)) as Map<String, dynamic>);
+        RPVisualConsentStep step_2 = RPVisualConsentStep.fromJson(
+          json.decode(toJsonString(step)) as Map<String, dynamic>,
+        );
 
-      expect(step_2.askPermission, isTrue);
-      // The default has to stay opt-out, so an existing configuration which
-      // knows nothing about permissions never starts asking for them.
-      expect(
+        expect(step_2.askPermission, isTrue);
+        // The default has to stay opt-out, so an existing configuration which
+        // knows nothing about permissions never starts asking for them.
+        expect(
           RPVisualConsentStep(
-                  identifier: 'visualStepID', consentDocument: consentDocument)
-              .askPermission,
-          isFalse);
-      print(toJsonString(step_2));
-    });
+            identifier: 'visualStepID',
+            consentDocument: consentDocument,
+          ).askPermission,
+          isFalse,
+        );
+        print(toJsonString(step_2));
+      },
+    );
 
     test('RPPermissionResult -> JSON -> RPPermissionResult', () {
-      RPPermissionResult result =
-          RPPermissionResult(identifier: 'visualStepID')
-            ..setStatus(RPPermissionType.location, RPPermissionStatus.granted)
-            ..setStatus(RPPermissionType.health, RPPermissionStatus.denied);
+      RPPermissionResult result = RPPermissionResult(identifier: 'visualStepID')
+        ..setStatus(RPPermissionType.location, RPPermissionStatus.granted)
+        ..setStatus(RPPermissionType.health, RPPermissionStatus.denied);
 
       // Deserialized through the base class, like a stored task result is.
       final result_2 = RPResult.fromJson(
-          json.decode(toJsonString(result)) as Map<String, dynamic>);
+        json.decode(toJsonString(result)) as Map<String, dynamic>,
+      );
 
       expect(result_2, isA<RPPermissionResult>());
       expect((result_2 as RPPermissionResult).statuses, {
@@ -272,12 +292,15 @@ void main() {
       final choiceJson = toJsonString(choiceAnswerFormat);
 
       RPAnswerFormat answers = RPAnswerFormat.fromJson(
-          json.decode(choiceJson) as Map<String, dynamic>);
+        json.decode(choiceJson) as Map<String, dynamic>,
+      );
       expect(
-          answers.runtimeType,
-          RPChoiceAnswerFormat(
-              answerStyle: RPChoiceAnswerStyle.SingleChoice,
-              choices: []).runtimeType);
+        answers.runtimeType,
+        RPChoiceAnswerFormat(
+          answerStyle: RPChoiceAnswerStyle.SingleChoice,
+          choices: [],
+        ).runtimeType,
+      );
       expect(answers.questionType, RPQuestionType.SingleChoice);
       print(toJsonString(answers));
     });
@@ -289,10 +312,15 @@ void main() {
     });
 
     test('RPInstructionStep -> JSON', () {
-      print(toJsonString(RPInstructionStep(
-          identifier: '123',
-          title: 'Jakob is here...',
-          detailText: '... more details.')));
+      print(
+        toJsonString(
+          RPInstructionStep(
+            identifier: '123',
+            title: 'Jakob is here...',
+            detailText: '... more details.',
+          ),
+        ),
+      );
     });
 
     test('RPFormStep -> JSON', () {
@@ -303,12 +331,16 @@ void main() {
       final stepJson = toJsonString(choiceQuestionStep1);
 
       RPQuestionStep step = RPQuestionStep.fromJson(
-          json.decode(stepJson) as Map<String, dynamic>);
+        json.decode(stepJson) as Map<String, dynamic>,
+      );
       expect(
-          step.runtimeType,
-          RPQuestionStep(
-                  identifier: '123', title: '', answerFormat: RPAnswerFormat())
-              .runtimeType);
+        step.runtimeType,
+        RPQuestionStep(
+          identifier: '123',
+          title: '',
+          answerFormat: RPAnswerFormat(),
+        ).runtimeType,
+      );
       expect(step.identifier, choiceQuestionStep1.identifier);
       print(toJsonString(step));
     });
@@ -340,8 +372,9 @@ void main() {
     test('JSON -> RPStepResult', () async {
       String plainJson = File('test/json/step_result.json').readAsStringSync();
 
-      final step =
-          RPStepResult.fromJson(json.decode(plainJson) as Map<String, dynamic>);
+      final step = RPStepResult.fromJson(
+        json.decode(plainJson) as Map<String, dynamic>,
+      );
 
       expect(step.$type, step.runtimeType.toString());
       expect(step.results['answer'], 5);
@@ -351,8 +384,9 @@ void main() {
     test('JSON -> RPTaskResult', () async {
       String plainJson = File('test/json/task_result.json').readAsStringSync();
 
-      final task =
-          RPTaskResult.fromJson(json.decode(plainJson) as Map<String, dynamic>);
+      final task = RPTaskResult.fromJson(
+        json.decode(plainJson) as Map<String, dynamic>,
+      );
 
       expect(task.$type, task.runtimeType.toString());
       expect(task.results.values.first.$type, 'RPStepResult');
@@ -360,11 +394,13 @@ void main() {
     });
 
     test('JSON -> Consent Document', () async {
-      String plainJson =
-          File('test/json/consent_result.json').readAsStringSync();
+      String plainJson = File(
+        'test/json/consent_result.json',
+      ).readAsStringSync();
 
-      final consent =
-          RPTaskResult.fromJson(json.decode(plainJson) as Map<String, dynamic>);
+      final consent = RPTaskResult.fromJson(
+        json.decode(plainJson) as Map<String, dynamic>,
+      );
 
       expect(consent.$type, consent.runtimeType.toString());
       expect(consent.results.keys.first, 'signature');

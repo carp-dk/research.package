@@ -16,9 +16,11 @@ class RPDoubleAnswerFormat extends RPAnswerFormat {
   /// If `null` then no text is shown.
   String? suffix;
 
-  RPDoubleAnswerFormat(
-      {required this.minValue, required this.maxValue, this.suffix})
-      : super();
+  RPDoubleAnswerFormat({
+    required this.minValue,
+    required this.maxValue,
+    this.suffix,
+  }) : super();
 
   @override
   RPQuestionType get questionType => RPQuestionType.Double;

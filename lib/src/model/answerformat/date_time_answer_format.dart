@@ -10,8 +10,8 @@ class RPDateTimeAnswerFormat extends RPAnswerFormat {
     questionType = (dateTimeAnswerStyle == RPDateTimeAnswerStyle.TimeOfDay)
         ? RPQuestionType.TimeOfDay
         : (dateTimeAnswerStyle == RPDateTimeAnswerStyle.Date)
-            ? RPQuestionType.Date
-            : RPQuestionType.DateAndTime;
+        ? RPQuestionType.Date
+        : RPQuestionType.DateAndTime;
   }
 
   @override

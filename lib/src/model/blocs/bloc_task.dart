@@ -11,7 +11,8 @@ class BlocTask {
   final _stepResultController = StreamController<RPResult>.broadcast();
   final _taskProgressController = BehaviorSubject<RPTaskProgress>();
   final _taskResultController = BehaviorSubject<RPTaskResult>.seeded(
-      RPTaskResult(identifier: 'BaseTaskResultID'));
+    RPTaskResult(identifier: 'BaseTaskResultID'),
+  );
 
   //Add data to stream
 

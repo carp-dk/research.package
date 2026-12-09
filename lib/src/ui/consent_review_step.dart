@@ -36,37 +36,42 @@ class RPUIConsentReviewStepState extends State<RPUIConsentReviewStep>
       if ([
             RPConsentSectionType.UserDataCollection,
             RPConsentSectionType.PassiveDataCollection,
-            RPConsentSectionType.HealthDataCollection
+            RPConsentSectionType.HealthDataCollection,
           ].contains(section.type) &&
           section.dataTypes != null) {
         for (RPDataTypeSection dataTypeSection in section.dataTypes!) {
           translatedDataTypeSections.add(
             RPDataTypeSection(
-              dataName: locale?.translate(dataTypeSection.dataName) ??
+              dataName:
+                  locale?.translate(dataTypeSection.dataName) ??
                   dataTypeSection.dataName,
               dataInformation:
                   locale?.translate(dataTypeSection.dataInformation) ??
-                      dataTypeSection.dataInformation,
+                  dataTypeSection.dataInformation,
             ),
           );
         }
       }
-      translatedConsentSections.add(RPConsentSection(
-        title: locale?.translate(section.title) ?? section.title,
-        summary: locale?.translate(section.summary) ?? section.summary,
-        content: section.content != null
-            ? locale?.translate(section.content!) ?? section.content
-            : null,
-        type: section.type,
-        dataTypes: (translatedDataTypeSections.isNotEmpty)
-            ? translatedDataTypeSections
-            : null,
-      ));
+      translatedConsentSections.add(
+        RPConsentSection(
+          title: locale?.translate(section.title) ?? section.title,
+          summary: locale?.translate(section.summary) ?? section.summary,
+          content: section.content != null
+              ? locale?.translate(section.content!) ?? section.content
+              : null,
+          type: section.type,
+          dataTypes: (translatedDataTypeSections.isNotEmpty)
+              ? translatedDataTypeSections
+              : null,
+        ),
+      );
     }
     RPConsentDocument translatedConsentDocument = RPConsentDocument(
-        title: locale?.translate(widget.step.consentDocument.title) ??
-            widget.step.consentDocument.title,
-        sections: translatedConsentSections);
+      title:
+          locale?.translate(widget.step.consentDocument.title) ??
+          widget.step.consentDocument.title,
+      sections: translatedConsentSections,
+    );
 
     for (RPConsentSignature signature
         in widget.step.consentDocument.signatures) {
@@ -75,10 +80,10 @@ class RPUIConsentReviewStepState extends State<RPUIConsentReviewStep>
 
     // Creating the result object
     consentSignatureResult = RPConsentSignatureResult(
-        identifier: widget.step.identifier,
-        consentDocument: translatedConsentDocument,
-        signature: signatureResult)
-      ..endDate = DateTime.now();
+      identifier: widget.step.identifier,
+      consentDocument: translatedConsentDocument,
+      signature: signatureResult,
+    )..endDate = DateTime.now();
 
     blocTask.sendStepResult(consentSignatureResult!);
   }
@@ -91,15 +96,17 @@ class RPUIConsentReviewStepState extends State<RPUIConsentReviewStep>
         WidgetBuilder builder;
         switch (settings.name) {
           case 'consent_review/text':
-            builder = (BuildContext _) => _TextPresenterRoute(widget.step,
-                (signatureResult) => _setSignatureResult(signatureResult));
+            builder = (BuildContext _) => _TextPresenterRoute(
+              widget.step,
+              (signatureResult) => _setSignatureResult(signatureResult),
+            );
             break;
           case 'consent_review/signature':
             builder = (BuildContext _) => _SignatureRoute(
-                  widget.step.title,
-                  widget.step.consentDocument.signatures.first,
-                  _setSignatureResult,
-                );
+              widget.step.title,
+              widget.step.consentDocument.signatures.first,
+              _setSignatureResult,
+            );
             break;
           default:
             throw Exception('Invalid route: ${settings.name}');
@@ -125,17 +132,19 @@ class __TextPresenterRouteState extends State<_TextPresenterRoute> {
     RPLocalizations? locale = RPLocalizations.of(context);
     // Return the header as the first element.
     if (index == 0) {
-      return Column(children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 44.0),
-          child: Text(
-            locale?.translate('review_form') ??
-                'Review this form below, and tap AGREE if you\'re ready to continue.',
-            style: Theme.of(context).textTheme.headlineSmall,
-            textAlign: TextAlign.start,
+      return Column(
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 44.0),
+            child: Text(
+              locale?.translate('review_form') ??
+                  'Review this form below, and tap AGREE if you\'re ready to continue.',
+              style: Theme.of(context).textTheme.headlineSmall,
+              textAlign: TextAlign.start,
+            ),
           ),
-        ),
-      ]);
+        ],
+      );
     }
     index -= 1;
 
@@ -153,7 +162,8 @@ class __TextPresenterRouteState extends State<_TextPresenterRoute> {
             padding: const EdgeInsets.only(top: 24, bottom: 4),
             child: Text(
               locale?.translate(
-                      widget.step.consentDocument.sections[index].title) ??
+                    widget.step.consentDocument.sections[index].title,
+                  ) ??
                   widget.step.consentDocument.sections[index].title,
               style: Theme.of(context).textTheme.headlineSmall,
               textAlign: TextAlign.start,
@@ -161,29 +171,34 @@ class __TextPresenterRouteState extends State<_TextPresenterRoute> {
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: widget.step.consentDocument.sections[index]
+            children: widget
+                .step
+                .consentDocument
+                .sections[index]
                 .dataTypes! // DataTypes must be provided given a data collection section has been created.
                 .map((e) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 4, top: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      locale?.translate(e.dataName) ?? e.dataName,
-                      style: Theme.of(context).textTheme.titleMedium,
-                      textAlign: TextAlign.start,
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 4, top: 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          locale?.translate(e.dataName) ?? e.dataName,
+                          style: Theme.of(context).textTheme.titleMedium,
+                          textAlign: TextAlign.start,
+                        ),
+                        Text(
+                          locale?.translate(e.dataInformation) ??
+                              e.dataInformation,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                          textAlign: TextAlign.start,
+                        ),
+                      ],
                     ),
-                    Text(
-                      locale?.translate(e.dataInformation) ?? e.dataInformation,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                      textAlign: TextAlign.start,
-                    ),
-                  ],
-                ),
-              );
-            }).toList(),
+                  );
+                })
+                .toList(),
           ),
         ],
       );
@@ -196,18 +211,19 @@ class __TextPresenterRouteState extends State<_TextPresenterRoute> {
           padding: const EdgeInsets.symmetric(vertical: 16.0),
           child: Text(
             locale?.translate(
-                    widget.step.consentDocument.sections[index].title) ??
+                  widget.step.consentDocument.sections[index].title,
+                ) ??
                 widget.step.consentDocument.sections[index].title,
-            style: Theme.of(context)
-                .textTheme
-                .headlineSmall!
-                .copyWith(color: Theme.of(context).primaryColor),
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+              color: Theme.of(context).primaryColor,
+            ),
             textAlign: TextAlign.start,
           ),
         ),
         Text(
           locale?.translate(
-                  widget.step.consentDocument.sections[index].summary) ??
+                widget.step.consentDocument.sections[index].summary,
+              ) ??
               widget.step.consentDocument.sections[index].summary,
           style: Theme.of(context).textTheme.bodyLarge,
           textAlign: TextAlign.justify,
@@ -215,7 +231,8 @@ class __TextPresenterRouteState extends State<_TextPresenterRoute> {
         widget.step.consentDocument.sections[index].content != null
             ? Text(
                 locale?.translate(
-                        widget.step.consentDocument.sections[index].content!) ??
+                      widget.step.consentDocument.sections[index].content!,
+                    ) ??
                     widget.step.consentDocument.sections[index].content!,
                 style: Theme.of(context).textTheme.bodyLarge,
                 textAlign: TextAlign.justify,
@@ -233,10 +250,13 @@ class __TextPresenterRouteState extends State<_TextPresenterRoute> {
         context: context,
         builder: (context) {
           return AlertDialog(
-            title:
-                Text(locale?.translate(widget.step.text!) ?? widget.step.text!),
-            content: Text(locale?.translate(widget.step.reasonForConsent!) ??
-                widget.step.reasonForConsent!),
+            title: Text(
+              locale?.translate(widget.step.text!) ?? widget.step.text!,
+            ),
+            content: Text(
+              locale?.translate(widget.step.reasonForConsent!) ??
+                  widget.step.reasonForConsent!,
+            ),
             actions: <Widget>[
               OutlinedButton(
                 onPressed: () => Navigator.of(context).pop(),
@@ -256,8 +276,7 @@ class __TextPresenterRouteState extends State<_TextPresenterRoute> {
     }
 
     return Scaffold(
-      backgroundColor:
-          Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: ListView.builder(
           padding: const EdgeInsets.all(16),
@@ -283,8 +302,9 @@ class __TextPresenterRouteState extends State<_TextPresenterRoute> {
                   ? () {
                       // Dismiss pop-up. It uses the root Navigator since it's an overlay
                       Navigator.of(context, rootNavigator: true).pop();
-                      Navigator.of(context)
-                          .pushReplacementNamed('consent_review/signature');
+                      Navigator.of(
+                        context,
+                      ).pushReplacementNamed('consent_review/signature');
                     }
                   : () {
                       // Dismiss pop-up. It uses the root Navigator since it's an overlay
@@ -372,7 +392,8 @@ class _SignatureRouteState extends State<_SignatureRoute> {
           onFieldSubmitted: (_) => node.unfocus(),
           controller: _lastNameController,
           decoration: InputDecoration(
-              labelText: locale?.translate('last_name') ?? "Last Name"),
+            labelText: locale?.translate('last_name') ?? "Last Name",
+          ),
         ),
       ],
     );
@@ -421,7 +442,7 @@ class _SignatureRouteState extends State<_SignatureRoute> {
                 locale?.translate('clear') ?? 'Clear',
                 style: TextStyle(color: Theme.of(context).primaryColor),
               ),
-            )
+            ),
           ],
         ),
       ),
@@ -435,8 +456,7 @@ class _SignatureRouteState extends State<_SignatureRoute> {
       behavior: HitTestBehavior.translucent,
       onPanDown: (_) => FocusScope.of(context).unfocus(),
       child: Scaffold(
-        backgroundColor:
-            Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.all(12),
@@ -456,18 +476,16 @@ class _SignatureRouteState extends State<_SignatureRoute> {
             onPressed: (_isNameFilled && _isSignatureAdded)
                 ? () {
                     if (widget._consentSignature.requiresSignatureImage) {
-                      _signatureController?.toPngBytes().then(
-                        (image) {
-                          widget._onFinished(
-                            RPSignatureResult.withParams(
-                              _firstNameController.value.text,
-                              _lastNameController.value.text,
-                              // Converting the Uint8List into a string to make it compatible with JSON serialization
-                              image.toString(),
-                            ),
-                          );
-                        },
-                      );
+                      _signatureController?.toPngBytes().then((image) {
+                        widget._onFinished(
+                          RPSignatureResult.withParams(
+                            _firstNameController.value.text,
+                            _lastNameController.value.text,
+                            // Converting the Uint8List into a string to make it compatible with JSON serialization
+                            image.toString(),
+                          ),
+                        );
+                      });
                     } else {
                       widget._onFinished(
                         RPSignatureResult.withParams(

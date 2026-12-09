@@ -24,25 +24,29 @@ class VideoAppState extends State<VideoApp> {
           widget.step.videoPath!.startsWith("http")) {
         _controller =
             VideoPlayerController.networkUrl(Uri.parse(widget.step.videoPath!))
-              ..initialize().then((_) {
+              ..initialize()
+                  .then((_) {
+                    // Ensure the first frame is shown after the video is initialized
+                    setState(() {
+                      _duration = _controller.value.duration;
+                    });
+                  })
+                  .catchError((onError) {
+                    _showConnectionErrorDialog();
+                  });
+      } else {
+        print("widget.step.videopath ${widget.step.videoPath}");
+        _controller = VideoPlayerController.asset(widget.step.videoPath!)
+          ..initialize()
+              .then((_) {
                 // Ensure the first frame is shown after the video is initialized
                 setState(() {
                   _duration = _controller.value.duration;
                 });
-              }).catchError((onError) {
+              })
+              .catchError((onError) {
                 _showConnectionErrorDialog();
               });
-      } else {
-        print("widget.step.videopath ${widget.step.videoPath}");
-        _controller = VideoPlayerController.asset(widget.step.videoPath!)
-          ..initialize().then((_) {
-            // Ensure the first frame is shown after the video is initialized
-            setState(() {
-              _duration = _controller.value.duration;
-            });
-          }).catchError((onError) {
-            _showConnectionErrorDialog();
-          });
       }
     } catch (e) {
       debugPrint("Initialization Error: $e");
@@ -108,14 +112,15 @@ class VideoAppState extends State<VideoApp> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Center(
-            child: Text('Connection Error'),
-          ),
+          title: const Center(child: Text('Connection Error')),
           titlePadding: const EdgeInsets.symmetric(vertical: 12.0),
-          insetPadding:
-              const EdgeInsets.symmetric(vertical: 24.0, horizontal: 40),
+          insetPadding: const EdgeInsets.symmetric(
+            vertical: 24.0,
+            horizontal: 40,
+          ),
           content: const Text(
-              'Internet connection not found or video could not be loaded.'),
+            'Internet connection not found or video could not be loaded.',
+          ),
           actions: <Widget>[
             TextButton(
               child: const Text('Retry'),
@@ -140,14 +145,16 @@ class VideoAppState extends State<VideoApp> {
   }
 
   void _toggleFullScreen() {
-    Navigator.of(context).push(MaterialPageRoute<dynamic>(
-      builder: (context) => FullscreenVideoPlayer(
-        controller: _controller,
-        onExitFullScreen: () {
-          Navigator.of(context).pop();
-        },
+    Navigator.of(context).push(
+      MaterialPageRoute<dynamic>(
+        builder: (context) => FullscreenVideoPlayer(
+          controller: _controller,
+          onExitFullScreen: () {
+            Navigator.of(context).pop();
+          },
+        ),
       ),
-    ));
+    );
   }
 
   @override
@@ -185,12 +192,14 @@ class VideoAppState extends State<VideoApp> {
                           children: [
                             if (_controller.value.isInitialized && !_hasError)
                               Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 8.0),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8.0,
+                                ),
                                 child: SliderTheme(
                                   data: SliderTheme.of(context).copyWith(
-                                      overlayShape:
-                                          SliderComponentShape.noOverlay),
+                                    overlayShape:
+                                        SliderComponentShape.noOverlay,
+                                  ),
                                   child: Slider(
                                     min: 0.0,
                                     max: _duration?.inSeconds.toDouble() ?? 1.0,
@@ -231,8 +240,11 @@ class FullscreenVideoPlayer extends StatelessWidget {
   final VideoPlayerController controller;
   final VoidCallback onExitFullScreen;
 
-  const FullscreenVideoPlayer(
-      {super.key, required this.controller, required this.onExitFullScreen});
+  const FullscreenVideoPlayer({
+    super.key,
+    required this.controller,
+    required this.onExitFullScreen,
+  });
 
   @override
   Widget build(BuildContext context) {

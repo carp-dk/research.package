@@ -7,7 +7,7 @@
 /// For the UI representations of the classes visit the [research_package_ui] library.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'dart:async';
 import 'package:rxdart/rxdart.dart';
 import 'package:json_annotation/json_annotation.dart';

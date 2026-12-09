@@ -65,7 +65,8 @@ class RPNavigableOrderedTask extends RPOrderedTask {
                             as RPStepResult;
                   } catch (e) {
                     print(
-                        "No matching result found in this FormStep, proceeding to the next one (if any)");
+                      "No matching result found in this FormStep, proceeding to the next one (if any)",
+                    );
                   }
                 }
               });
@@ -78,8 +79,9 @@ class RPNavigableOrderedTask extends RPOrderedTask {
             RPStepResult foundStepResult;
 
             if (recentTaskResult != null) {
-              foundStepResult = recentTaskResult
-                  .getStepResultForIdentifier(step.identifier) as RPStepResult;
+              foundStepResult =
+                  recentTaskResult.getStepResultForIdentifier(step.identifier)
+                      as RPStepResult;
             } else {
               throw ("Error: No task result is available");
             }
@@ -87,8 +89,9 @@ class RPNavigableOrderedTask extends RPOrderedTask {
           }
 
           List identifiersToKeep = [
-            for (var choice in (stepResult!.results["answer"] as List<RPChoice>))
-              reorganizerRule.reorderingMap[choice.value]!
+            for (var choice
+                in (stepResult!.results["answer"] as List<RPChoice>))
+              reorganizerRule.reorderingMap[choice.value]!,
           ];
 
           int triggerIndex = _definedSteps.indexOf(step);
@@ -124,7 +127,8 @@ class RPNavigableOrderedTask extends RPOrderedTask {
                             as RPStepResult;
                   } catch (e) {
                     print(
-                        "No matching result found in this FormStep, proceeding to the next one (if any)");
+                      "No matching result found in this FormStep, proceeding to the next one (if any)",
+                    );
                   }
                 }
               });
@@ -137,8 +141,9 @@ class RPNavigableOrderedTask extends RPOrderedTask {
             RPStepResult foundStepResult;
 
             if (recentTaskResult != null) {
-              foundStepResult = recentTaskResult
-                  .getStepResultForIdentifier(step.identifier) as RPStepResult;
+              foundStepResult =
+                  recentTaskResult.getStepResultForIdentifier(step.identifier)
+                      as RPStepResult;
             } else {
               throw ("Error: No task result is available");
             }
@@ -192,19 +197,23 @@ class RPNavigableOrderedTask extends RPOrderedTask {
   ///   ..setNavigationRuleForTriggerStepIdentifier(someNavigationRule, questionStep1.identifier);
   /// ```
   void setNavigationRuleForTriggerStepIdentifier(
-      RPStepNavigationRule stepNavigationRule, String triggerStepIdentifier) {
+    RPStepNavigationRule stepNavigationRule,
+    String triggerStepIdentifier,
+  ) {
     stepNavigationRules[triggerStepIdentifier] = stepNavigationRule;
   }
 
   /// Returns the navigation rule for the given step identifier
   RPStepNavigationRule navigationRuleForTriggerStepIdentifier(
-      String triggerStepIdentifier) {
+    String triggerStepIdentifier,
+  ) {
     return stepNavigationRules[triggerStepIdentifier]!;
   }
 
   /// Removes the navigation rule from the given step using its identifier
   void removeNavigationRuleForTriggerStepIdentifier(
-      String triggerStepIdentifier) {
+    String triggerStepIdentifier,
+  ) {
     stepNavigationRules.remove(triggerStepIdentifier);
   }
 
