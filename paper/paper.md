@@ -63,9 +63,6 @@ extending them (\autoref{fig:screenshots}):
 - **Extensibility**, so that new types of steps and tasks, such as cognitive tests,
   can be used together with the built-in ones.
 
-![Examples of informed consent and survey screens made with Research
-Package.\label{fig:screenshots}](screenshots.png){ width=80% }
-
 Research Package is written in Dart for the [Flutter](https://flutter.dev) framework, so a study
 app built with it runs on both Android and iOS from the same source code. Its design
 follows Apple's [ResearchKit](https://github.com/ResearchKit/ResearchKit). Research Package is part of the Copenhagen
@@ -73,6 +70,9 @@ Research Platform (CARP) at the Technical University of Denmark, together with t
 CARP Mobile Sensing framework [@bardram2020carp; @bardram2022patterns]. It has been
 published on pub.dev since 2019, with more than 80 releases, and is documented at
 [docs.carp.dk](https://docs.carp.dk/docs/flutter-plugins/research-package).
+
+![Examples of informed consent and survey screens made with Research
+Package.\label{fig:screenshots}](screenshots.png){ width=80% }
 
 # Statement of need
 
