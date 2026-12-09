@@ -52,7 +52,7 @@ consent and, if the study collects sensor data, grant the app access to, for exa
 location, Bluetooth, or health data. During the study, they often answer
 questionnaires about their mood, symptoms, or quality of life. Research Package is an
 open-source software library for building these parts of research apps, and for
-extending them:
+extending them (\autoref{fig:screenshots}):
 
 - **Informed consent**, with a visual consent flow, a review of the consent document,
   and a signature.
@@ -62,6 +62,9 @@ extending them:
 - **Localization** of consent and survey texts into the participant's language.
 - **Extensibility**, so that new types of steps and tasks, such as cognitive tests,
   can be used together with the built-in ones.
+
+![Examples of informed consent (top) and survey (bottom) screens made with Research
+Package.\label{fig:screenshots}](screenshots.png){ width=80% }
 
 Research Package is written in Dart for the [Flutter](https://flutter.dev) framework, so a study
 app built with it runs on both Android and iOS from the same source code. Its design
