@@ -1,0 +1,84 @@
+# Tags a new version once a pull request merged into master has passed CI, and
+# starts publish.yml on the tag.
+#
+# A version is new when pubspec.yaml's version has no v<version> tag yet, so a
+# pull request makes a release by bumping the version (CI checks that
+# CHANGELOG.md has a section for it). Merges which leave the version alone
+# release nothing. The tag goes on the exact commit CI tested.
+name: Release
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [master]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Tag new version
+    # Only CI runs for pushes to this repository's master - which is how a
+    # merged pull request arrives - and only when every CI job passed.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the tag
+      actions: write # start publish.yml
+      pull-requests: read # find the pull request the commit was merged from
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Find the version to release
+        id: version
+        run: |
+          version=$(gh api "repos/$GITHUB_REPOSITORY/contents/pubspec.yaml?ref=$SHA" --jq .content |
+            base64 -d | awk '/^version:/ { gsub(/["\047]/, "", $2); print $2; exit }')
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.+-]+)?$ ]]; then
+            echo "::error::pubspec.yaml at $SHA has no valid version ('$version')."
+            exit 1
+          fi
+          tag="v$version"
+
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --silent 2>/dev/null; then
+            echo "::notice::$tag is already tagged - nothing to release."
+            exit 0
+          fi
+
+          prs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" \
+            --jq '[.[] | select(.merged_at != null and .base.ref == "master") | "#\(.number)"] | join(", ")')
+          if [[ -z "$prs" ]]; then
+            echo "::notice::$SHA was pushed to master without a pull request - not releasing $tag."
+            exit 0
+          fi
+
+          echo "Releasing $tag from $prs ($SHA)."
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Create the tag
+        if: steps.version.outputs.tag
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          tag_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/tags" \
+            -f tag="$TAG" -f message="research_package $VERSION" -f object="$SHA" -f type=commit --jq .sha)
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$tag_sha" --silent
+
+      # A tag created with the workflow's token does not start other workflows,
+      # but a workflow_dispatch does - and pub.dev only accepts publishing from
+      # a run on a tag.
+      - name: Start publishing
+        if: steps.version.outputs.tag
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"

@@ -38,7 +38,12 @@ class RPDemoApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      supportedLocales: const [Locale('en'), Locale('da'), Locale('fr'), Locale('es')],
+      supportedLocales: const [
+        Locale('en'),
+        Locale('da'),
+        Locale('fr'),
+        Locale('es'),
+      ],
       localizationsDelegates: [
         // Research Package translations - supports translation of both the
         // RP-specific text as well as app-specific text.
@@ -91,14 +96,14 @@ class RPDemoApp extends StatelessWidget {
 }
 
 Map<String, RPOrderedTask Function()> get exampleTasks => {
-      'informed_consent': () => consentTask,
-      'linear_survey': () => linearSurveyTask,
-      'branching_survey': () => stepJumpNavigationExample1,
-      'branching_survey.step_jump': () => stepJumpNavigationExample2,
-      'branching_survey.direct': () => directNavigationExample,
-      'branching_survey.reorganizer': () => stepReorganizerNavigationExample,
-      'branching_survey.emotional_distress': () => emotionalDistress,
-    };
+  'informed_consent': () => consentTask,
+  'linear_survey': () => linearSurveyTask,
+  'branching_survey': () => stepJumpNavigationExample1,
+  'branching_survey.step_jump': () => stepJumpNavigationExample2,
+  'branching_survey.direct': () => directNavigationExample,
+  'branching_survey.reorganizer': () => stepReorganizerNavigationExample,
+  'branching_survey.emotional_distress': () => emotionalDistress,
+};
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -130,7 +135,11 @@ class HomePage extends StatelessWidget {
             const Text(
               "support@carp.dk",
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 16, color: Colors.white, decoration: TextDecoration.underline),
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                decoration: TextDecoration.underline,
+              ),
             ),
             const SizedBox(height: 20),
             for (final entry in exampleTasks.entries)
@@ -147,7 +156,10 @@ class HomePage extends StatelessWidget {
                     style: const TextStyle(color: Colors.white, fontSize: 18),
                   ),
                   onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<dynamic>(builder: (_) => TaskPage(entry.value()))),
+                    MaterialPageRoute<dynamic>(
+                      builder: (_) => TaskPage(entry.value()),
+                    ),
+                  ),
                 ),
               ),
           ],

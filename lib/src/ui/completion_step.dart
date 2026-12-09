@@ -22,10 +22,13 @@ class RPUICompletionStepState extends State<RPUICompletionStep>
     super.initState();
 
     _controller = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 350));
-    _scale = Tween(begin: 0.3, end: 1.1)
-        .chain(CurveTween(curve: Curves.easeInOut))
-        .animate(_controller!);
+      vsync: this,
+      duration: const Duration(milliseconds: 350),
+    );
+    _scale = Tween(
+      begin: 0.3,
+      end: 1.1,
+    ).chain(CurveTween(curve: Curves.easeInOut)).animate(_controller!);
     _controller?.forward();
   }
 
@@ -33,8 +36,7 @@ class RPUICompletionStepState extends State<RPUICompletionStep>
   Widget build(BuildContext context) {
     RPLocalizations? locale = RPLocalizations.of(context);
     return Scaffold(
-      backgroundColor:
-          Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -70,8 +72,9 @@ class RPUICompletionStepState extends State<RPUICompletionStep>
             OutlinedButton(
               onPressed: () => blocTask.sendStatus(RPStepStatus.Finished),
               child: Text(
-                  RPLocalizations.of(context)?.translate('DONE') ?? "DONE"),
-            )
+                RPLocalizations.of(context)?.translate('DONE') ?? "DONE",
+              ),
+            ),
           ],
         ),
       ),

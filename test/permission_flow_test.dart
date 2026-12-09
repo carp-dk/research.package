@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:carp_themes_package/carp_themes_package.dart';
+// TODO: move to package:material_ui with the library (see lib/ui.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -128,34 +130,35 @@ void main() {
     },
   );
 
-  testWidgets('the outcome is added to the task result when the step finishes', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      app(
-        RPVisualConsentStep(
-          identifier: 'visualStep',
-          consentDocument: documentWithHealthOnFirstSection(),
-          askPermission: true,
+  testWidgets(
+    'the outcome is added to the task result when the step finishes',
+    (tester) async {
+      await tester.pumpWidget(
+        app(
+          RPVisualConsentStep(
+            identifier: 'visualStep',
+            consentDocument: documentWithHealthOnFirstSection(),
+            askPermission: true,
+          ),
         ),
-      ),
-    );
+      );
 
-    await tapForward(tester, 'NEXT');
-    // The result is only sent once, at the end of the step - not per section.
-    expect(sentResults, isEmpty);
+      await tapForward(tester, 'NEXT');
+      // The result is only sent once, at the end of the step - not per section.
+      expect(sentResults, isEmpty);
 
-    await tapForward(tester, 'SEE SUMMARY');
+      await tapForward(tester, 'SEE SUMMARY');
 
-    expect(sentResults, hasLength(1));
-    final result = sentResults.single;
-    expect(result, isA<RPPermissionResult>());
-    // Keyed by the step identifier, as RPUITask files it.
-    expect(result.identifier, 'visualStep');
-    expect((result as RPPermissionResult).statuses, {
-      RPPermissionType.health: RPPermissionStatus.granted,
-    });
-  });
+      expect(sentResults, hasLength(1));
+      final result = sentResults.single;
+      expect(result, isA<RPPermissionResult>());
+      // Keyed by the step identifier, as RPUITask files it.
+      expect(result.identifier, 'visualStep');
+      expect((result as RPPermissionResult).statuses, {
+        RPPermissionType.health: RPPermissionStatus.granted,
+      });
+    },
+  );
 
   testWidgets('an already granted permission is not asked for twice', (
     tester,
@@ -266,9 +269,7 @@ void main() {
       });
     });
 
-    testWidgets('a requester which throws resolves to unknown', (
-      tester,
-    ) async {
+    testWidgets('a requester which throws resolves to unknown', (tester) async {
       // The requester is app code, and a failing plugin call in it may not
       // interrupt the consent flow.
       RPPermissions.requester = (_, {healthDataTypes = const []}) async =>

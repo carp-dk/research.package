@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+// TODO: move to package:material_ui with the library (see lib/ui.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:research_package/research_package.dart';
@@ -10,15 +12,15 @@ import 'package:research_package/research_package.dart';
 /// that "yes" is never the answer to an unread question.
 void main() {
   RPOrderedTask surveyTask() => RPOrderedTask(
-        identifier: 'surveyTask',
-        steps: [
-          RPInstructionStep(
-            identifier: 'instructionID',
-            title: 'Welcome',
-            text: 'A survey.',
-          ),
-        ],
-      );
+    identifier: 'surveyTask',
+    steps: [
+      RPInstructionStep(
+        identifier: 'instructionID',
+        title: 'Welcome',
+        text: 'A survey.',
+      ),
+    ],
+  );
 
   Future<void> pumpAndOpenDialog(
     WidgetTester tester,

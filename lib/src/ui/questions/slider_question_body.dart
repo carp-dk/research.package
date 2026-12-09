@@ -26,14 +26,14 @@ class RPUISliderQuestionBodyState extends State<RPUISliderQuestionBody>
     // prefix
     text += (widget.answerFormat.prefix != null)
         ? (locale?.translate(widget.answerFormat.prefix!) ??
-            widget.answerFormat.prefix!)
+              widget.answerFormat.prefix!)
         : "";
     // value
     text += (value ?? widget.answerFormat.minValue).toString();
     // suffix
     text += (widget.answerFormat.suffix != null)
         ? (locale?.translate(widget.answerFormat.suffix!) ??
-            widget.answerFormat.suffix!)
+              widget.answerFormat.suffix!)
         : "";
     return Card(
       child: Container(
@@ -41,10 +41,7 @@ class RPUISliderQuestionBodyState extends State<RPUISliderQuestionBody>
         alignment: Alignment.topLeft,
         child: Column(
           children: <Widget>[
-            Text(
-              text,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            Text(text, style: Theme.of(context).textTheme.titleMedium),
             Slider(
               value: value ?? widget.answerFormat.minValue,
               onChanged: (double newValue) {

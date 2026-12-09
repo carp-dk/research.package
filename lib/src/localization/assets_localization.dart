@@ -157,10 +157,7 @@ class AssetLocalizations {
     // Nothing to fill in - keep the plain lookup allocation-free.
     if (args == null && count == null) return translation;
 
-    return _interpolate(translation, {
-      if (count != null) 'count': count,
-      ...?args,
-    });
+    return _interpolate(translation, {'count': ?count, ...?args});
   }
 
   /// Replaces every `{{placeholder}}` in [template] with the matching entry in

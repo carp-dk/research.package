@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:carp_themes_package/carp_themes_package.dart';
 import 'package:flutter/foundation.dart';
+// TODO: move to package:material_ui with the library (see lib/ui.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

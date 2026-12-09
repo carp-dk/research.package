@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "dk.carp.research_package_example"
-    compileSdk = flutter.compileSdkVersion
+    // 37 rather than flutter.compileSdkVersion (36): the health plugin's Health
+    // Connect client library, androidx.health.connect:connect-client, requires it.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

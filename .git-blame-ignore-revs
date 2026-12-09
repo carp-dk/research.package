@@ -1,0 +1,5 @@
+# Formatting-only commits, skipped by git blame on GitHub.
+# Locally: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format all Dart code with dart format
+430c741b83ec403f457c875b5a03d1f7ced65f75

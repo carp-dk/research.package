@@ -7,23 +7,30 @@ RPOrderedTask get emotionalDistress {
 
   List<RPImageChoice> images = [
     RPImageChoice(
-        imageUrl: 'assets/images/very-sad.png',
-        value: -2,
-        description: 'Feeling very sad'),
+      imageUrl: 'assets/images/very-sad.png',
+      value: -2,
+      description: 'Feeling very sad',
+    ),
     RPImageChoice(
-        imageUrl: 'assets/images/sad.png',
-        value: -1,
-        description: 'Feeling sad'),
+      imageUrl: 'assets/images/sad.png',
+      value: -1,
+      description: 'Feeling sad',
+    ),
     RPImageChoice(
-        imageUrl: 'assets/images/ok.png', value: 0, description: 'Feeling ok'),
+      imageUrl: 'assets/images/ok.png',
+      value: 0,
+      description: 'Feeling ok',
+    ),
     RPImageChoice(
-        imageUrl: 'assets/images/happy.png',
-        value: 1,
-        description: 'Feeling happy'),
+      imageUrl: 'assets/images/happy.png',
+      value: 1,
+      description: 'Feeling happy',
+    ),
     RPImageChoice(
-        imageUrl: 'assets/images/very-happy.png',
-        value: 2,
-        description: 'Feeling very happy'),
+      imageUrl: 'assets/images/very-happy.png',
+      value: 2,
+      description: 'Feeling very happy',
+    ),
   ];
 
   List<RPChoice> joyfulActivities = [
@@ -68,21 +75,34 @@ RPOrderedTask get emotionalDistress {
   /// ANSWER FORMATS
   ///
 
-  RPImageChoiceAnswerFormat imageChoiceAnswerFormat =
-      RPImageChoiceAnswerFormat(choices: images);
+  RPImageChoiceAnswerFormat imageChoiceAnswerFormat = RPImageChoiceAnswerFormat(
+    choices: images,
+  );
   RPChoiceAnswerFormat who5AnswerFormat = RPChoiceAnswerFormat(
-      answerStyle: RPChoiceAnswerStyle.SingleChoice, choices: who5Choices);
+    answerStyle: RPChoiceAnswerStyle.SingleChoice,
+    choices: who5Choices,
+  );
   RPChoiceAnswerFormat joyfulActivitiesAnswerFormat = RPChoiceAnswerFormat(
-      answerStyle: RPChoiceAnswerStyle.MultipleChoice,
-      choices: joyfulActivities);
+    answerStyle: RPChoiceAnswerStyle.MultipleChoice,
+    choices: joyfulActivities,
+  );
   RPChoiceAnswerFormat numbersAnswerFormat = RPChoiceAnswerFormat(
-      answerStyle: RPChoiceAnswerStyle.MultipleChoice, choices: numbers);
+    answerStyle: RPChoiceAnswerStyle.MultipleChoice,
+    choices: numbers,
+  );
   RPChoiceAnswerFormat instrumentsAnswerFormat = RPChoiceAnswerFormat(
-      answerStyle: RPChoiceAnswerStyle.SingleChoice, choices: instruments);
-  RPIntegerAnswerFormat minutesIntegerAnswerFormat =
-      RPIntegerAnswerFormat(minValue: 0, maxValue: 10000, suffix: "minutes");
+    answerStyle: RPChoiceAnswerStyle.SingleChoice,
+    choices: instruments,
+  );
+  RPIntegerAnswerFormat minutesIntegerAnswerFormat = RPIntegerAnswerFormat(
+    minValue: 0,
+    maxValue: 10000,
+    suffix: "minutes",
+  );
   RPChoiceAnswerFormat guitarAnswerFormat = RPChoiceAnswerFormat(
-      answerStyle: RPChoiceAnswerStyle.MultipleChoice, choices: guitarReasons);
+    answerStyle: RPChoiceAnswerStyle.MultipleChoice,
+    choices: guitarReasons,
+  );
 
   ///
   /// STEPS
@@ -121,13 +141,15 @@ RPOrderedTask get emotionalDistress {
   );
 
   RPQuestionStep instrumentChoiceQuestionStep = RPQuestionStep(
-      identifier: "instrumentChoiceQuestionStepID",
-      title: "Which instrument are you playing?",
-      answerFormat: instrumentsAnswerFormat);
+    identifier: "instrumentChoiceQuestionStepID",
+    title: "Which instrument are you playing?",
+    answerFormat: instrumentsAnswerFormat,
+  );
   RPQuestionStep minutesQuestionStep = RPQuestionStep(
-      identifier: "minutesQuestionStepID",
-      title: "How many minutes do you spend practicing a week?",
-      answerFormat: minutesIntegerAnswerFormat);
+    identifier: "minutesQuestionStepID",
+    title: "How many minutes do you spend practicing a week?",
+    answerFormat: minutesIntegerAnswerFormat,
+  );
   RPFormStep formStep = RPFormStep(
     identifier: "formstepID",
     questions: [instrumentChoiceQuestionStep, minutesQuestionStep],
@@ -136,16 +158,18 @@ RPOrderedTask get emotionalDistress {
   );
 
   RPQuestionStep guitarChoiceQuestionStep = RPQuestionStep(
-      identifier: "guitarChoiceQuestionStepID",
-      title: "Why did you start playing the guitar?",
-      answerFormat: guitarAnswerFormat);
+    identifier: "guitarChoiceQuestionStepID",
+    title: "Why did you start playing the guitar?",
+    answerFormat: guitarAnswerFormat,
+  );
 
   RPCompletionStep completionStep = RPCompletionStep(
-      identifier: "completionID",
-      title: "Finished",
-      text: "Thank you for filling out the survey!");
+    identifier: "completionID",
+    title: "Finished",
+    text: "Thank you for filling out the survey!",
+  );
 
-// Likert-point scale with problem statements
+  // Likert-point scale with problem statements
   List<RPChoice> likertProblemScaleAnswers = [
     RPChoice(text: "Not a problem", value: 0),
     RPChoice(text: "Minor problem", value: 1),
@@ -154,109 +178,130 @@ RPOrderedTask get emotionalDistress {
     RPChoice(text: "Serious problem", value: 4),
   ];
   RPChoiceAnswerFormat likertProblemScaleAnswerFormat = RPChoiceAnswerFormat(
-      answerStyle: RPChoiceAnswerStyle.SingleChoice,
-      choices: likertProblemScaleAnswers);
+    answerStyle: RPChoiceAnswerStyle.SingleChoice,
+    choices: likertProblemScaleAnswers,
+  );
 
-// PAID
-// B2 SHORT (Long has been archived if later necessary)
+  // PAID
+  // B2 SHORT (Long has been archived if later necessary)
   RPInstructionStep b2InstructionStep = RPInstructionStep(
-      identifier: "b2InstructionStepID",
-      title: "",
-      text:
-          "For the upcoming questions, please consider... \n\nWhich of the following diabetes areas are currently a problem for you? \n\n\nPress 'Continue' to go to the questions");
+    identifier: "b2InstructionStepID",
+    title: "",
+    text:
+        "For the upcoming questions, please consider... \n\nWhich of the following diabetes areas are currently a problem for you? \n\n\nPress 'Continue' to go to the questions",
+  );
 
-// B2 - 1
+  // B2 - 1
   RPQuestionStep depressedChoiceQuestionStep = RPQuestionStep(
-      identifier: "B2-1",
-      title: "Feeling depressed when you think about living with diabetes?",
-      answerFormat: likertProblemScaleAnswerFormat);
+    identifier: "B2-1",
+    title: "Feeling depressed when you think about living with diabetes?",
+    answerFormat: likertProblemScaleAnswerFormat,
+  );
 
-// B2 - 2
+  // B2 - 2
   RPQuestionStep energyChoiceQuestionStep = RPQuestionStep(
-      identifier: "B2-2",
-      title:
-          "Feeling that diabetes is taking up too much of your mental and physical energy?",
-      answerFormat: likertProblemScaleAnswerFormat);
+    identifier: "B2-2",
+    title:
+        "Feeling that diabetes is taking up too much of your mental and physical energy?",
+    answerFormat: likertProblemScaleAnswerFormat,
+  );
 
-// B2 - 2b
+  // B2 - 2b
   RPQuestionStep energyChoiceQuestionStep2 = RPQuestionStep(
-      identifier: "B2-2b",
-      title:
-          "Feeling that diabetes is taking up too much of your mental and physical energy?",
-      answerFormat: likertProblemScaleAnswerFormat);
+    identifier: "B2-2b",
+    title:
+        "Feeling that diabetes is taking up too much of your mental and physical energy?",
+    answerFormat: likertProblemScaleAnswerFormat,
+  );
 
-// B2 - 3
+  // B2 - 3
   RPQuestionStep overwhelmedChoiceQuestionStep = RPQuestionStep(
-      identifier: "B2-3",
-      title: "Feeling overwhelmed by your diabetes?",
-      answerFormat: likertProblemScaleAnswerFormat);
+    identifier: "B2-3",
+    title: "Feeling overwhelmed by your diabetes?",
+    answerFormat: likertProblemScaleAnswerFormat,
+  );
 
-// B2 - 4
+  // B2 - 4
   RPQuestionStep foodChoiceQuestionStep = RPQuestionStep(
-      identifier: "B2-4",
-      title: "Feeling constantly concerned about food and eating?",
-      answerFormat: likertProblemScaleAnswerFormat);
+    identifier: "B2-4",
+    title: "Feeling constantly concerned about food and eating?",
+    answerFormat: likertProblemScaleAnswerFormat,
+  );
 
-// B2 - 5
+  // B2 - 5
   RPQuestionStep aloneChoiceQuestionStep = RPQuestionStep(
-      identifier: "B2-5",
-      title: "Feeling alone with your diabetes?",
-      answerFormat: likertProblemScaleAnswerFormat);
+    identifier: "B2-5",
+    title: "Feeling alone with your diabetes?",
+    answerFormat: likertProblemScaleAnswerFormat,
+  );
 
-// B2 - 6
+  // B2 - 6
   RPQuestionStep burnedOutChoiceQuestionStep = RPQuestionStep(
-      identifier: "B2-6",
-      title:
-          "Feeling “burned out” by the constant effort needed to manage diabetes?",
-      answerFormat: likertProblemScaleAnswerFormat);
+    identifier: "B2-6",
+    title:
+        "Feeling “burned out” by the constant effort needed to manage diabetes?",
+    answerFormat: likertProblemScaleAnswerFormat,
+  );
 
-  RPCompletionStep paidCompletionStep =
-      RPCompletionStep(identifier: "B2-7", title: "Finished", text: "Finished");
+  RPCompletionStep paidCompletionStep = RPCompletionStep(
+    identifier: "B2-7",
+    title: "Finished",
+    text: "Finished",
+  );
 
-// Binst -> 1 -> 2 -> end
-//          |    |
-//         2b -> 3 -> 4 -> 5 -> 6 -> end
-// Order of questions
-// Binst, 1, 2, 2b, 3, 4, 5, 6, end
+  // Binst -> 1 -> 2 -> end
+  //          |    |
+  //         2b -> 3 -> 4 -> 5 -> 6 -> end
+  // Order of questions
+  // Binst, 1, 2, 2b, 3, 4, 5, 6, end
 
-// PAID (B2) Branching:
-  RPStepJumpRule emotionalDistressBranchRule = RPStepJumpRule(answerMap: {
-    0: energyChoiceQuestionStep.identifier,
-    1: energyChoiceQuestionStep.identifier,
-    // 2+ -> go to 2b with extended version after
-    2: energyChoiceQuestionStep2.identifier,
-    3: energyChoiceQuestionStep2.identifier,
-    4: energyChoiceQuestionStep2.identifier,
-  });
-  RPStepJumpRule emotionalDistressBranchRule2 = RPStepJumpRule(answerMap: {
-    0: paidCompletionStep.identifier,
-    1: paidCompletionStep.identifier,
-    // 2+ -> go to extended version.
-    2: overwhelmedChoiceQuestionStep.identifier,
-    3: overwhelmedChoiceQuestionStep.identifier,
-    4: overwhelmedChoiceQuestionStep.identifier,
-  });
+  // PAID (B2) Branching:
+  RPStepJumpRule emotionalDistressBranchRule = RPStepJumpRule(
+    answerMap: {
+      0: energyChoiceQuestionStep.identifier,
+      1: energyChoiceQuestionStep.identifier,
+      // 2+ -> go to 2b with extended version after
+      2: energyChoiceQuestionStep2.identifier,
+      3: energyChoiceQuestionStep2.identifier,
+      4: energyChoiceQuestionStep2.identifier,
+    },
+  );
+  RPStepJumpRule emotionalDistressBranchRule2 = RPStepJumpRule(
+    answerMap: {
+      0: paidCompletionStep.identifier,
+      1: paidCompletionStep.identifier,
+      // 2+ -> go to extended version.
+      2: overwhelmedChoiceQuestionStep.identifier,
+      3: overwhelmedChoiceQuestionStep.identifier,
+      4: overwhelmedChoiceQuestionStep.identifier,
+    },
+  );
 
-  RPOrderedTask emotionalDistress = RPNavigableOrderedTask(
-    identifier: "emotionalDistress",
-    steps: [
-      b2InstructionStep,
-      depressedChoiceQuestionStep,
-      energyChoiceQuestionStep,
-      // question 2b for branching
-      energyChoiceQuestionStep2,
-      // Long version
-      overwhelmedChoiceQuestionStep,
-      foodChoiceQuestionStep,
-      aloneChoiceQuestionStep,
-      burnedOutChoiceQuestionStep,
-      paidCompletionStep,
-    ],
-  )
-    ..setNavigationRuleForTriggerStepIdentifier(
-        emotionalDistressBranchRule, depressedChoiceQuestionStep.identifier)
-    ..setNavigationRuleForTriggerStepIdentifier(
-        emotionalDistressBranchRule2, energyChoiceQuestionStep.identifier);
+  RPOrderedTask emotionalDistress =
+      RPNavigableOrderedTask(
+          identifier: "emotionalDistress",
+          steps: [
+            b2InstructionStep,
+            depressedChoiceQuestionStep,
+            energyChoiceQuestionStep,
+            // question 2b for branching
+            energyChoiceQuestionStep2,
+            // Long version
+            overwhelmedChoiceQuestionStep,
+            foodChoiceQuestionStep,
+            aloneChoiceQuestionStep,
+            burnedOutChoiceQuestionStep,
+            paidCompletionStep,
+          ],
+        )
+        ..setNavigationRuleForTriggerStepIdentifier(
+          emotionalDistressBranchRule,
+          depressedChoiceQuestionStep.identifier,
+        )
+        ..setNavigationRuleForTriggerStepIdentifier(
+          emotionalDistressBranchRule2,
+          energyChoiceQuestionStep.identifier,
+        );
 
   return emotionalDistress;
 }

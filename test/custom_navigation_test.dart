@@ -1,4 +1,6 @@
 import 'package:carp_themes_package/carp_themes_package.dart';
+// TODO: move to package:material_ui with the library (see lib/ui.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:research_package/research_package.dart';
@@ -14,16 +16,21 @@ void main() {
   /// `canProceed` is toggled through [BlocQuestion.sendReadyToProceed] - what a
   /// question body does - instead of by answering a question.
   RPOrderedTask task() => RPOrderedTask(
-        identifier: 'task',
-        steps: [
-          RPInstructionStep(
-              identifier: 'first', title: 'First', text: 'First step'),
-          RPInstructionStep(
-              identifier: 'second', title: 'Second', text: 'Second step'),
-          RPCompletionStep(
-              identifier: 'done', title: 'Done', text: 'Thank you'),
-        ],
-      );
+    identifier: 'task',
+    steps: [
+      RPInstructionStep(
+        identifier: 'first',
+        title: 'First',
+        text: 'First step',
+      ),
+      RPInstructionStep(
+        identifier: 'second',
+        title: 'Second',
+        text: 'Second step',
+      ),
+      RPCompletionStep(identifier: 'done', title: 'Done', text: 'Thank you'),
+    ],
+  );
 
   /// The navigation handed to the builder on the latest build.
   late RPTaskNavigation navigation;
@@ -46,18 +53,19 @@ void main() {
         home: Builder(
           builder: (context) => Scaffold(
             body: TextButton(
-              onPressed: () =>
-                  Navigator.of(context).push(MaterialPageRoute<void>(
-                builder: (_) => RPUITask(
-                  task: task(),
-                  carouselBarBuilder: (_, __, ___) => const SizedBox.shrink(),
-                  bottomNavigationBuilder: bottomNavigationBuilder,
-                  onCancel: (result) {
-                    cancelled = true;
-                    cancelledWith = result;
-                  },
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => RPUITask(
+                    task: task(),
+                    carouselBarBuilder: (_, _, _) => const SizedBox.shrink(),
+                    bottomNavigationBuilder: bottomNavigationBuilder,
+                    onCancel: (result) {
+                      cancelled = true;
+                      cancelledWith = result;
+                    },
+                  ),
                 ),
-              )),
+              ),
               child: const Text('start'),
             ),
           ),
@@ -70,18 +78,9 @@ void main() {
     navigation = nav;
     return Row(
       children: [
-        TextButton(
-          onPressed: nav.onBack,
-          child: const Text('my back'),
-        ),
-        TextButton(
-          onPressed: nav.onNext,
-          child: const Text('my next'),
-        ),
-        TextButton(
-          onPressed: nav.onCancel,
-          child: const Text('my cancel'),
-        ),
+        TextButton(onPressed: nav.onBack, child: const Text('my back')),
+        TextButton(onPressed: nav.onNext, child: const Text('my next')),
+        TextButton(onPressed: nav.onCancel, child: const Text('my cancel')),
       ],
     );
   }
@@ -95,7 +94,9 @@ void main() {
 
   /// Whether the button labelled [label] is enabled.
   bool isEnabled(WidgetTester tester, String label) =>
-      tester.widget<TextButton>(find.widgetWithText(TextButton, label)).onPressed !=
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, label))
+          .onPressed !=
       null;
 
   testWidgets('a custom bar replaces the default one', (tester) async {
@@ -141,8 +142,9 @@ void main() {
     expect(isEnabled(tester, 'my next'), isFalse);
   });
 
-  testWidgets('the custom Cancel confirms before ending the task',
-      (tester) async {
+  testWidgets('the custom Cancel confirms before ending the task', (
+    tester,
+  ) async {
     await startTask(tester, app(bottomNavigationBuilder: customBar));
 
     await tester.tap(find.text('my cancel'));
@@ -160,8 +162,9 @@ void main() {
     expect(find.text('start'), findsOneWidget);
   });
 
-  testWidgets('the custom bar is built on steps the default row hides on',
-      (tester) async {
+  testWidgets('the custom bar is built on steps the default row hides on', (
+    tester,
+  ) async {
     await startTask(tester, app(bottomNavigationBuilder: customBar));
 
     await tester.tap(find.text('my next'));
@@ -174,8 +177,9 @@ void main() {
     expect(find.text('my next'), findsOneWidget);
   });
 
-  testWidgets('without a builder the default row still hides on those steps',
-      (tester) async {
+  testWidgets('without a builder the default row still hides on those steps', (
+    tester,
+  ) async {
     await startTask(tester, app());
 
     expect(find.text('NEXT'), findsOneWidget);
