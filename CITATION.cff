@@ -32,8 +32,9 @@ authors:
     family-names: Hajebrahimi
     alias: iarata
     affiliation: "Department of Health Technology, Technical University of Denmark"
-version: 4.0.1
-date-released: "2026-12-01"
+version: 4.0.2
+date-released: "2026-12-09"
+doi: 10.5281/zenodo.25003410
 license: MIT
 repository-code: "https://github.com/carp-dk/research.package"
 url: "https://pub.dev/packages/research_package"
