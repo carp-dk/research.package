@@ -63,7 +63,7 @@ extending them (\autoref{fig:screenshots}):
 - **Extensibility**, so that new types of steps and tasks, such as cognitive tests,
   can be used together with the built-in ones.
 
-![Examples of informed consent (top) and survey (bottom) screens made with Research
+![Examples of informed consent and survey screens made with Research
 Package.\label{fig:screenshots}](screenshots.png){ width=80% }
 
 Research Package is written in Dart for the [Flutter](https://flutter.dev) framework, so a study
