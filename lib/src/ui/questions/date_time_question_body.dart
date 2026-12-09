@@ -14,8 +14,8 @@ class RPUIDateTimeQuestionBody extends StatefulWidget {
     mode = (answerFormat.dateTimeAnswerStyle == RPDateTimeAnswerStyle.Date)
         ? CupertinoDatePickerMode.date
         : (answerFormat.dateTimeAnswerStyle == RPDateTimeAnswerStyle.TimeOfDay)
-            ? CupertinoDatePickerMode.time
-            : CupertinoDatePickerMode.dateAndTime;
+        ? CupertinoDatePickerMode.time
+        : CupertinoDatePickerMode.dateAndTime;
   }
 
   @override
@@ -33,9 +33,7 @@ class RPUIDateTimeQuestionBodyState extends State<RPUIDateTimeQuestionBody>
       padding: const EdgeInsets.all(8),
       alignment: Alignment.topLeft,
       child: CupertinoTheme(
-        data: CupertinoThemeData(
-          brightness: Theme.of(context).brightness,
-        ),
+        data: CupertinoThemeData(brightness: Theme.of(context).brightness),
         child: CupertinoDatePicker(
           mode: widget.mode,
           use24hFormat: MediaQuery.of(context).alwaysUse24HourFormat,

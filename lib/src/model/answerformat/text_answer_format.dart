@@ -12,9 +12,11 @@ class RPTextAnswerFormat extends RPAnswerFormat {
   /// This is important for writing tests, in which the speed and accuracy is important
   bool disableHelpers;
 
-  RPTextAnswerFormat(
-      {this.hintText, this.autoFocus = false, this.disableHelpers = false})
-      : super();
+  RPTextAnswerFormat({
+    this.hintText,
+    this.autoFocus = false,
+    this.disableHelpers = false,
+  }) : super();
 
   @override
   RPQuestionType get questionType => RPQuestionType.Text;

@@ -10,7 +10,9 @@ RPOrderedTask get stepReorganizerNavigationExample {
     RPChoice(text: "A", value: 0),
   ];
   RPChoiceAnswerFormat alphabetAnswerFormat = RPChoiceAnswerFormat(
-      answerStyle: RPChoiceAnswerStyle.SingleChoice, choices: alphabet);
+    answerStyle: RPChoiceAnswerStyle.SingleChoice,
+    choices: alphabet,
+  );
 
   // Question 1
   RPQuestionStep alphabetQuestionStep = RPQuestionStep(
@@ -22,52 +24,59 @@ RPOrderedTask get stepReorganizerNavigationExample {
   // Destinations:
   // A
   RPInstructionStep instructionStepA = RPInstructionStep(
-      identifier: "instructionStepAID",
-      title: "A",
-      detailText: "A detail",
-      text: "A");
+    identifier: "instructionStepAID",
+    title: "A",
+    detailText: "A detail",
+    text: "A",
+  );
 
   // B
   RPInstructionStep instructionStepB = RPInstructionStep(
-      identifier: "instructionStepBID",
-      title: "B",
-      detailText: "B detail",
-      text: "B");
+    identifier: "instructionStepBID",
+    title: "B",
+    detailText: "B detail",
+    text: "B",
+  );
 
   // C
   RPInstructionStep instructionStepC = RPInstructionStep(
-      identifier: "instructionStepCID",
-      title: "C",
-      detailText: "C detail",
-      text: "C");
+    identifier: "instructionStepCID",
+    title: "C",
+    detailText: "C detail",
+    text: "C",
+  );
 
   // D
   RPInstructionStep instructionStepD = RPInstructionStep(
-      identifier: "instructionStepDID",
-      title: "D",
-      detailText: "D detail",
-      text: "D");
+    identifier: "instructionStepDID",
+    title: "D",
+    detailText: "D detail",
+    text: "D",
+  );
 
-  RPStepReorganizerRule alphabetReorganizerRule =
-      RPStepReorganizerRule(reorderingMap: {
-    3: instructionStepD.identifier,
-    2: instructionStepC.identifier,
-    1: instructionStepB.identifier,
-    0: instructionStepA.identifier
-  });
+  RPStepReorganizerRule alphabetReorganizerRule = RPStepReorganizerRule(
+    reorderingMap: {
+      3: instructionStepD.identifier,
+      2: instructionStepC.identifier,
+      1: instructionStepB.identifier,
+      0: instructionStepA.identifier,
+    },
+  );
 
   RPNavigableOrderedTask stepReorganizerNavigationExample =
       RPNavigableOrderedTask(
-    identifier: "NavigableTaskID",
-    steps: [
-      alphabetQuestionStep,
-      instructionStepA,
-      instructionStepB,
-      instructionStepC,
-      instructionStepD,
-    ],
-  )..setNavigationRuleForTriggerStepIdentifier(
-          alphabetReorganizerRule, alphabetQuestionStep.identifier);
+        identifier: "NavigableTaskID",
+        steps: [
+          alphabetQuestionStep,
+          instructionStepA,
+          instructionStepB,
+          instructionStepC,
+          instructionStepD,
+        ],
+      )..setNavigationRuleForTriggerStepIdentifier(
+        alphabetReorganizerRule,
+        alphabetQuestionStep.identifier,
+      );
 
   return stepReorganizerNavigationExample;
 }

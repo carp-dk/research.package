@@ -1,13 +1,14 @@
 name: research_package
 description: A Flutter framework for obtaining informed consent, showing surveys and collecting results.
-version: 4.0.1
+version: 4.0.2
 homepage: https://github.com/carp-dk/research.package
 repository: https://github.com/carp-dk/research.package
 issue_tracker: https://github.com/carp-dk/research.package/issues
+documentation: https://docs.carp.dk/docs/flutter-plugins/research-package
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
-  flutter: ">=3.16.0"
+  flutter: ">=3.35.0"
 
 dependencies:
   flutter:
@@ -35,9 +36,13 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  # Needed by test/example_json_test.dart, which imports the example app.
+  # Needed by the tests which import the example app (example_json_test.dart and
+  # the permission tests). These are dev dependencies only, so apps using
+  # research_package do not get the health or permission_handler plugins.
   flutter_localizations:
     sdk: flutter
+  health: '>=14.0.0 <15.0.0'
+  permission_handler: '>=12.0.0 <13.0.0'
   build_runner: any
   json_serializable: any
   flutter_lints: any

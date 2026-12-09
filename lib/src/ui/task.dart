@@ -6,21 +6,16 @@ part of '../../ui.dart';
 /// [stepCount] is the number of steps in the task — for an
 /// [RPNavigableOrderedTask] not every step is necessarily shown, so it is an
 /// upper bound rather than an exact total.
-typedef RPCarouselBarBuilder = Widget Function(
-  BuildContext context,
-  int stepIndex,
-  int stepCount,
-);
+typedef RPCarouselBarBuilder =
+    Widget Function(BuildContext context, int stepIndex, int stepCount);
 
 /// Signature for building a replacement for the default bottom navigation shown
 /// at the bottom of an [RPUITask].
 /// [navigation] carries the actions of the task — advancing, going back and
 /// cancelling — so a custom bar drives the task the same way the default one
 /// does. See [RPTaskNavigation].
-typedef RPBottomNavigationBuilder = Widget Function(
-  BuildContext context,
-  RPTaskNavigation navigation,
-);
+typedef RPBottomNavigationBuilder =
+    Widget Function(BuildContext context, RPTaskNavigation navigation);
 
 /// The navigation of an [RPUITask], handed to an [RPBottomNavigationBuilder].
 /// It exposes what the default bottom bar does — advance, go back, cancel —
@@ -184,8 +179,9 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
   StreamSubscription<RPStepStatus>? _stepStatusSubscription;
   StreamSubscription<RPResult>? _stepResultSubscription;
 
-  final PageController _taskPageViewController =
-      PageController(keepPage: false);
+  final PageController _taskPageViewController = PageController(
+    keepPage: false,
+  );
 
   bool _isNavigableTask = false;
 
@@ -201,8 +197,12 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
       _isNavigableTask = true;
     } else {
       // Sending the initial Task Progress so the Question UI can use it in the app bar
-      blocTask.updateTaskProgress(RPTaskProgress(
-          _currentQuestionIndex, widget.task.numberOfQuestionSteps));
+      blocTask.updateTaskProgress(
+        RPTaskProgress(
+          _currentQuestionIndex,
+          widget.task.numberOfQuestionSteps,
+        ),
+      );
     }
 
     // Subscribe to step status changes so the navigation can be triggered
@@ -213,13 +213,15 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
           // For now, the same thing has to happen whether a step is finished or skipped.
           // But the "Skipped" status is included to cover this case also.
 
-          RPStep? nextStep =
-              widget.task.getStepAfterStep(_activeSteps.last, null);
+          RPStep? nextStep = widget.task.getStepAfterStep(
+            _activeSteps.last,
+            null,
+          );
 
           if (nextStep == null) {
             createAndSendResult();
             if (widget.task.closeAfterFinished) {
-              if (context.mounted && Navigator.of(context).canPop()) {
+              if (mounted && Navigator.of(context).canPop()) {
                 Navigator.of(context).pop();
               }
             }
@@ -230,8 +232,12 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
           if (_currentStep.runtimeType == RPQuestionStep) {
             _currentQuestionIndex++;
             if (!_isNavigableTask) {
-              blocTask.updateTaskProgress(RPTaskProgress(
-                  _currentQuestionIndex, widget.task.numberOfQuestionSteps));
+              blocTask.updateTaskProgress(
+                RPTaskProgress(
+                  _currentQuestionIndex,
+                  widget.task.numberOfQuestionSteps,
+                ),
+              );
             }
           }
 
@@ -242,8 +248,9 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
           _currentStepIndex++;
 
           _taskPageViewController.nextPage(
-              duration: const Duration(milliseconds: 400),
-              curve: Curves.easeInOut);
+            duration: const Duration(milliseconds: 400),
+            curve: Curves.easeInOut,
+          );
           break;
         case RPStepStatus.Canceled:
           showCancelConfirmationDialog();
@@ -255,13 +262,18 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
             _currentQuestionIndex--;
             _currentStepIndex--;
             if (!_isNavigableTask) {
-              blocTask.updateTaskProgress(RPTaskProgress(
-                  _currentQuestionIndex, widget.task.numberOfQuestionSteps));
+              blocTask.updateTaskProgress(
+                RPTaskProgress(
+                  _currentQuestionIndex,
+                  widget.task.numberOfQuestionSteps,
+                ),
+              );
             }
             // await because it can only update the stepWidgets list while the current step is out of the screen
             await _taskPageViewController.previousPage(
-                duration: const Duration(milliseconds: 400),
-                curve: Curves.easeInOut);
+              duration: const Duration(milliseconds: 400),
+              curve: Curves.easeInOut,
+            );
 
             setState(() {
               _activeSteps.removeLast();
@@ -278,7 +290,9 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
     _stepResultSubscription = blocTask.stepResult.listen((stepResult) {
       if (_taskResult != null) {
         _taskResult?.setStepResultForIdentifier(
-            stepResult.identifier, stepResult);
+          stepResult.identifier,
+          stepResult,
+        );
         blocTask.updateTaskResult(_taskResult!);
       }
     });
@@ -296,8 +310,10 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
     _taskResult?.endDate = DateTime.now();
     RPTaskResult? translatedTaskResult;
     if (RPLocalizations.of(context) != null && _taskResult != null) {
-      translatedTaskResult =
-          _translateTaskResult(RPLocalizations.of(context)!, _taskResult!);
+      translatedTaskResult = _translateTaskResult(
+        RPLocalizations.of(context)!,
+        _taskResult!,
+      );
     }
     translatedTaskResult?.startDate = _taskResult?.startDate;
     translatedTaskResult?.endDate = _taskResult?.endDate;
@@ -305,22 +321,27 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
   }
 
   void showCancelConfirmationDialog() {
-    final key =
-        widget.task.isConsentTask ? 'cancel_confirmation' : 'discard_confirmation';
+    final key = widget.task.isConsentTask
+        ? 'cancel_confirmation'
+        : 'discard_confirmation';
 
     showDialog<dynamic>(
       context: context,
       builder: (BuildContext context) {
         final locale = RPLocalizations.of(context);
         return AlertDialog(
-          title: Text(locale?.translate(key) ??
-              (widget.task.isConsentTask
-                  ? "Leave consent form?"
-                  : "Leave survey?")),
-          content: Text(locale?.translate('${key}_body') ??
-              (widget.task.isConsentTask
-                  ? "You have not given your consent yet."
-                  : "Your answers will not be saved.")),
+          title: Text(
+            locale?.translate(key) ??
+                (widget.task.isConsentTask
+                    ? "Leave consent form?"
+                    : "Leave survey?"),
+          ),
+          content: Text(
+            locale?.translate('${key}_body') ??
+                (widget.task.isConsentTask
+                    ? "You have not given your consent yet."
+                    : "Your answers will not be saved."),
+          ),
           actions: <Widget>[
             OutlinedButton(
               onPressed: () =>
@@ -357,23 +378,23 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
   /// The navigation handed to [RPUITask.bottomNavigationBuilder]. [canProceed]
   /// comes from the same stream the default Next button listens to.
   RPTaskNavigation _navigation(bool canProceed) => RPTaskNavigation(
-        onNext: canProceed
-            ? () {
-                FocusManager.instance.primaryFocus?.unfocus();
-                blocTask.sendStatus(RPStepStatus.Finished);
-              }
-            : null,
-        // Offered whenever there is a step to go back to, unlike the default
-        // bar, which offers BACK in navigable tasks only.
-        onBack: _activeSteps.length > 1
-            ? () => blocTask.sendStatus(RPStepStatus.Back)
-            : null,
-        onCancel: () => blocTask.sendStatus(RPStepStatus.Canceled),
-        canProceed: canProceed,
-        currentStep: _currentStep,
-        stepIndex: _currentStepIndex,
-        stepCount: widget.task.steps.length,
-      );
+    onNext: canProceed
+        ? () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            blocTask.sendStatus(RPStepStatus.Finished);
+          }
+        : null,
+    // Offered whenever there is a step to go back to, unlike the default
+    // bar, which offers BACK in navigable tasks only.
+    onBack: _activeSteps.length > 1
+        ? () => blocTask.sendStatus(RPStepStatus.Back)
+        : null,
+    onCancel: () => blocTask.sendStatus(RPStepStatus.Canceled),
+    canProceed: canProceed,
+    currentStep: _currentStep,
+    stepIndex: _currentStepIndex,
+    stepCount: widget.task.steps.length,
+  );
 
   Widget _carouselBar(RPLocalizations? locale) {
     return Container(
@@ -381,7 +402,8 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
         horizontal: widget.carouselBarHorizontalPadding ?? 0,
         vertical: widget.carouselBarVerticalPadding ?? 0,
       ),
-      color: widget.carouselBarBackgroundColor ??
+      color:
+          widget.carouselBarBackgroundColor ??
           Theme.of(context).scaffoldBackgroundColor,
       child: SizedBox(
         height: AppBar().preferredSize.height,
@@ -390,7 +412,8 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
           children: [
             Expanded(
               flex: 5,
-              child: widget.carouselBarImage ??
+              child:
+                  widget.carouselBarImage ??
                   Image.asset(
                     'assets/icons/carp_logo_example.png',
                     package: 'research_package',
@@ -406,10 +429,9 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
                       '${_currentStepIndex + 1} '
                       '${locale?.translate('of') ?? 'of'} '
                       '${widget.task.steps.length}',
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodyLarge
-                          ?.copyWith(fontSize: 18),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyLarge?.copyWith(fontSize: 18),
                       textAlign: TextAlign.center,
                     )
                   : Container(),
@@ -453,8 +475,7 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
       //   return widget.onCancel?.call(_taskResult);
       // },
       child: Scaffold(
-        backgroundColor:
-            Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         resizeToAvoidBottomInset: true,
         body: SafeArea(
           child: Column(
@@ -485,16 +506,19 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
                   stream: blocQuestion.questionReadyToProceed,
                   builder: (context, snapshot) =>
                       widget.bottomNavigationBuilder!(
-                    context,
-                    _navigation(snapshot.data ?? false),
-                  ),
+                        context,
+                        _navigation(snapshot.data ?? false),
+                      ),
                 )
               else if (!(_currentStep is RPCompletionStep ||
                   _currentStep is RPVisualConsentStep ||
                   _currentStep is RPConsentReviewStep))
                 Padding(
-                  padding:
-                      const EdgeInsets.only(left: 15, right: 15, bottom: 10),
+                  padding: const EdgeInsets.only(
+                    left: 15,
+                    right: 15,
+                    bottom: 10,
+                  ),
                   child: Row(
                     // Without a Back button, `spaceBetween` would push a lone
                     // Next button to the trailing edge — centre it instead.
@@ -515,19 +539,23 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
                             // Caller's style wins; anything it leaves null
                             // falls back to the default background colour.
                             final defaultNextStyle = ElevatedButton.styleFrom(
-                                  backgroundColor: Theme.of(context).colorScheme.primary);
+                              backgroundColor: Theme.of(
+                                context,
+                              ).colorScheme.primary,
+                            );
                             return ElevatedButton(
                               style:
                                   widget.nextButtonStyle?.merge(
-                                        defaultNextStyle,
-                                      ) ??
-                                      defaultNextStyle,
+                                    defaultNextStyle,
+                                  ) ??
+                                  defaultNextStyle,
                               onPressed: snapshot.data!
                                   ? () {
                                       FocusManager.instance.primaryFocus
                                           ?.unfocus();
-                                      blocTask
-                                          .sendStatus(RPStepStatus.Finished);
+                                      blocTask.sendStatus(
+                                        RPStepStatus.Finished,
+                                      );
                                     }
                                   : null,
                               child: Text(
@@ -570,97 +598,119 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
     RPLocalizations locale,
     RPTaskResult taskResult,
   ) {
-    RPTaskResult translatedTaskResult =
-        RPTaskResult(identifier: taskResult.identifier);
+    RPTaskResult translatedTaskResult = RPTaskResult(
+      identifier: taskResult.identifier,
+    );
     // For each step result in the task
     for (MapEntry<String, RPResult> mapEntry in taskResult.results.entries) {
       if (mapEntry.value is RPStepResult) {
         // Translate answer format
         RPStepResult stepResult = mapEntry.value as RPStepResult;
-        RPAnswerFormat translatedAnswerFormat =
-            _translateAnswerFormat(locale, stepResult.answerFormat);
+        RPAnswerFormat translatedAnswerFormat = _translateAnswerFormat(
+          locale,
+          stepResult.answerFormat,
+        );
 
         // Create step result to fill with answers
         RPStepResult translatedResult = RPStepResult(
-            identifier: stepResult.identifier,
-            questionTitle: stepResult.questionTitle,
-            answerFormat: translatedAnswerFormat);
+          identifier: stepResult.identifier,
+          questionTitle: stepResult.questionTitle,
+          answerFormat: translatedAnswerFormat,
+        );
 
         // For each answer in the map
         for (MapEntry<String, dynamic> resultEntry
             in stepResult.results.entries) {
           if (stepResult.answerFormat.runtimeType == RPFormAnswerFormat) {
             translatedResult.setResultForIdentifier(
-                resultEntry.key, _translateResult(locale, resultEntry.value));
+              resultEntry.key,
+              _translateResult(locale, resultEntry.value),
+            );
           } else {
-            translatedResult
-                .setResult(_translateResult(locale, resultEntry.value));
+            translatedResult.setResult(
+              _translateResult(locale, resultEntry.value),
+            );
           }
         }
 
         translatedTaskResult.setStepResultForIdentifier(
-            mapEntry.key, translatedResult);
+          mapEntry.key,
+          translatedResult,
+        );
       } else {
         // if mapEntry.value is RPConsentSignatureResult
         // which is handled in the RPUIConsentReviewStep.
         // Other result types are also transferred.
         translatedTaskResult.setStepResultForIdentifier(
-            mapEntry.key, mapEntry.value);
+          mapEntry.key,
+          mapEntry.value,
+        );
       }
     }
     return translatedTaskResult;
   }
 
   RPAnswerFormat _translateAnswerFormat(
-      RPLocalizations locale, RPAnswerFormat answerFormat) {
+    RPLocalizations locale,
+    RPAnswerFormat answerFormat,
+  ) {
     switch (answerFormat.runtimeType) {
       case const (RPIntegerAnswerFormat):
         answerFormat as RPIntegerAnswerFormat;
         return RPIntegerAnswerFormat(
-            maxValue: answerFormat.maxValue,
-            minValue: answerFormat.minValue,
-            suffix: (answerFormat.suffix == null)
-                ? null
-                : locale.translate(answerFormat.suffix!));
+          maxValue: answerFormat.maxValue,
+          minValue: answerFormat.minValue,
+          suffix: (answerFormat.suffix == null)
+              ? null
+              : locale.translate(answerFormat.suffix!),
+        );
 
       case const (RPChoiceAnswerFormat):
         answerFormat as RPChoiceAnswerFormat;
         List<RPChoice> translatedRPChoices = [];
         for (RPChoice choice in answerFormat.choices) {
-          translatedRPChoices.add(RPChoice(
+          translatedRPChoices.add(
+            RPChoice(
               text: locale.translate(choice.text),
               value: choice.value,
               detailText: choice.detailText == null
                   ? null
                   : locale.translate(choice.detailText!),
-              isFreeText: choice.isFreeText));
+              isFreeText: choice.isFreeText,
+            ),
+          );
         }
         return RPChoiceAnswerFormat(
-            answerStyle: answerFormat.answerStyle,
-            choices: translatedRPChoices);
+          answerStyle: answerFormat.answerStyle,
+          choices: translatedRPChoices,
+        );
 
       case const (RPSliderAnswerFormat):
         answerFormat as RPSliderAnswerFormat;
         return RPSliderAnswerFormat(
-            minValue: answerFormat.minValue,
-            maxValue: answerFormat.maxValue,
-            divisions: answerFormat.divisions,
-            suffix: (answerFormat.suffix == null)
-                ? null
-                : locale.translate(answerFormat.suffix!),
-            prefix: (answerFormat.prefix == null)
-                ? null
-                : locale.translate(answerFormat.prefix!));
+          minValue: answerFormat.minValue,
+          maxValue: answerFormat.maxValue,
+          divisions: answerFormat.divisions,
+          suffix: (answerFormat.suffix == null)
+              ? null
+              : locale.translate(answerFormat.suffix!),
+          prefix: (answerFormat.prefix == null)
+              ? null
+              : locale.translate(answerFormat.prefix!),
+        );
 
       case const (RPImageChoiceAnswerFormat):
         answerFormat as RPImageChoiceAnswerFormat;
         List<RPImageChoice> translatedImageChoices = [];
         for (RPImageChoice imageChoice in answerFormat.choices) {
-          translatedImageChoices.add(RPImageChoice(
+          translatedImageChoices.add(
+            RPImageChoice(
               imageUrl: imageChoice.imageUrl,
               description: locale.translate(imageChoice.description),
               key: imageChoice.key,
-              value: imageChoice.value));
+              value: imageChoice.value,
+            ),
+          );
         }
         return RPImageChoiceAnswerFormat(choices: translatedImageChoices);
 
@@ -680,19 +730,21 @@ class RPUITaskState extends State<RPUITask> with CanSaveResult {
       case const (RPImageChoice):
         value as RPImageChoice;
         return RPImageChoice(
-            imageUrl: value.imageUrl,
-            description: value.description,
-            key: value.key,
-            value: value.value);
+          imageUrl: value.imageUrl,
+          description: value.description,
+          key: value.key,
+          value: value.value,
+        );
       case const (RPChoice):
         value as RPChoice;
         return RPChoice(
-            text: locale.translate(value.text),
-            value: value.value,
-            detailText: value.detailText == null
-                ? null
-                : locale.translate(value.detailText!),
-            isFreeText: value.isFreeText);
+          text: locale.translate(value.text),
+          value: value.value,
+          detailText: value.detailText == null
+              ? null
+              : locale.translate(value.detailText!),
+          isFreeText: value.isFreeText,
+        );
       case const (List<RPChoice>):
         value as List;
         return value.map((e) => _translateResult(locale, e)).toList();

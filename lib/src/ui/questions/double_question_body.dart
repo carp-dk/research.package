@@ -69,11 +69,14 @@ class RPUIDoubleQuestionBodyState extends State<RPUIDoubleQuestionBody>
         decoration: InputDecoration(
           filled: true,
           hintText: locale?.translate('tap_to_answer') ?? "Tap to answer",
-          helperStyle:
-              TextStyle(color: Theme.of(context).textTheme.bodyLarge?.color),
+          helperStyle: TextStyle(
+            color: Theme.of(context).textTheme.bodyLarge?.color,
+          ),
           suffix: widget.answerFormat.suffix != null
-              ? Text(locale?.translate(widget.answerFormat.suffix!) ??
-                  widget.answerFormat.suffix!)
+              ? Text(
+                  locale?.translate(widget.answerFormat.suffix!) ??
+                      widget.answerFormat.suffix!,
+                )
               : null,
           errorText: _valid ? null : _errorMessage,
         ),

@@ -1,0 +1,52 @@
+# Analyzes, tests and validates the package on every push and pull request to
+# master. When a run for a push to master passes, release.yml releases the
+# version in pubspec.yaml if it is new.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded pull request runs, but let every master run finish:
+  # release.yml releases from them.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Print Flutter version
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos lib test
+
+      - name: Run tests
+        run: flutter test
+
+      # Fails on any pub.dev warning - e.g. a version without a CHANGELOG
+      # section - so a pull request cannot merge a version that would not
+      # publish.
+      - name: Validate package for pub.dev
+        run: flutter pub publish --dry-run

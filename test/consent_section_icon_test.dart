@@ -1,4 +1,6 @@
 import 'package:carp_themes_package/carp_themes_package.dart';
+// TODO: move to package:material_ui with the library (see lib/ui.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:research_package/research_package.dart';

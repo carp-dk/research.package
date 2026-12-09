@@ -9,15 +9,15 @@ class TaskPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => RPUITask(
-        task: task,
-        onSubmit: (result) => _log('FINAL RESULT SUBMITTED:', result),
-        onCancel: (result) => _log('RESULT SO FAR BEFORE CANCELED:', result),
-        carouselBarImage: Image.asset(
-          'assets/icons/carp_logo_example.png',
-          package: 'research_package',
-          fit: BoxFit.contain,
-          height: 16,
-        ),
-        carouselBarBackgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      );
+    task: task,
+    onSubmit: (result) => _log('FINAL RESULT SUBMITTED:', result),
+    onCancel: (result) => _log('RESULT SO FAR BEFORE CANCELED:', result),
+    carouselBarImage: Image.asset(
+      'assets/icons/carp_logo_example.png',
+      package: 'research_package',
+      fit: BoxFit.contain,
+      height: 16,
+    ),
+    carouselBarBackgroundColor: Theme.of(context).scaffoldBackgroundColor,
+  );
 }

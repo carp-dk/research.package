@@ -5,9 +5,11 @@ part of '../../ui.dart';
 ///
 /// [healthDataTypes] is only given for [RPPermissionType.health], and is never
 /// empty then — see [RPConsentSection.healthDataTypes].
-typedef RPPermissionRequester = Future<RPPermissionStatus> Function(
-    RPPermissionType type,
-    {List<String> healthDataTypes});
+typedef RPPermissionRequester =
+    Future<RPPermissionStatus> Function(
+      RPPermissionType type, {
+      List<String> healthDataTypes,
+    });
 
 /// Requests the OS permissions declared on the sections of a
 /// [RPConsentDocument].
@@ -52,8 +54,10 @@ class RPPermissions {
 
     final requester = RPPermissions.requester;
     if (requester == null) {
-      debugPrint('$RPPermissions - $type cannot be requested, because no '
-          'RPPermissions.requester has been set.');
+      debugPrint(
+        '$RPPermissions - $type cannot be requested, because no '
+        'RPPermissions.requester has been set.',
+      );
       return RPPermissionStatus.unsupported;
     }
 

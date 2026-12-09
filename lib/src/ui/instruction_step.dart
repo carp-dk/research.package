@@ -62,8 +62,7 @@ class RPUIInstructionStepState extends State<RPUIInstructionStep> {
   Widget build(BuildContext context) {
     RPLocalizations? locale = RPLocalizations.of(context);
     return Scaffold(
-      backgroundColor:
-          Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Column(
           children: <Widget>[
@@ -79,7 +78,8 @@ class RPUIInstructionStepState extends State<RPUIInstructionStep> {
                           height: MediaQuery.of(context).size.height,
                           width: MediaQuery.of(context).size.width,
                           child: InstructionImage(
-                              imagePath: widget.step.imagePath!),
+                            imagePath: widget.step.imagePath!,
+                          ),
                         ),
                       ),
                     if (widget.step.videoPath != null)
@@ -92,15 +92,18 @@ class RPUIInstructionStepState extends State<RPUIInstructionStep> {
                       children: <Widget>[
                         Padding(
                           padding: const EdgeInsets.symmetric(
-                              vertical: 24, horizontal: 16),
+                            vertical: 24,
+                            horizontal: 16,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 locale?.translate(widget.step.title) ??
                                     widget.step.title,
-                                style:
-                                    Theme.of(context).textTheme.headlineSmall,
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.headlineSmall,
                               ),
                               // `text` is nullable on RPStep and a
                               // server-defined step with only a title is
@@ -121,12 +124,12 @@ class RPUIInstructionStepState extends State<RPUIInstructionStep> {
                         ),
                         if (widget.step.detailText != null)
                           Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8),
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: TextButton(
                               onPressed: _pushDetailTextRoute,
-                              child: Text(locale?.translate('learn_more') ??
-                                  "Learn more"),
+                              child: Text(
+                                locale?.translate('learn_more') ?? "Learn more",
+                              ),
                             ),
                           ),
                       ],
@@ -174,14 +177,13 @@ class _DetailTextRoute extends StatelessWidget {
               children: [
                 const SizedBox(width: 3),
                 IconButton(
-                  icon: const Icon(
-                    Icons.arrow_back,
-                    size: 30,
-                  ),
+                  icon: const Icon(Icons.arrow_back, size: 30),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
-                Text(locale?.translate('learn_more') ?? 'Learn more',
-                    style: Theme.of(context).textTheme.headlineSmall),
+                Text(
+                  locale?.translate('learn_more') ?? 'Learn more',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
               ],
             ),
             Expanded(

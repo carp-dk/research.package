@@ -12,8 +12,14 @@ library;
 import 'dart:async';
 import 'dart:convert';
 
+// TODO: move to package:material_ui and package:cupertino_ui in a major
+// release, together with carp_themes_package and the apps using Research
+// Package - their types are not shared with flutter/material, so an app
+// still on flutter/material would lose its theme and localizations in RP.
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:signature/signature.dart';

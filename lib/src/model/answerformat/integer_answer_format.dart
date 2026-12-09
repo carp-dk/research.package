@@ -15,9 +15,11 @@ class RPIntegerAnswerFormat extends RPAnswerFormat {
   /// If `null` then no text is shown.
   String? suffix;
 
-  RPIntegerAnswerFormat(
-      {required this.minValue, required this.maxValue, this.suffix})
-      : super();
+  RPIntegerAnswerFormat({
+    required this.minValue,
+    required this.maxValue,
+    this.suffix,
+  }) : super();
 
   @override
   RPQuestionType get questionType => RPQuestionType.Integer;

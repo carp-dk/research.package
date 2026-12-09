@@ -14,7 +14,10 @@ RPOrderedTask get linearSurveyTask {
   final joyfulActivities = [
     RPChoice(text: "Your input", value: 6, isFreeText: true),
     RPChoice(
-        text: "Jogging", value: 5, detailText: "Running in a moderate pace"),
+      text: "Jogging",
+      value: 5,
+      detailText: "Running in a moderate pace",
+    ),
     RPChoice(text: "Playing an instrument", value: 4),
     RPChoice(text: "Family and friends", value: 3),
     RPChoice(text: "Doing sports", value: 2),
@@ -24,10 +27,11 @@ RPOrderedTask get linearSurveyTask {
 
   final instruments = [
     RPChoice(
-        text: "Guitar",
-        value: 3,
-        detailText:
-            "A guitar is an instrument. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras rutrum facilisis turpis, vitae congue nunc. Cras gravida tempor elit eu congue. Nam ut est eget enim imperdiet ullamcorper. Curabitur ac consequat augue. Suspendisse hendrerit, est eu varius suscipit, nisi magna congue purus, quis facilisis massa nibh sit amet est. Sed ut ligula diam. Nunc mollis iaculis nulla in hendrerit. Nulla facilisi. Vivamus faucibus augue vel auctor lacinia."),
+      text: "Guitar",
+      value: 3,
+      detailText:
+          "A guitar is an instrument. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras rutrum facilisis turpis, vitae congue nunc. Cras gravida tempor elit eu congue. Nam ut est eget enim imperdiet ullamcorper. Curabitur ac consequat augue. Suspendisse hendrerit, est eu varius suscipit, nisi magna congue purus, quis facilisis massa nibh sit amet est. Sed ut ligula diam. Nunc mollis iaculis nulla in hendrerit. Nulla facilisi. Vivamus faucibus augue vel auctor lacinia.",
+    ),
     RPChoice(text: "Piano", value: 2),
     RPChoice(text: "Saxophone", value: 1),
   ];
@@ -70,13 +74,16 @@ RPOrderedTask get linearSurveyTask {
     choices: timeChoices,
   );
 
-// All types of DateTime answer formats
+  // All types of DateTime answer formats
   final timeOfDayAnswerFormat = RPDateTimeAnswerFormat(
-      dateTimeAnswerStyle: RPDateTimeAnswerStyle.TimeOfDay);
+    dateTimeAnswerStyle: RPDateTimeAnswerStyle.TimeOfDay,
+  );
   final dateAndTimeAnswerFormat = RPDateTimeAnswerFormat(
-      dateTimeAnswerStyle: RPDateTimeAnswerStyle.DateAndTime);
-  final dateAnswerFormat =
-      RPDateTimeAnswerFormat(dateTimeAnswerStyle: RPDateTimeAnswerStyle.Date);
+    dateTimeAnswerStyle: RPDateTimeAnswerStyle.DateAndTime,
+  );
+  final dateAnswerFormat = RPDateTimeAnswerFormat(
+    dateTimeAnswerStyle: RPDateTimeAnswerStyle.Date,
+  );
 
   final sliderAnswerFormat = RPSliderAnswerFormat(
     minValue: 0,
@@ -96,40 +103,53 @@ RPOrderedTask get linearSurveyTask {
     choices: instruments,
   );
 
-  final weightIntegerAnswerFormat =
-      RPIntegerAnswerFormat(minValue: 0, maxValue: 200, suffix: "KG");
+  final weightIntegerAnswerFormat = RPIntegerAnswerFormat(
+    minValue: 0,
+    maxValue: 200,
+    suffix: "KG",
+  );
 
-  final bloodGlucoseDoubleAnswerFormat =
-      RPDoubleAnswerFormat(minValue: 0, maxValue: 20, suffix: "mmol/l");
+  final bloodGlucoseDoubleAnswerFormat = RPDoubleAnswerFormat(
+    minValue: 0,
+    maxValue: 20,
+    suffix: "mmol/l",
+  );
 
   final yesNoAnswerFormat = RPChoiceAnswerFormat(
     answerStyle: RPChoiceAnswerStyle.SingleChoice,
     choices: yesNo,
   );
 
-  final minutesIntegerAnswerFormat =
-      RPIntegerAnswerFormat(minValue: 0, maxValue: 10000, suffix: "minutes");
+  final minutesIntegerAnswerFormat = RPIntegerAnswerFormat(
+    minValue: 0,
+    maxValue: 10000,
+    suffix: "minutes",
+  );
 
-  final textAnswerFormat =
-      RPTextAnswerFormat(hintText: "Write your answer here");
+  final textAnswerFormat = RPTextAnswerFormat(
+    hintText: "Write your answer here",
+  );
 
   final imageChoiceAnswerFormat = RPImageChoiceAnswerFormat(choices: images);
 
   final additionalInfoQuestionStep = RPQuestionStep(
-      identifier: 'additionalInfoQuestionStepID',
-      title: 'Do you have any more details you would like to add?',
-      answerFormat: textAnswerFormat,
-      optional: true);
+    identifier: 'additionalInfoQuestionStepID',
+    title: 'Do you have any more details you would like to add?',
+    answerFormat: textAnswerFormat,
+    optional: true,
+  );
 
   final wakeUpStep = RPQuestionStep(
-      identifier: 'wakeUpStep',
-      title: 'When did you wake up?',
-      answerFormat: timeOfDayAnswerFormat);
+    identifier: 'wakeUpStep',
+    title: 'When did you wake up?',
+    answerFormat: timeOfDayAnswerFormat,
+  );
 
   final foodStep = RPQuestionStep(
-      identifier: 'foodStep',
-      title: 'When did you last eat unhealthy food?',
-      answerFormat: dateAndTimeAnswerFormat);
+    identifier: 'foodStep',
+    title: 'When did you last eat unhealthy food?',
+    answerFormat: dateAndTimeAnswerFormat,
+  );
 
   final alcoholStep = RPQuestionStep(
     identifier: 'alcoholStep',
@@ -149,7 +169,7 @@ RPOrderedTask get linearSurveyTask {
         "© EuroQol Research Foundation. EQ-5D™ is a trade mark of the EuroQol Research Foundation. UK (English) 2.1",
   );
 
-// Using keys for translations
+  // Using keys for translations
   final singleChoiceQuestionStep = RPQuestionStep(
     identifier: "questionStep1ID",
     title: "singleChoiceQuestionStep-title",
@@ -163,31 +183,36 @@ RPOrderedTask get linearSurveyTask {
   );
 
   final instrumentChoiceQuestionStep = RPQuestionStep(
-      identifier: "instrumentChoiceQuestionStepID",
-      title: "Which instrument are you playing?",
-      answerFormat: instrumentsAnswerFormat,
-      optional: true);
+    identifier: "instrumentChoiceQuestionStepID",
+    title: "Which instrument are you playing?",
+    answerFormat: instrumentsAnswerFormat,
+    optional: true,
+  );
 
   final happinessChoiceQuestionStep = RPQuestionStep(
-      identifier: "happinessChoiceQuestionStepID",
-      title: "What makes you happy?",
-      answerFormat: joyfulActivitiesAnswerFormat);
+    identifier: "happinessChoiceQuestionStepID",
+    title: "What makes you happy?",
+    answerFormat: joyfulActivitiesAnswerFormat,
+  );
 
   final weightQuestionStep = RPQuestionStep(
-      identifier: "weightQuestionStepID",
-      title: "What is your weight?",
-      answerFormat: weightIntegerAnswerFormat);
+    identifier: "weightQuestionStepID",
+    title: "What is your weight?",
+    answerFormat: weightIntegerAnswerFormat,
+  );
 
   final bloodGlucoseStep = RPQuestionStep(
-      identifier: "bloodGlucoseStep",
-      title: "Please enter your Blood Glucose",
-      answerFormat: bloodGlucoseDoubleAnswerFormat);
+    identifier: "bloodGlucoseStep",
+    title: "Please enter your Blood Glucose",
+    answerFormat: bloodGlucoseDoubleAnswerFormat,
+  );
 
   final minutesQuestionStep = RPQuestionStep(
-      identifier: "minutesQuestionStepID",
-      title: "How many minutes do you spend practicing a week?",
-      answerFormat: minutesIntegerAnswerFormat,
-      optional: true);
+    identifier: "minutesQuestionStepID",
+    title: "How many minutes do you spend practicing a week?",
+    answerFormat: minutesIntegerAnswerFormat,
+    optional: true,
+  );
 
   final imageChoiceQuestionStep = RPQuestionStep(
     identifier: "imageStepID",
@@ -208,7 +233,7 @@ RPOrderedTask get linearSurveyTask {
       instrumentChoiceQuestionStep, // optional
       textQuestionStep,
       minutesQuestionStep, // optional
-      alcoholStep
+      alcoholStep,
     ],
     // autoSkip: true,
     // timeout: const Duration(seconds: 6),
@@ -238,7 +263,6 @@ RPOrderedTask get linearSurveyTask {
     playSound: true,
     autoSkip: true,
   );
-
 
   final linearSurveyTask = RPOrderedTask(
     identifier: "surveyTaskID",

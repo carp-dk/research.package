@@ -1,0 +1,74 @@
+# Publishes a tagged version to pub.dev, then creates its GitHub release with
+# the version's CHANGELOG section as notes.
+#
+# release.yml starts this on the v<version> tag it creates. It can also be run
+# by hand from the Actions tab, on a tag, to retry a failed publish - but only
+# for a commit which passed CI on master.
+name: Publish
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify tag
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read # look up CI runs
+      contents: read # resolve the tag
+    steps:
+      - name: Check the tag is a version whose commit passed CI on master
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF_TYPE: ${{ github.ref_type }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ "$REF_TYPE" != tag || ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+            echo "::error::Run this workflow on a version tag (v<version>), not the $REF_TYPE '$TAG'."
+            exit 1
+          fi
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$sha&branch=master&event=push&status=success" \
+            --jq .total_count)
+          if [[ "$passed" == 0 ]]; then
+            echo "::error::CI has not passed on master for $TAG ($sha)."
+            exit 1
+          fi
+
+  publish:
+    name: Publish
+    needs: verify
+    permissions:
+      id-token: write # pub.dev authenticates the run with a GitHub OIDC token
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      environment: pub.dev
+
+  github-release:
+    name: Create GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the release
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          awk -v version="$version" '
+            /^## / { if (found) exit; found = ($2 == version); next }
+            found
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          printf '\nhttps://pub.dev/packages/research_package/versions/%s\n' "$version" >> "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

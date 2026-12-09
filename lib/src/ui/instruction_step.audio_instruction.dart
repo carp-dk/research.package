@@ -3,10 +3,7 @@ part of '../../ui.dart';
 class AudioPlayerWidget extends StatefulWidget {
   final AudioPlayer player;
 
-  const AudioPlayerWidget({
-    required this.player,
-    super.key,
-  });
+  const AudioPlayerWidget({required this.player, super.key});
 
   @override
   State<StatefulWidget> createState() {
@@ -41,16 +38,16 @@ class _AudioPlayerWidgetState extends State<AudioPlayerWidget> {
     _playerState = player.state;
     print("Initial Player State: $_playerState $player");
     player.getDuration().then(
-          (value) => setState(() {
-            _duration = value;
-            print("Initial Duration: $_duration");
-          }),
-        );
+      (value) => setState(() {
+        _duration = value;
+        print("Initial Duration: $_duration");
+      }),
+    );
     player.getCurrentPosition().then(
-          (value) => setState(() {
-            _position = value;
-          }),
-        );
+      (value) => setState(() {
+        _position = value;
+      }),
+    );
     _initStreams();
   }
 
@@ -87,7 +84,8 @@ class _AudioPlayerWidgetState extends State<AudioPlayerWidget> {
             final position = value * duration.inMilliseconds;
             player.seek(Duration(milliseconds: position.round()));
           },
-          value: (_position != null &&
+          value:
+              (_position != null &&
                   _duration != null &&
                   _position!.inMilliseconds > 0 &&
                   _position!.inMilliseconds < _duration!.inMilliseconds)
@@ -98,8 +96,8 @@ class _AudioPlayerWidgetState extends State<AudioPlayerWidget> {
           _position != null
               ? '$_positionText / $_durationText'
               : _duration != null
-                  ? _durationText
-                  : '',
+              ? _durationText
+              : '',
           style: const TextStyle(fontSize: 16.0),
         ),
         Row(
@@ -148,8 +146,9 @@ class _AudioPlayerWidgetState extends State<AudioPlayerWidget> {
       });
     });
 
-    _playerStateChangeSubscription =
-        player.onPlayerStateChanged.listen((state) {
+    _playerStateChangeSubscription = player.onPlayerStateChanged.listen((
+      state,
+    ) {
       setState(() {
         _playerState = state;
       });

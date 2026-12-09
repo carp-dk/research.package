@@ -1,4 +1,6 @@
 import 'package:carp_themes_package/carp_themes_package.dart';
+// TODO: move to package:material_ui with the library (see lib/ui.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:research_package/research_package.dart';
@@ -13,35 +15,40 @@ void main() {
   RPChoice a = RPChoice(text: 'A', value: 0);
   RPChoice b = RPChoice(text: 'B', value: 1);
 
-  RPNavigableOrderedTask task() => RPNavigableOrderedTask(
+  RPNavigableOrderedTask task() =>
+      RPNavigableOrderedTask(
         identifier: 'reorganizer',
         steps: [
           RPQuestionStep(
             identifier: 'pick',
             title: 'Pick',
             answerFormat: RPChoiceAnswerFormat(
-                answerStyle: RPChoiceAnswerStyle.MultipleChoice,
-                choices: [a, b]),
+              answerStyle: RPChoiceAnswerStyle.MultipleChoice,
+              choices: [a, b],
+            ),
           ),
           RPInstructionStep(identifier: 'stepA', title: 'A', text: 'A body'),
           RPInstructionStep(identifier: 'stepB', title: 'B', text: 'B body'),
         ],
       )..setNavigationRuleForTriggerStepIdentifier(
-          RPStepReorganizerRule(
-              reorderingMap: {0: 'stepA', 1: 'stepB'}),
-          'pick');
+        RPStepReorganizerRule(reorderingMap: {0: 'stepA', 1: 'stepB'}),
+        'pick',
+      );
 
-  testWidgets('the trigger step survives the reorganization, so BACK works',
-      (tester) async {
+  testWidgets('the trigger step survives the reorganization, so BACK works', (
+    tester,
+  ) async {
     final reorganized = task();
 
-    await tester.pumpWidget(MaterialApp(
-      theme: carpTheme,
-      home: RPUITask(
-        task: reorganized,
-        carouselBarBuilder: (_, __, ___) => const SizedBox.shrink(),
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: carpTheme,
+        home: RPUITask(
+          task: reorganized,
+          carouselBarBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
 
     // Answer the question and move on.
@@ -52,10 +59,14 @@ void main() {
 
     // Only the selected branch is left, but the answered step is still there.
     expect(find.text('B body'), findsOneWidget);
-    expect(reorganized.steps.map((step) => step.identifier),
-        containsAll(['pick', 'stepB']));
-    expect(reorganized.steps.map((step) => step.identifier),
-        isNot(contains('stepA')));
+    expect(
+      reorganized.steps.map((step) => step.identifier),
+      containsAll(['pick', 'stepB']),
+    );
+    expect(
+      reorganized.steps.map((step) => step.identifier),
+      isNot(contains('stepA')),
+    );
 
     // ...which is what BACK returns to.
     await tester.tap(find.text('BACK'));
@@ -67,13 +78,15 @@ void main() {
       'answer changes', (tester) async {
     final reorganized = task();
 
-    await tester.pumpWidget(MaterialApp(
-      theme: carpTheme,
-      home: RPUITask(
-        task: reorganized,
-        carouselBarBuilder: (_, __, ___) => const SizedBox.shrink(),
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: carpTheme,
+        home: RPUITask(
+          task: reorganized,
+          carouselBarBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('B'));
@@ -94,33 +107,43 @@ void main() {
     expect(find.text('A body'), findsOneWidget);
   });
 
-  testWidgets('a completion step ends the task whichever branch is taken',
-      (tester) async {
-    final withCompletion = RPNavigableOrderedTask(
-      identifier: 'reorganizer',
-      steps: [
-        RPQuestionStep(
-          identifier: 'pick',
-          title: 'Pick',
-          answerFormat: RPChoiceAnswerFormat(
-              answerStyle: RPChoiceAnswerStyle.MultipleChoice,
-              choices: [a, b]),
-        ),
-        RPInstructionStep(identifier: 'stepA', title: 'A', text: 'A body'),
-        RPInstructionStep(identifier: 'stepB', title: 'B', text: 'B body'),
-        RPCompletionStep(
-            identifier: 'done', title: 'Done', text: 'Thank you'),
-      ],
-    )..setNavigationRuleForTriggerStepIdentifier(
-        RPStepReorganizerRule(reorderingMap: {0: 'stepA', 1: 'stepB'}), 'pick');
+  testWidgets('a completion step ends the task whichever branch is taken', (
+    tester,
+  ) async {
+    final withCompletion =
+        RPNavigableOrderedTask(
+          identifier: 'reorganizer',
+          steps: [
+            RPQuestionStep(
+              identifier: 'pick',
+              title: 'Pick',
+              answerFormat: RPChoiceAnswerFormat(
+                answerStyle: RPChoiceAnswerStyle.MultipleChoice,
+                choices: [a, b],
+              ),
+            ),
+            RPInstructionStep(identifier: 'stepA', title: 'A', text: 'A body'),
+            RPInstructionStep(identifier: 'stepB', title: 'B', text: 'B body'),
+            RPCompletionStep(
+              identifier: 'done',
+              title: 'Done',
+              text: 'Thank you',
+            ),
+          ],
+        )..setNavigationRuleForTriggerStepIdentifier(
+          RPStepReorganizerRule(reorderingMap: {0: 'stepA', 1: 'stepB'}),
+          'pick',
+        );
 
-    await tester.pumpWidget(MaterialApp(
-      theme: carpTheme,
-      home: RPUITask(
-        task: withCompletion,
-        carouselBarBuilder: (_, __, ___) => const SizedBox.shrink(),
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: carpTheme,
+        home: RPUITask(
+          task: withCompletion,
+          carouselBarBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('A'));
@@ -134,32 +157,43 @@ void main() {
     expect(find.text('Thank you'), findsOneWidget);
     // Kept once, not duplicated as the old code did.
     expect(
-        withCompletion.steps.where((step) => step.identifier == 'done').length,
-        1);
+      withCompletion.steps.where((step) => step.identifier == 'done').length,
+      1,
+    );
   });
 
   testWidgets('BACK works on a step a rule navigated back to', (tester) async {
     // A rule sends the participant back to the first step - the visited steps
     // are what BACK follows, so standing on `steps.first` is not the end.
-    final looping = RPNavigableOrderedTask(
-      identifier: 'looping',
-      steps: [
-        RPInstructionStep(
-            identifier: 'start', title: 'Start', text: 'the start body'),
-        RPInstructionStep(
-            identifier: 'second', title: 'Second', text: 'the second body'),
-      ],
-    )..setNavigationRuleForTriggerStepIdentifier(
-        RPDirectStepNavigationRule(destinationStepIdentifier: 'start'),
-        'second');
+    final looping =
+        RPNavigableOrderedTask(
+          identifier: 'looping',
+          steps: [
+            RPInstructionStep(
+              identifier: 'start',
+              title: 'Start',
+              text: 'the start body',
+            ),
+            RPInstructionStep(
+              identifier: 'second',
+              title: 'Second',
+              text: 'the second body',
+            ),
+          ],
+        )..setNavigationRuleForTriggerStepIdentifier(
+          RPDirectStepNavigationRule(destinationStepIdentifier: 'start'),
+          'second',
+        );
 
-    await tester.pumpWidget(MaterialApp(
-      theme: carpTheme,
-      home: RPUITask(
-        task: looping,
-        carouselBarBuilder: (_, __, ___) => const SizedBox.shrink(),
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: carpTheme,
+        home: RPUITask(
+          task: looping,
+          carouselBarBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('NEXT'));

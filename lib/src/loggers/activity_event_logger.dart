@@ -45,13 +45,15 @@ class RPActivityEventLogger {
 
   /// Adds a correct gesture from the UI to the [RPActivityResult] with time, correctness, type and description.
   void addCorrectGesture(String type, String description) {
-    result.interactions
-        .add(Interaction(DateTime.now(), 'Correct gesture', type, description));
+    result.interactions.add(
+      Interaction(DateTime.now(), 'Correct gesture', type, description),
+    );
   }
 
   /// Adds a wrong gesture from the UI to the [RPActivityResult] with time, correctness, type and description.
   void addWrongGesture(String type, String description) {
-    result.interactions
-        .add(Interaction(DateTime.now(), 'Wrong gesture', type, description));
+    result.interactions.add(
+      Interaction(DateTime.now(), 'Wrong gesture', type, description),
+    );
   }
 }
