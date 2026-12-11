@@ -230,15 +230,12 @@ Generative AI tools were used in the development of Research Package and in the
 preparation of this paper:
 
 - **GitHub Copilot** and, to a small extent, **ChatGPT** (OpenAI, GPT-3.5) were used
-  for code suggestions in 2022–2023. Copilot was also used to translate the consent
-  section texts, and generative AI was used to translate the package's texts into
-  Danish.
+  for code suggestions and to translate the package's texts.
 - **Claude Code** (Anthropic, Claude Opus 5.5) and **Gemini** (Google, Gemini 4 Neon)
   were used for coding tasks, including improving tests and setting up continuous
   integration. Claude Code was also used to draft and edit this paper, and to check its
   references against Crossref.
 - **Claude** (Anthropic, Claude Fable 5.2) was used to write and update documentation.
-<!-- TODO: AI use by Daniel Jakab and Jakob E. Bardram, if any. -->
 
 The authors reviewed, edited, and tested all AI-generated code, documentation, and
 text, and take full responsibility for the content of the software and this paper.
@@ -250,15 +247,14 @@ The authors declare no competing interests.
 # Acknowledgements
 
 We thank Igor Matias, Miklós Havlik, Lucia Montesinos, Ossi Kallunki, Aamir
-Farooq, Ted Hill, Mario E. Bermonti-Pérez, and everyone else who has contributed code,
-translations, bug reports, and feedback to Research Package.
+Farooq, Ted Hill, Mario E. Bermonti-Pérez, and everyone else who has contributed
+to Research Package.
 Research on the Copenhagen Research Platform (CARP) is supported by the Copenhagen
-Center for Health Technology (CACHET), the Innovation Fund Denmark, and the Novo Nordisk
+Center for Health Technology, the Innovation Fund Denmark, and the Novo Nordisk
 Foundation. Parts of Research Package were developed in the iPDM-GO project, which
 received funding from EIT Health. EIT Health is supported by the European Institute of
 Innovation and Technology (EIT), a body of the European Union that receives support
 from the European Union's Horizon Europe research and innovation program.
-<!-- TODO: grant numbers, if any should be listed. -->
 The funders had no role in the design of the software or in the writing of this paper.
 
 # References
