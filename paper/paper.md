@@ -13,7 +13,7 @@ authors:
     corresponding: true
     affiliation: 1
   - name: Barnabas Homola
-    # orcid: TODO
+    orcid: 0009-0003-2490-8152
     affiliation: 2
   - name: Mads Vedel Saaby Christensen
     orcid: 0009-0009-6326-2802
@@ -168,8 +168,8 @@ The request itself is made by the app, which provides a permission requester: a
 callback function that asks the operating system for a given permission and returns
 its status. Research Package calls this function at the right point in the consent
 flow. In this way, Research Package decides *when* to ask, and the app decides *how*.
-As a result, Research Package is free of platform plugins, and each app includes only
-the permissions it actually uses.
+As a result, Research Package does not depend on any permission plugins, and each app
+includes only the permissions it actually uses.
 
 ## Localization
 
@@ -211,8 +211,10 @@ Research groups outside CARP have used Research Package extensively and implemen
 many standardized questionnaires as Research Package tasks, for example in m-Path Sense
 [@niemeijer2023mpathsense] at KU Leuven, which combines experience sampling with
 mobile sensing, and in the mQoL Lab platform [@berrocal2020mqol] at the University of
-Geneva. As of December 2026, Research Package has about 1,700 downloads a month on
-pub.dev, and more than ten public open-source projects from other groups depend on it.
+Geneva. [MyCap](https://projectmycap.org) [@harris2022mycap] from Vanderbilt University
+Medical Center uses Research Package to collect participant-reported outcomes on mobile
+devices for studies run in REDCap. As of December 2026, Research Package has about 1,700
+downloads a month on pub.dev.
 
 ## Domain-specific tasks
 
@@ -227,13 +229,16 @@ neurological examination at home.
 Generative AI tools were used in the development of Research Package and in the
 preparation of this paper:
 
-- **GitHub Copilot** was used to translate the consent section texts.
-- **Claude Code** (Anthropic, Claude Opus 5.5) was used to improve tests, set up
-  continuous integration, and update documentation. It
-  was also used to draft and edit this paper, and to check its references against
-  Crossref.
-<!-- TODO: any other AI use, e.g. in the code for version 4.0 or in the documentation
-     at docs.carp.dk? -->
+- **GitHub Copilot** and, to a small extent, **ChatGPT** (OpenAI, GPT-3.5) were used
+  for code suggestions in 2022–2023. Copilot was also used to translate the consent
+  section texts, and generative AI was used to translate the package's texts into
+  Danish.
+- **Claude Code** (Anthropic, Claude Opus 5.5) and **Gemini** (Google, Gemini 4 Neon)
+  were used for coding tasks, including improving tests and setting up continuous
+  integration. Claude Code was also used to draft and edit this paper, and to check its
+  references against Crossref.
+- **Claude** (Anthropic, Claude Fable 5.2) was used to write and update documentation.
+<!-- TODO: AI use by Daniel Jakab and Jakob E. Bardram, if any. -->
 
 The authors reviewed, edited, and tested all AI-generated code, documentation, and
 text, and take full responsibility for the content of the software and this paper.
